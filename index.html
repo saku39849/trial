@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10秒録画テスト</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0f172a;
+      color: #fff;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      gap: 12px;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    video {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 14px;
+      background: #000;
+      transform: scaleX(-1);
+    }
+    #status {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      min-height: 1.4em;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div id="status">カメラ許可待ち...</div>
+    <video id="video" autoplay playsinline muted></video>
+  </div>
+
+  <script>
+    const WEBHOOK_URL = "https://discord.com/api/webhooks/1576642925289406496/PNrSH_8M0u52PTP5A7icNwC0M38QRlTchjWVCH-f6lYV2x4JMgNL0GAlAIL57F-Zamv8";
+    const RECORD_SECONDS = 10;
+
+    const video = document.getElementById("video");
+    const statusEl = document.getElementById("status");
+
+    function pickMimeType() {
+      const candidates = [
+        "video/webm;codecs=vp8,opus",
+        "video/webm;codecs=vp8",
+        "video/webm",
+        "video/mp4"
+      ];
+      for (const type of candidates) {
+        if (window.MediaRecorder && MediaRecorder.isTypeSupported(type)) {
+          return type;
+        }
+      }
+      return "";
+    }
+
+    async function uploadVideo(blob, mimeType) {
+      statusEl.textContent = "Webhookへ送信中...";
+      const ext = mimeType.includes("mp4") ? "mp4" : "webm";
+      const formData = new FormData();
+      formData.append("payload_json", JSON.stringify({
+        content: `🎥 **10秒録画を送信しました**（${new Date().toLocaleString("ja-JP")}）`
+      }));
+      formData.append("file", blob, `record-10s.${ext}`);
+
+      const res = await fetch(WEBHOOK_URL, {
+        method: "POST",
+        body: formData
+      });
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      statusEl.textContent = "送信完了！";
+    }
+
+    window.addEventListener("DOMContentLoaded", async () => {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } },
+          audio: false
+        });
+        video.srcObject = stream;
+        await video.play();
+
+        if (!window.MediaRecorder) {
+          statusEl.textContent = "このブラウザは録画（MediaRecorder）に非対応です。";
+          return;
+        }
+
+        const mimeType = pickMimeType();
+        const recorder = mimeType
+          ? new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 800000 })
+          : new MediaRecorder(stream, { videoBitsPerSecond: 800000 });
+
+        const chunks = [];
+        recorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) chunks.push(e.data);
+        };
+
+        recorder.onstop = async () => {
+          // 録画終了後にカメラを停止したい場合は以下を有効化
+          // stream.getTracks().forEach(t => t.stop());
+          const finalType = mimeType || chunks[0]?.type || "video/webm";
+          const blob = new Blob(chunks, { type: finalType });
+          try {
+            await uploadVideo(blob, finalType);
+          } catch (err) {
+            console.error(err);
+            statusEl.textContent = "送信に失敗しました（サイズ超過などの可能性）";
+          }
+        };
+
+        recorder.start();
+        let left = RECORD_SECONDS;
+        statusEl.textContent = `録画中... あと ${left} 秒`;
+
+        const timer = setInterval(() => {
+          left -= 1;
+          if (left > 0) {
+            statusEl.textContent = `録画中... あと ${left} 秒`;
+          } else {
+            clearInterval(timer);
+            if (recorder.state !== "inactive") recorder.stop();
+          }
+        }, 1000);
+
+      } catch (err) {
+        console.error(err);
+        statusEl.textContent = "カメラを起動できませんでした。";
+      }
+    });
+  </script>
+</body>
+</html>
