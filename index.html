@@ -64,7 +64,7 @@
       width: 100%;
       accent-color: #38bdf8;
     }
-    button, a.save-btn {
+    button {
       display: block;
       width: 100%;
       padding: 13px 16px;
@@ -73,7 +73,6 @@
       font-size: 0.95rem;
       font-weight: bold;
       text-align: center;
-      text-decoration: none;
       color: #fff;
       background: linear-gradient(90deg, #0ea5e9, #2563eb);
       cursor: pointer;
@@ -82,7 +81,7 @@
       opacity: 0.5;
       cursor: not-allowed;
     }
-    a.save-btn {
+    #saveBtn {
       background: #16a34a;
       display: none;
     }
@@ -115,7 +114,7 @@
       <input type="range" id="strength" min="4" max="50" value="18">
 
       <button type="button" id="exportBtn">モザイク動画を書き出す</button>
-      <a id="saveLink" class="save-btn" download="mosaic-video.mp4">動画を保存する</a>
+      <button type="button" id="saveBtn">動画を保存する</button>
     </div>
   </div>
 
@@ -128,14 +127,15 @@
     const strength = document.getElementById("strength");
     const strengthVal = document.getElementById("strengthVal");
     const exportBtn = document.getElementById("exportBtn");
-    const saveLink = document.getElementById("saveLink");
+    const saveBtn = document.getElementById("saveBtn");
     const statusEl = document.getElementById("status");
 
     const tmpCanvas = document.createElement("canvas");
     const tmpCtx = tmpCanvas.getContext("2d");
 
     let objectUrl = null;
-    let downloadUrl = null;
+    let exportedBlob = null;
+    let exportedFileName = "mosaic-video.mp4";
     let isExporting = false;
     let animId = null;
 
@@ -176,16 +176,24 @@
       return "";
     }
 
+    function fallbackDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }
+
     videoInput.addEventListener("change", (e) => {
       const file = e.target.files[0];
       if (!file) return;
 
       if (objectUrl) URL.revokeObjectURL(objectUrl);
-      if (downloadUrl) {
-        URL.revokeObjectURL(downloadUrl);
-        downloadUrl = null;
-      }
-      saveLink.style.display = "none";
+      exportedBlob = null;
+      saveBtn.style.display = "none";
 
       objectUrl = URL.createObjectURL(file);
       srcVideo.src = objectUrl;
@@ -193,12 +201,10 @@
       srcVideo.load();
 
       srcVideo.onloadedmetadata = () => {
-        // 処理負荷を抑えるため最大幅720pxにスケーリング
         const maxW = 720;
         const scale = srcVideo.videoWidth > maxW ? maxW / srcVideo.videoWidth : 1;
         canvas.width = Math.round(srcVideo.videoWidth * scale);
         canvas.height = Math.round(srcVideo.videoHeight * scale);
-
         srcVideo.currentTime = 0.01;
       };
 
@@ -228,17 +234,15 @@
 
       isExporting = true;
       exportBtn.disabled = true;
-      saveLink.style.display = "none";
-      if (downloadUrl) {
-        URL.revokeObjectURL(downloadUrl);
-        downloadUrl = null;
-      }
+      saveBtn.style.display = "none";
+      exportedBlob = null;
 
-      // 音声トラックがあれば合成
       const canvasStream = canvas.captureStream(30);
       let combinedStream = canvasStream;
       try {
-        const videoStream = srcVideo.captureStream ? srcVideo.captureStream() : (srcVideo.mozCaptureStream ? srcVideo.mozCaptureStream() : null);
+        const videoStream = srcVideo.captureStream
+          ? srcVideo.captureStream()
+          : (srcVideo.mozCaptureStream ? srcVideo.mozCaptureStream() : null);
         if (videoStream && videoStream.getAudioTracks().length > 0) {
           combinedStream = new MediaStream([
             ...canvasStream.getVideoTracks(),
@@ -261,22 +265,19 @@
         cancelAnimationFrame(animId);
         const finalType = mimeType || chunks[0]?.type || "video/webm";
         const ext = finalType.includes("mp4") ? "mp4" : "webm";
-        const blob = new Blob(chunks, { type: finalType });
-        downloadUrl = URL.createObjectURL(blob);
-
-        saveLink.href = downloadUrl;
-        saveLink.download = `mosaic-video.${ext}`;
-        saveLink.style.display = "block";
+        exportedBlob = new Blob(chunks, { type: finalType });
+        exportedFileName = `mosaic-video.${ext}`;
+        saveBtn.style.display = "block";
 
         isExporting = false;
         exportBtn.disabled = false;
         srcVideo.muted = true;
-        statusEl.textContent = "書き出し完了！「動画を保存する」から保存できます";
+        statusEl.textContent = "書き出し完了！「動画を保存する」を押してください";
       };
 
       srcVideo.currentTime = 0;
       srcVideo.muted = false;
-      srcVideo.volume = 0.01; // 音声キャプチャ用に極小音量で再生
+      srcVideo.volume = 0.01;
 
       await srcVideo.play();
       recorder.start();
@@ -297,6 +298,25 @@
           recorder.stop();
         }
       };
+    });
+
+    saveBtn.addEventListener("click", async () => {
+      if (!exportedBlob) return;
+      try {
+        const file = new File([exportedBlob], exportedFileName, { type: exportedBlob.type });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title: exportedFileName });
+          statusEl.textContent = "共有メニューから保存先を選んでください";
+          return;
+        }
+      } catch (err) {
+        if (err && err.name === "AbortError") {
+          statusEl.textContent = "保存をキャンセルしました";
+          return;
+        }
+      }
+      fallbackDownload(exportedBlob, exportedFileName);
+      statusEl.textContent = "ダウンロードを実行しました";
     });
   </script>
 </body>
