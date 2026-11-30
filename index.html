@@ -139,6 +139,27 @@
     let isExporting = false;
     let animId = null;
 
+    let audioCtx = null;
+    let audioSourceNode = null;
+    let audioDestNode = null;
+
+    function setupAudioPipeline() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return null;
+
+      if (!audioCtx) {
+        audioCtx = new AudioContextClass();
+        audioSourceNode = audioCtx.createMediaElementSource(srcVideo);
+        audioDestNode = audioCtx.createMediaStreamDestination();
+        // スピーカー出力にはつながず録画先ストリームのみへ送る（無音再生でも録音可能）
+        audioSourceNode.connect(audioDestNode);
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioDestNode ? audioDestNode.stream : null;
+    }
+
     function drawMosaicFrame() {
       const cw = canvas.width;
       const ch = canvas.height;
@@ -160,14 +181,22 @@
       ctx.restore();
     }
 
-    function pickMimeType() {
-      const types = [
-        "video/mp4;codecs=avc1",
-        "video/mp4",
-        "video/webm;codecs=vp9,opus",
-        "video/webm;codecs=vp8,opus",
-        "video/webm"
-      ];
+    function pickMimeType(hasAudio) {
+      const types = hasAudio
+        ? [
+            "video/mp4;codecs=avc1,mp4a.40.2",
+            "video/mp4",
+            "video/webm;codecs=vp9,opus",
+            "video/webm;codecs=vp8,opus",
+            "video/webm"
+          ]
+        : [
+            "video/mp4;codecs=avc1",
+            "video/mp4",
+            "video/webm;codecs=vp9",
+            "video/webm;codecs=vp8",
+            "video/webm"
+          ];
       for (const t of types) {
         if (window.MediaRecorder && MediaRecorder.isTypeSupported(t)) {
           return t;
@@ -197,7 +226,7 @@
 
       objectUrl = URL.createObjectURL(file);
       srcVideo.src = objectUrl;
-      srcVideo.muted = true;
+      srcVideo.muted = false;
       srcVideo.load();
 
       srcVideo.onloadedmetadata = () => {
@@ -238,20 +267,19 @@
       exportedBlob = null;
 
       const canvasStream = canvas.captureStream(30);
-      let combinedStream = canvasStream;
+      let audioTracks = [];
       try {
-        const videoStream = srcVideo.captureStream
-          ? srcVideo.captureStream()
-          : (srcVideo.mozCaptureStream ? srcVideo.mozCaptureStream() : null);
-        if (videoStream && videoStream.getAudioTracks().length > 0) {
-          combinedStream = new MediaStream([
-            ...canvasStream.getVideoTracks(),
-            ...videoStream.getAudioTracks()
-          ]);
+        const audioStream = setupAudioPipeline();
+        if (audioStream) {
+          audioTracks = audioStream.getAudioTracks();
         }
       } catch (_) {}
 
-      const mimeType = pickMimeType();
+      const combinedStream = audioTracks.length > 0
+        ? new MediaStream([...canvasStream.getVideoTracks(), ...audioTracks])
+        : canvasStream;
+
+      const mimeType = pickMimeType(audioTracks.length > 0);
       const recorder = mimeType
         ? new MediaRecorder(combinedStream, { mimeType, videoBitsPerSecond: 2500000 })
         : new MediaRecorder(combinedStream, { videoBitsPerSecond: 2500000 });
@@ -271,13 +299,18 @@
 
         isExporting = false;
         exportBtn.disabled = false;
-        srcVideo.muted = true;
-        statusEl.textContent = "書き出し完了！「動画を保存する」を押してください";
+        statusEl.textContent = audioTracks.length > 0
+          ? "書き出し完了（音声あり）！「動画を保存する」を押してください"
+          : "書き出し完了！「動画を保存する」を押してください";
       };
 
       srcVideo.currentTime = 0;
       srcVideo.muted = false;
-      srcVideo.volume = 0.01;
+      srcVideo.volume = 1.0;
+
+      if (audioCtx && audioCtx.state === "suspended") {
+        await audioCtx.resume().catch(() => {});
+      }
 
       await srcVideo.play();
       recorder.start();
