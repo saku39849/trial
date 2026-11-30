@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>動画全体モザイク加工</title>
+  <title>複数動画 全体モザイク加工</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -19,7 +19,7 @@
     }
     .container {
       width: 100%;
-      max-width: 440px;
+      max-width: 460px;
       background: rgba(255, 255, 255, 0.08);
       border-radius: 16px;
       padding: 18px;
@@ -48,7 +48,7 @@
     input[type="file"] { display: none; }
     canvas {
       width: 100%;
-      max-height: 55dvh;
+      max-height: 45dvh;
       object-fit: contain;
       border-radius: 12px;
       background: #000;
@@ -81,9 +81,15 @@
       opacity: 0.5;
       cursor: not-allowed;
     }
-    #saveBtn {
+    .btn-green {
       background: #16a34a;
-      display: none;
+    }
+    .btn-small {
+      width: auto;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+      flex-shrink: 0;
     }
     #status {
       font-size: 0.85rem;
@@ -91,17 +97,49 @@
       text-align: center;
       min-height: 1.2em;
     }
+    .file-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 32dvh;
+      overflow-y: auto;
+    }
+    .file-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(0, 0, 0, 0.28);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+    }
+    .file-info {
+      overflow: hidden;
+      flex: 1;
+    }
+    .file-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 600;
+    }
+    .file-state {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
   </style>
 </head>
 <body>
 
   <div class="container">
-    <h1>動画 全体モザイク加工</h1>
+    <h1>複数動画 全体モザイク加工</h1>
 
-    <label class="file-label" for="videoInput">動画を選択する</label>
-    <input type="file" id="videoInput" accept="video/*">
+    <label class="file-label" for="videoInput">複数の動画を選択する</label>
+    <input type="file" id="videoInput" accept="video/*" multiple>
 
-    <div id="status">加工したい動画を選んでください</div>
+    <div id="status">加工したい動画をまとめて選んでください</div>
 
     <video id="srcVideo" playsinline style="display: none;"></video>
     <canvas id="previewCanvas"></canvas>
@@ -113,8 +151,10 @@
       </div>
       <input type="range" id="strength" min="4" max="50" value="18">
 
-      <button type="button" id="exportBtn">モザイク動画を書き出す</button>
-      <button type="button" id="saveBtn">動画を保存する</button>
+      <button type="button" id="exportAllBtn">すべての動画を書き出す</button>
+      <button type="button" id="shareAllBtn" class="btn-green" style="display: none;">すべてまとめて共有・保存</button>
+
+      <div id="fileList" class="file-list"></div>
     </div>
   </div>
 
@@ -126,18 +166,17 @@
     const controls = document.getElementById("controls");
     const strength = document.getElementById("strength");
     const strengthVal = document.getElementById("strengthVal");
-    const exportBtn = document.getElementById("exportBtn");
-    const saveBtn = document.getElementById("saveBtn");
+    const exportAllBtn = document.getElementById("exportAllBtn");
+    const shareAllBtn = document.getElementById("shareAllBtn");
+    const fileListEl = document.getElementById("fileList");
     const statusEl = document.getElementById("status");
 
     const tmpCanvas = document.createElement("canvas");
     const tmpCtx = tmpCanvas.getContext("2d");
 
-    let objectUrl = null;
-    let exportedBlob = null;
-    let exportedFileName = "mosaic-video.mp4";
+    let items = []; // { file, stateText, blob, outName }
     let isExporting = false;
-    let animId = null;
+    let currentObjectUrl = null;
 
     let audioCtx = null;
     let audioSourceNode = null;
@@ -151,7 +190,6 @@
         audioCtx = new AudioContextClass();
         audioSourceNode = audioCtx.createMediaElementSource(srcVideo);
         audioDestNode = audioCtx.createMediaStreamDestination();
-        // スピーカー出力にはつながず録画先ストリームのみへ送る（無音再生でも録音可能）
         audioSourceNode.connect(audioDestNode);
       }
       if (audioCtx.state === "suspended") {
@@ -216,17 +254,64 @@
       setTimeout(() => URL.revokeObjectURL(url), 4000);
     }
 
-    videoInput.addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
+    async function saveSingleItem(item) {
+      if (!item || !item.blob) return;
+      try {
+        const file = new File([item.blob], item.outName, { type: item.blob.type });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title: item.outName });
+          statusEl.textContent = `「${item.outName}」の共有メニューを開きました`;
+          return;
+        }
+      } catch (err) {
+        if (err && err.name === "AbortError") {
+          statusEl.textContent = "保存をキャンセルしました";
+          return;
+        }
+      }
+      fallbackDownload(item.blob, item.outName);
+      statusEl.textContent = `「${item.outName}」をダウンロードしました`;
+    }
 
-      if (objectUrl) URL.revokeObjectURL(objectUrl);
-      exportedBlob = null;
-      saveBtn.style.display = "none";
+    function renderFileList() {
+      fileListEl.innerHTML = "";
+      items.forEach((item, idx) => {
+        const row = document.createElement("div");
+        row.className = "file-item";
 
-      objectUrl = URL.createObjectURL(file);
-      srcVideo.src = objectUrl;
-      srcVideo.muted = false;
+        const info = document.createElement("div");
+        info.className = "file-info";
+
+        const name = document.createElement("div");
+        name.className = "file-name";
+        name.textContent = `${idx + 1}. ${item.file.name}`;
+
+        const state = document.createElement("div");
+        state.className = "file-state";
+        state.textContent = item.stateText;
+
+        info.appendChild(name);
+        info.appendChild(state);
+        row.appendChild(info);
+
+        if (item.blob) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn-green btn-small";
+          btn.textContent = "保存する";
+          btn.addEventListener("click", () => saveSingleItem(item));
+          row.appendChild(btn);
+        }
+
+        fileListEl.appendChild(row);
+      });
+    }
+
+    function loadPreviewForFirst(file) {
+      if (currentObjectUrl) URL.revokeObjectURL(currentObjectUrl);
+      currentObjectUrl = URL.createObjectURL(file);
+      srcVideo.src = currentObjectUrl;
+      srcVideo.muted = true;
       srcVideo.load();
 
       srcVideo.onloadedmetadata = () => {
@@ -240,11 +325,28 @@
       srcVideo.onseeked = () => {
         if (!isExporting) {
           canvas.style.display = "block";
-          controls.style.display = "flex";
           drawMosaicFrame();
-          statusEl.textContent = "強さを調整して「モザイク動画を書き出す」を押してください";
         }
       };
+    }
+
+    videoInput.addEventListener("change", (e) => {
+      if (isExporting) return;
+      const files = Array.from(e.target.files || []);
+      if (files.length === 0) return;
+
+      items = files.map((file) => ({
+        file,
+        stateText: "待機中",
+        blob: null,
+        outName: ""
+      }));
+
+      shareAllBtn.style.display = "none";
+      controls.style.display = "flex";
+      renderFileList();
+      loadPreviewForFirst(items[0].file);
+      statusEl.textContent = `${items.length}本の動画を選択しました。「すべての動画を書き出す」を押してください`;
     });
 
     strength.addEventListener("input", () => {
@@ -254,102 +356,161 @@
       }
     });
 
-    exportBtn.addEventListener("click", async () => {
-      if (isExporting || !srcVideo.src) return;
+    function processOneVideo(item, index, total) {
+      return new Promise((resolve, reject) => {
+        if (currentObjectUrl) URL.revokeObjectURL(currentObjectUrl);
+        currentObjectUrl = URL.createObjectURL(item.file);
+
+        srcVideo.onloadedmetadata = null;
+        srcVideo.onseeked = null;
+        srcVideo.onended = null;
+        srcVideo.onerror = null;
+
+        srcVideo.src = currentObjectUrl;
+        srcVideo.muted = false;
+        srcVideo.volume = 1.0;
+        srcVideo.load();
+
+        srcVideo.onerror = () => {
+          reject(new Error("動画の読み込みに失敗しました"));
+        };
+
+        srcVideo.onloadedmetadata = async () => {
+          try {
+            const maxW = 720;
+            const scale = srcVideo.videoWidth > maxW ? maxW / srcVideo.videoWidth : 1;
+            canvas.width = Math.round(srcVideo.videoWidth * scale);
+            canvas.height = Math.round(srcVideo.videoHeight * scale);
+            canvas.style.display = "block";
+
+            const canvasStream = canvas.captureStream(30);
+            let audioTracks = [];
+            try {
+              const audioStream = setupAudioPipeline();
+              if (audioStream) {
+                audioTracks = audioStream.getAudioTracks();
+              }
+            } catch (_) {}
+
+            const combinedStream = audioTracks.length > 0
+              ? new MediaStream([...canvasStream.getVideoTracks(), ...audioTracks])
+              : canvasStream;
+
+            const mimeType = pickMimeType(audioTracks.length > 0);
+            const recorder = mimeType
+              ? new MediaRecorder(combinedStream, { mimeType, videoBitsPerSecond: 2500000 })
+              : new MediaRecorder(combinedStream, { videoBitsPerSecond: 2500000 });
+
+            const chunks = [];
+            let animId = null;
+
+            recorder.ondataavailable = (ev) => {
+              if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+            };
+
+            recorder.onstop = () => {
+              cancelAnimationFrame(animId);
+              const finalType = mimeType || chunks[0]?.type || "video/webm";
+              const ext = finalType.includes("mp4") ? "mp4" : "webm";
+              const baseName = item.file.name.replace(/\.[^/.]+$/, "");
+              item.blob = new Blob(chunks, { type: finalType });
+              item.outName = `${baseName}-mosaic.${ext}`;
+              item.stateText = audioTracks.length > 0 ? "完了（音声あり）" : "完了";
+              renderFileList();
+              resolve();
+            };
+
+            srcVideo.currentTime = 0;
+            if (audioCtx && audioCtx.state === "suspended") {
+              await audioCtx.resume().catch(() => {});
+            }
+
+            await srcVideo.play();
+            recorder.start();
+
+            item.stateText = "変換中...";
+            renderFileList();
+            statusEl.textContent = `変換中 (${index + 1} / ${total}): ${item.file.name}`;
+
+            function renderLoop() {
+              if (!isExporting) return;
+              drawMosaicFrame();
+              if (!srcVideo.ended && !srcVideo.paused) {
+                animId = requestAnimationFrame(renderLoop);
+              }
+            }
+            renderLoop();
+
+            srcVideo.onended = () => {
+              drawMosaicFrame();
+              if (recorder.state !== "inactive") {
+                recorder.stop();
+              }
+            };
+          } catch (err) {
+            reject(err);
+          }
+        };
+      });
+    }
+
+    exportAllBtn.addEventListener("click", async () => {
+      if (isExporting || items.length === 0) return;
       if (!window.MediaRecorder || !canvas.captureStream) {
         statusEl.textContent = "このブラウザは動画の書き出しに対応していません";
         return;
       }
 
       isExporting = true;
-      exportBtn.disabled = true;
-      saveBtn.style.display = "none";
-      exportedBlob = null;
+      exportAllBtn.disabled = true;
+      shareAllBtn.style.display = "none";
 
-      const canvasStream = canvas.captureStream(30);
-      let audioTracks = [];
-      try {
-        const audioStream = setupAudioPipeline();
-        if (audioStream) {
-          audioTracks = audioStream.getAudioTracks();
-        }
-      } catch (_) {}
+      items.forEach((it) => {
+        it.blob = null;
+        it.outName = "";
+        it.stateText = "待機中";
+      });
+      renderFileList();
 
-      const combinedStream = audioTracks.length > 0
-        ? new MediaStream([...canvasStream.getVideoTracks(), ...audioTracks])
-        : canvasStream;
-
-      const mimeType = pickMimeType(audioTracks.length > 0);
-      const recorder = mimeType
-        ? new MediaRecorder(combinedStream, { mimeType, videoBitsPerSecond: 2500000 })
-        : new MediaRecorder(combinedStream, { videoBitsPerSecond: 2500000 });
-
-      const chunks = [];
-      recorder.ondataavailable = (e) => {
-        if (e.data && e.data.size > 0) chunks.push(e.data);
-      };
-
-      recorder.onstop = () => {
-        cancelAnimationFrame(animId);
-        const finalType = mimeType || chunks[0]?.type || "video/webm";
-        const ext = finalType.includes("mp4") ? "mp4" : "webm";
-        exportedBlob = new Blob(chunks, { type: finalType });
-        exportedFileName = `mosaic-video.${ext}`;
-        saveBtn.style.display = "block";
-
-        isExporting = false;
-        exportBtn.disabled = false;
-        statusEl.textContent = audioTracks.length > 0
-          ? "書き出し完了（音声あり）！「動画を保存する」を押してください"
-          : "書き出し完了！「動画を保存する」を押してください";
-      };
-
-      srcVideo.currentTime = 0;
-      srcVideo.muted = false;
-      srcVideo.volume = 1.0;
-
-      if (audioCtx && audioCtx.state === "suspended") {
-        await audioCtx.resume().catch(() => {});
-      }
-
-      await srcVideo.play();
-      recorder.start();
-      statusEl.textContent = "変換中... 動画の最後までお待ちください";
-
-      function renderLoop() {
-        if (!isExporting) return;
-        drawMosaicFrame();
-        if (!srcVideo.ended && !srcVideo.paused) {
-          animId = requestAnimationFrame(renderLoop);
+      for (let i = 0; i < items.length; i++) {
+        try {
+          await processOneVideo(items[i], i, items.length);
+        } catch (err) {
+          console.error(err);
+          items[i].stateText = "失敗";
+          renderFileList();
         }
       }
-      renderLoop();
 
-      srcVideo.onended = () => {
-        drawMosaicFrame();
-        if (recorder.state !== "inactive") {
-          recorder.stop();
+      isExporting = false;
+      exportAllBtn.disabled = false;
+
+      const doneItems = items.filter((it) => it.blob);
+      if (doneItems.length > 0) {
+        statusEl.textContent = `${doneItems.length}本の書き出し完了！各行の「保存する」またはまとめて保存から保存できます`;
+        const testFiles = doneItems.map((it) => new File([it.blob], it.outName, { type: it.blob.type }));
+        if (navigator.canShare && navigator.canShare({ files: testFiles })) {
+          shareAllBtn.style.display = "block";
         }
-      };
+      } else {
+        statusEl.textContent = "書き出しに失敗しました";
+      }
     });
 
-    saveBtn.addEventListener("click", async () => {
-      if (!exportedBlob) return;
+    shareAllBtn.addEventListener("click", async () => {
+      const doneItems = items.filter((it) => it.blob);
+      if (doneItems.length === 0) return;
       try {
-        const file = new File([exportedBlob], exportedFileName, { type: exportedBlob.type });
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({ files: [file], title: exportedFileName });
+        const files = doneItems.map((it) => new File([it.blob], it.outName, { type: it.blob.type }));
+        if (navigator.canShare && navigator.canShare({ files })) {
+          await navigator.share({ files, title: "モザイク動画" });
           statusEl.textContent = "共有メニューから保存先を選んでください";
-          return;
         }
       } catch (err) {
         if (err && err.name === "AbortError") {
           statusEl.textContent = "保存をキャンセルしました";
-          return;
         }
       }
-      fallbackDownload(exportedBlob, exportedFileName);
-      statusEl.textContent = "ダウンロードを実行しました";
     });
   </script>
 </body>
