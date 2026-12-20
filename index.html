@@ -840,6 +840,7 @@
       saveLocalUsers(users);
       await saveUserToFirebase(target, { vault: val, updatedAt: now });
       pushAudit(`バンク変更: ${target} → ${fmtNum(val)}`);
+      await emitPlayerChangeNotice("personal", target, `バンク残高が ${fmtNum(val)} に変更されました`, (document.getElementById("modalGiftLine")?.value || document.getElementById("drawerGiftLine")?.value || ""), { mode: "set", actionType: "vault", amount: val });
       if (session && session.username === target) syncHud();
     }
 
@@ -855,6 +856,7 @@
       saveLocalUsers(users);
       await saveUserToFirebase(target, { frozen: nextFrozen, updatedAt: now });
       pushAudit(`${nextFrozen ? "凍結" : "凍結解除"}: ${target}`);
+      await emitPlayerChangeNotice("personal", target, nextFrozen ? "アカウントが一時凍結されました" : "アカウントの凍結が解除されました", (document.getElementById("modalGiftLine")?.value || document.getElementById("drawerGiftLine")?.value || ""), { mode: "set", actionType: "freeze", amount: 0 });
     }
 
     function checkClockDrift(serverTs) {
@@ -898,9 +900,15 @@
     function showGiftToast(from, target, amount, mode, quote, scope) {
       const el = document.getElementById("giftToast"); if (!el) return;
       const tag = scope === "all" ? "全員" : "個人";
-      const amtText = mode === "set" ? `残高を ${fmtNum(amount)} に設定` : (mode === "sub" ? `-${fmtNum(amount)} 減算` : `+${fmtNum(amount)} 配布`);
-      el.innerHTML = `<div>[${tag}] <strong>${escapeHtml(from)}</strong> → <strong>${escapeHtml(target)}</strong> : ${amtText}</div>${quote ? `<div class="quote">「${escapeHtml(quote)}」</div>` : ""}`;
-      el.classList.add("show"); clearTimeout(showGiftToast._t); showGiftToast._t = setTimeout(() => el.classList.remove("show"), 4500);
+      const isStatusNotice = String(quote || "").startsWith("【通知】");
+      const amtText = isStatusNotice
+        ? String(quote).replace(/^【通知】/, "")
+        : (mode === "set" ? `残高を ${fmtNum(amount)} に設定` : (mode === "sub" ? `-${fmtNum(amount)} 減算` : `+${fmtNum(amount)} 配布`));
+      const quoteLine = isStatusNotice
+        ? `<div class="quote" style="font-style:normal; font-size:0.74rem; color:var(--muted);">（セリフ未入力のため変更内容を自動通知）</div>`
+        : (quote ? `<div class="quote">「${escapeHtml(quote)}」</div>` : "");
+      el.innerHTML = `<div>[${tag}] <strong>${escapeHtml(from)}</strong> → <strong>${escapeHtml(target)}</strong> : ${escapeHtml(amtText)}</div>${quoteLine}`;
+      el.classList.add("show"); clearTimeout(showGiftToast._t); showGiftToast._t = setTimeout(() => el.classList.remove("show"), 4800);
     }
 
     function showWinBanner(amount, label = "") {
@@ -1118,6 +1126,7 @@
       if (!res.ok) { alert(res.error); return; }
       if (inp) inp.value = "";
       pushAudit(`管理者改名: ${oldName} → ${newName}`);
+      await emitPlayerChangeNotice("personal", newName, `名前が「${oldName}」から「${newName}」に変更されました`, (document.getElementById("modalGiftLine")?.value || document.getElementById("drawerGiftLine")?.value || ""), { mode: "set", actionType: "rename", amount: 0 });
       refreshAdminSelects();
       alert(`「${oldName}」を「${newName}」へ変更し、過去データを移行しました。`);
     }
@@ -1323,6 +1332,7 @@
       saveLocalUsers(users);
       await saveUserToFirebase(target, { prestige: nextRank, updatedAt: now });
       pushAudit(`Rank変更: ${target} → Rank ${nextRank}`);
+      await emitPlayerChangeNotice("personal", target, `転生Rankが Rank ${nextRank} に変更されました`, (document.getElementById("modalGiftLine")?.value || document.getElementById("drawerGiftLine")?.value || ""), { mode: "set", actionType: "rank", amount: nextRank });
       if (session && session.username === target) syncHud();
     }
 
@@ -1401,6 +1411,34 @@
     function setQuickGrant(v) { document.getElementById("drawerGrantInput").value = v; }
     function setModalGrant(v) { document.getElementById("modalCoinInput").value = v; }
 
+    
+    async function emitPlayerChangeNotice(scope, target, summaryText, quoteText, metaObj = {}) {
+      const cleanQuote = String(quoteText || "").trim();
+      const effectiveQuote = cleanQuote || `【通知】${summaryText}`;
+      const now = Date.now();
+      const payload = {
+        from: ADMIN_NAME,
+        scope,
+        target,
+        mode: metaObj.mode || "change",
+        actionType: metaObj.actionType || "change",
+        amount: metaObj.amount || 0,
+        summary: summaryText,
+        quote: effectiveQuote,
+        hasCustomQuote: !!cleanQuote,
+        at: now
+      };
+      try {
+        await fetch(`${DB_URL}/live_gifts.json`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+      } catch (_) {}
+      // Show immediately to admin (self) as well
+      showGiftToast(ADMIN_NAME, target, payload.amount, payload.mode, effectiveQuote, scope);
+    }
+
     async function dispatchGift(scope, mode, target, amt, quote) {
       if (!isAdmin()) return;
       const v = clampInf(amt), now = Date.now();
@@ -1417,16 +1455,21 @@
         await saveUserToFirebase(name, { coins: nextCoins, updatedAt: now });
       }
       saveLocalUsers(remoteUsers);
+      const label = scope === "all" ? `全員(${targets.length}名)` : targets[0];
+      const sym = mode === "add" ? "+" : (mode === "sub" ? "-" : "=");
+      const summaryText = mode === "set"
+        ? `コイン残高が ${fmtNum(v)} に変更されました`
+        : (mode === "sub" ? `コインが -${fmtNum(v)} 減算されました` : `コインが +${fmtNum(v)} 加算されました`);
+      const cleanQuote = String(quote || "").trim();
+      const effectiveQuote = cleanQuote || `【通知】${summaryText}`;
       try {
         await fetch(`${DB_URL}/live_gifts.json`, {
           method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ from: ADMIN_NAME, scope, target: scope === "all" ? "*" : targets[0], mode, amount: v, quote: String(quote || "").trim(), at: now })
+          body: JSON.stringify({ from: ADMIN_NAME, scope, target: scope === "all" ? "*" : targets[0], mode, amount: v, summary: summaryText, quote: effectiveQuote, hasCustomQuote: !!cleanQuote, at: now })
         });
       } catch (_) {}
-      const label = scope === "all" ? `全員(${targets.length}名)` : targets[0];
-      const sym = mode === "add" ? "+" : (mode === "sub" ? "-" : "=");
-      pushAudit(`[${scope === "all" ? "全員" : "個人"}] ${sym}${fmtNum(v)} → ${label}`);
-      syncHud(); showGiftToast(ADMIN_NAME, label, v, mode, quote, scope);
+      pushAudit(`[${scope === "all" ? "全員" : "個人"}] ${sym}${fmtNum(v)} → ${label} (${effectiveQuote})`);
+      syncHud(); showGiftToast(ADMIN_NAME, label, v, mode, effectiveQuote, scope);
     }
 
     function sendGift(scope, mode) { dispatchGift(scope, mode, document.getElementById("drawerTargetSelect").value, document.getElementById("drawerGrantInput").value, document.getElementById("drawerGiftLine").value); }
