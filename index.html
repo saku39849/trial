@@ -35,15 +35,19 @@
     }
 
     .card, .gr-field, .token, button { touch-action: manipulation; -webkit-touch-callout: none; }
+
     body.hit-pulse { animation: pulseBg 0.38s ease; }
     @keyframes pulseBg {
       0% { box-shadow: inset 0 0 0 rgba(212, 178, 112, 0); }
       35% { box-shadow: inset 0 0 90px rgba(212, 178, 112, 0.28); }
       100% { box-shadow: inset 0 0 0 rgba(212, 178, 112, 0); }
     }
+
     .serif { font-family: "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif; letter-spacing: 0.08em; }
+
     #fxCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 90; }
 
+    /* Header */
     .topbar {
       position: sticky; top: 0; z-index: 30;
       background: rgba(7, 9, 13, 0.94); backdrop-filter: blur(12px);
@@ -56,6 +60,7 @@
     .brand { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
     .brand-title { font-size: 1rem; font-weight: 500; color: var(--brass); }
     .brand-tag { font-size: 0.64rem; color: var(--muted); letter-spacing: 0.14em; text-transform: uppercase; }
+
     .hud { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
     .hud-item { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.15; min-width: 68px; max-width: 118px; }
     .hud-label { font-size: 0.56rem; color: var(--muted); letter-spacing: 0.1em; }
@@ -80,23 +85,13 @@
     .btn-danger:hover:not(:disabled) { background: rgba(159, 42, 60, 0.22); }
     .btn-xs { padding: 3px 7px; font-size: 0.66rem; }
 
-    .rank-badge {
-      display: inline-block; padding: 1px 6px; margin-left: 4px;
-      font-size: 0.62rem; letter-spacing: 0.08em; border-radius: 2px;
-      border: 1px solid var(--line); color: var(--muted); vertical-align: middle;
-    }
-    .rank-badge.bronze { border-color: #a97142; color: #d8a273; background: rgba(169,113,66,0.14); }
-    .rank-badge.silver { border-color: #9ba4b0; color: #dce2ea; background: rgba(155,164,176,0.14); }
-    .rank-badge.gold { border-color: #d4b270; color: #f2dfb3; background: rgba(212,178,112,0.16); }
-    .rank-badge.royal { border-color: #d96b7c; color: #ffe0e5; background: linear-gradient(90deg, rgba(159,42,60,0.4), rgba(212,178,112,0.22)); }
-    .rank-badge.emperor { border-color: #f2dfb3; color: #fff7df; background: linear-gradient(90deg, rgba(212,178,112,0.42), rgba(159,42,60,0.35)); }
-
     .shell { max-width: 920px; margin: 0 auto; padding: 14px 16px 56px; }
     .meta-row {
       display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
       font-size: 0.74rem; color: var(--muted); padding-bottom: 12px; border-bottom: 1px solid var(--line);
     }
     .meta-row strong { color: var(--ink); font-weight: 500; }
+
     .nav { display: flex; border-bottom: 1px solid var(--line); margin-bottom: 16px; overflow-x: auto; }
     .nav-btn {
       position: relative; background: transparent; border: none; border-bottom: 2px solid transparent;
@@ -117,6 +112,7 @@
     }
     .card-title { margin: 0; font-size: 1.08rem; font-weight: 500; }
     .card-note { font-size: 0.72rem; color: var(--muted); }
+
     .status-line {
       font-size: 0.82rem; color: var(--brass-bright); padding: 10px 14px;
       background: rgba(212, 178, 112, 0.06); border-left: 2px solid var(--brass);
@@ -128,6 +124,7 @@
       color: #f6ced4;
     }
 
+    /* Bet Bar */
     .bet-bar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
       margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line);
@@ -137,6 +134,7 @@
       width: 150px; padding: 7px 10px; background: var(--bg); color: var(--ink);
       border: 1px solid var(--line); border-radius: 2px; font-size: 0.82rem;
     }
+    .bet-input:focus { outline: none; border-color: var(--brass); }
     .chip-row { display: flex; gap: 6px; flex-wrap: wrap; }
     .chip {
       padding: 5px 10px; font-size: 0.72rem; border-radius: 2px;
@@ -144,6 +142,7 @@
     }
     .chip.active { border-color: var(--brass); color: var(--brass-bright); background: rgba(212,178,112,0.1); }
 
+    /* Roulette */
     .rl-grid { display: grid; grid-template-columns: 248px 1fr; gap: 22px; align-items: start; }
     @media (max-width: 740px) { .rl-grid { grid-template-columns: 1fr; justify-items: center; } }
     .wheel-frame {
@@ -181,6 +180,7 @@
     .hist span.red { border-color: rgba(159,42,60,0.75); color: #e29ca6; }
     .hist span.green { border-color: rgba(36,107,86,0.75); color: #8fd1bc; }
 
+    /* Blackjack */
     .table-felt {
       background: linear-gradient(180deg, rgba(13,31,26,0.7), rgba(8,16,14,0.9));
       border: 1px solid rgba(212,178,112,0.22); border-radius: 2px;
@@ -197,6 +197,7 @@
     .pcard.red { color: #8f2d3b; }
     .pcard.back { background: var(--surface-2); color: var(--brass); border-color: var(--brass-soft); align-items: center; justify-content: center; font-size: 0.72rem; letter-spacing: 0.14em; }
 
+    /* Slots */
     .slot-stage { max-width: 540px; margin: 0 auto; }
     .slot-window {
       position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
@@ -206,6 +207,12 @@
     }
     .slot-window.reach { border-color: #d96b7c; box-shadow: inset 0 22px 36px rgba(0,0,0,0.85), 0 0 28px rgba(159,42,60,0.35); }
     .slot-window.hit { border-color: var(--brass-bright); box-shadow: inset 0 0 24px rgba(212,178,112,0.22), 0 0 34px rgba(212,178,112,0.32); }
+    .slot-window.stage-1 { border-color: var(--brass); animation: slotPop1 0.28s ease; }
+    .slot-window.stage-2 { border-color: #f08a9a; animation: slotPop2 0.34s ease; }
+    .slot-window.stage-3 { border-color: #fff2c6; animation: slotBoom 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes slotPop1 { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.02); } }
+    @keyframes slotPop2 { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+    @keyframes slotBoom { 0% { transform: scale(1); } 30% { transform: scale(1.08); } 100% { transform: scale(1); } }
     .reel-col { display: flex; flex-direction: column; gap: 6px; }
     .reel-cell { height: 62px; display: flex; align-items: center; justify-content: center; border: 1px solid transparent; border-radius: 2px; color: var(--muted); }
     .reel-cell.center { background: radial-gradient(circle, rgba(212,178,112,0.14), rgba(212,178,112,0.03)); border-color: var(--brass-soft); color: var(--brass-bright); }
@@ -217,6 +224,7 @@
     .pay-strip { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 0.72rem; color: var(--muted); }
     .pay-strip strong { color: var(--brass-bright); font-weight: 500; margin-left: 4px; }
 
+    /* Gold Rush */
     .gr-bar { height: 4px; background: var(--line); margin-bottom: 14px; overflow: hidden; }
     .gr-bar > div { height: 100%; background: linear-gradient(90deg, var(--brass), #d96b7c, var(--brass-bright)); transition: width 0.1s linear; }
     .gr-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
@@ -227,6 +235,7 @@
     .gr-stat.fever-stat { border-color: var(--brass); }
     .gr-stat.fever-stat strong { color: var(--brass-bright); }
     .gr-field { position: relative; height: 280px; background: radial-gradient(circle at 50% 50%, rgba(212,178,112,0.08), var(--bg) 74%); border: 1px solid var(--line); overflow: hidden; }
+    .gr-field.fever { border-color: var(--brass); box-shadow: inset 0 0 46px rgba(212,178,112,0.2); }
     .gr-cover { position: absolute; inset: 0; background: rgba(7, 9, 13, 0.8); display: flex; flex-direction: column; gap: 10px; align-items: center; justify-content: center; z-index: 4; }
     .token {
       position: absolute; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 50%;
@@ -242,42 +251,67 @@
     .delta-pop.neg { color: #d96b7c; }
     @keyframes driftUp { from { opacity: 1; transform: translate(-50%, -50%); } to { opacity: 0; transform: translate(-50%, -140%); } }
 
+    /* Bank & Prestige */
     .bank-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
     @media (max-width: 680px) { .bank-grid { grid-template-columns: 1fr; } }
     .box { padding: 16px; border: 1px solid var(--line); background: var(--bg); }
     .box h3 { margin: 0 0 10px; font-size: 0.86rem; font-weight: 500; color: var(--brass); }
-    .lb-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 0.78rem; gap: 8px; }
+    .lb-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 0.78rem; }
+    .lb-item:last-child { border-bottom: none; }
     .lb-item.me { color: var(--brass-bright); }
     .quest-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 0.74rem; }
-    .perk-list { font-size: 0.72rem; color: var(--muted); line-height: 1.55; margin: 8px 0 10px; padding: 8px 10px; border: 1px solid var(--line); background: rgba(212,178,112,0.03); }
-    .perk-list strong { color: var(--brass-bright); font-weight: 500; }
+    .quest-row:last-child { border-bottom: none; }
 
+    /* Chat */
     .chat-tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; align-items: center; }
     .chat-pin { font-size: 0.76rem; color: var(--brass-bright); padding: 8px 12px; margin-bottom: 10px; border-left: 2px solid var(--brass); background: rgba(212,178,112,0.08); }
     .chat-log { height: 300px; overflow-y: auto; padding: 12px; background: var(--bg); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
     .chat-msg { padding: 8px 10px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 2px; font-size: 0.8rem; line-height: 1.45; }
     .chat-msg.me { border-color: var(--brass-soft); background: rgba(212,178,112,0.08); }
-    .chat-msg.rank-gold { border-color: rgba(212,178,112,0.68); box-shadow: inset 2px 0 0 var(--brass); }
-    .chat-msg.rank-royal { border-color: rgba(217,107,124,0.72); background: linear-gradient(90deg, rgba(159,42,60,0.16), rgba(212,178,112,0.06)); box-shadow: inset 2px 0 0 #d96b7c; }
+    .chat-msg.admin { border-left: 2px solid var(--brass-bright); }
     .chat-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.68rem; color: var(--muted); margin-bottom: 3px; }
+    .chat-meta strong { color: var(--ink); font-weight: 600; }
+    .chat-meta strong.admin-name { color: var(--brass-bright); }
+    .chat-text { word-break: break-word; color: var(--ink); }
     .chat-form { display: flex; gap: 8px; margin-top: 10px; }
     .chat-form input { flex: 1; padding: 9px 11px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); font-size: 0.84rem; }
+    .chat-foot { display: flex; justify-content: space-between; font-size: 0.68rem; color: var(--muted); margin-top: 6px; }
 
+    /* Admin Tabs */
+    .admin-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+    .admin-tab { padding: 7px 4px; font-size: 0.72rem; background: var(--bg); color: var(--muted); border: 1px solid var(--line); border-radius: 2px; cursor: pointer; text-align: center; }
+    .admin-tab.active { color: var(--brass-bright); border-color: var(--brass); background: rgba(212,178,112,0.12); }
+    .admin-pane { display: none; }
+    .admin-pane.active { display: block; }
+
+    /* Modals & Drawer */
     .backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.74); display: none; z-index: 60; }
     .backdrop.drawer { justify-content: flex-end; }
     .backdrop.modal { align-items: center; justify-content: center; padding: 16px; }
+    .backdrop.confirm { z-index: 80; align-items: center; justify-content: center; padding: 16px; }
     .backdrop.open { display: flex; }
     .drawer-box { width: 100%; max-width: 360px; height: 100%; background: var(--surface); border-left: 1px solid var(--line); padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
     .modal-card { width: 100%; max-width: 480px; max-height: 88dvh; overflow-y: auto; background: var(--surface); border: 1px solid var(--brass-soft); padding: 22px; }
     .input { width: 100%; padding: 9px 11px; margin: 5px 0 10px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); font-size: 0.84rem; }
     .preset-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
-    .notice-banner { display: none; margin-bottom: 12px; padding: 10px 14px; border-left: 2px solid var(--brass-bright); background: rgba(212, 178, 112, 0.12); color: var(--brass-bright); font-size: 0.82rem; }
+    .audit { max-height: 180px; overflow-y: auto; padding: 8px; background: var(--bg); border: 1px solid var(--line); font-size: 0.7rem; color: var(--muted); }
+
+
+    .notice-banner {
+      display: none; margin-bottom: 12px; padding: 10px 14px;
+      border-left: 2px solid var(--brass-bright);
+      background: rgba(212, 178, 112, 0.12); color: var(--brass-bright); font-size: 0.82rem;
+    }
     .notice-banner.show { display: block; }
+
+
     .warn-box { padding: 10px 12px; border: 1px solid rgba(159,42,60,0.65); background: rgba(159,42,60,0.14); color: #f2c4cb; font-size: 0.78rem; line-height: 1.5; margin-bottom: 12px; }
     .choice-grid { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
     .choice-chip { padding: 6px 10px; font-size: 0.74rem; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; border-radius: 2px; }
     .choice-chip.active { border-color: var(--brass); color: var(--brass-bright); background: rgba(212,178,112,0.14); }
+    .verif-card { padding: 10px; border: 1px solid var(--line); background: var(--bg); margin-bottom: 8px; font-size: 0.74rem; }
 
+    /* Banners */
     .win-banner, .jp-banner, .gift-toast {
       position: fixed; left: 50%; transform: translateX(-50%) translateY(-12px);
       z-index: 86; max-width: 92vw; padding: 11px 22px;
@@ -315,7 +349,7 @@
   </header>
 
   <div class="shell">
-    <div class="notice-banner" id="renameNoticeBanner">管理者により名前が変更されました。</div>
+<div class="notice-banner" id="renameNoticeBanner">管理者により名前が変更されました。</div>
     <div class="meta-row">
       <div><strong id="hudUserName">未ログイン</strong> <span id="hudRoleBadge"></span></div>
       <div>総資産 <strong id="hudTotalWorth">0</strong> · 前回 <strong id="hudLastWin">0</strong></div>
@@ -342,14 +376,42 @@
       </div>
       <div class="box">
         <div style="margin-bottom:10px;"><strong id="drawerUserName">未ログイン</strong></div>
-        <button class="btn btn-brass" style="width:100%;" onclick="closeMenuDrawer(); openAuthModal('login');">ログイン / 新規登録</button>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-brass" style="flex:1;" onclick="closeMenuDrawer(); openAuthModal('login');">ログイン / 登録</button>
+          <button class="btn" style="flex:1;" onclick="closeMenuDrawer(); openAdminModal();">管理</button>
+        </div>
         <button class="btn btn-danger" id="drawerLogoutBtn" style="width:100%; margin-top:8px; display:none;" onclick="openLogoutWarningModal()">ログアウト</button>
       </div>
+
       <div class="box" id="drawerRenameBox" style="display:none;">
         <h3>ユーザー名変更</h3>
         <input type="text" id="renameInput" class="input" placeholder="新しい名前（2〜24文字）" maxlength="24" />
         <button type="button" class="btn btn-brass" id="renameSubmitBtn" style="width:100%;" onclick="changeUsername()">名前を変更（過去データも移行）</button>
       </div>
+
+      <div class="box" id="drawerAdminQuick" style="display:none;">
+        <h3>ワンタップ操作（個人 / 全員）</h3>
+        <select id="drawerTargetSelect" class="input"></select>
+        <div class="preset-row">
+          <button class="chip" onclick="setQuickGrant(100000)">10万</button>
+          <button class="chip" onclick="setQuickGrant(100000000)">1億</button>
+          <button class="chip" onclick="setQuickGrant(10000000000)">100億</button>
+          <button class="chip" onclick="setQuickGrant(1000000000000)">1兆</button>
+        </div>
+        <input type="number" id="drawerGrantInput" class="input" value="1000000000" min="0" step="any" />
+        <input type="text" id="drawerGiftLine" class="input" placeholder="セリフ（個人は本人とsakuのみ表示）" maxlength="80" />
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px;">
+          <button class="btn btn-brass" onclick="sendGift('personal','add')">増やす</button>
+          <button class="btn btn-danger" onclick="sendGift('personal','sub')">減らす</button>
+          <button class="btn" onclick="sendGift('personal','set')">指定</button>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; margin-top:6px;">
+          <button class="btn btn-brass" onclick="sendGift('all','add')">全員+</button>
+          <button class="btn btn-danger" onclick="sendGift('all','sub')">全員-</button>
+          <button class="btn" onclick="sendGift('all','set')">全員=</button>
+        </div>
+      </div>
+
       <div class="box">
         <button class="btn" id="menuSoundBtn" style="width:100%;" onclick="toggleSound()">サウンド：ON</button>
         <a class="btn" style="width:100%; margin-top:8px; text-decoration:none; display:block; text-align:center;" href="https://s9-community.vercel.app/" target="_blank" rel="noopener">S9 Community</a>
@@ -365,11 +427,9 @@
         <button class="btn" id="authTabRegister" style="flex:1;" onclick="switchAuthMode('register')">新規登録</button>
       </div>
       <h2 class="serif" style="margin:0 0 10px; font-size:1rem; color:var(--brass);" id="authTitle">ログイン</h2>
-      <div style="font-size:0.74rem; color:#e29ca6; margin-bottom:8px;">※特殊文字は使えません（半角英数字・ひらがな・カタカナ・漢字のみ）</div>
-      <button type="button" id="altAccountNoticeBtn" class="btn btn-danger" style="width:100%; margin-bottom:10px; display:none;" onclick="closeAuthModal(); openPreAuthModal();">
-        別垢がある人はこちらを押してください（ない人は何も押さなくてOK）
-      </button>
-      <input type="text" id="authUserInput" class="input" placeholder="ユーザー名（2文字以上）" maxlength="24" />
+      <div style="font-size:0.74rem; color:#e29ca6; margin-bottom:8px;">※ログイン・登録ともに特殊文字を使うのはやめてー！（半角英数字・ひらがな・カタカナ・漢字のみ）</div>
+      <input type="text" id="authInviteInput" class="input" placeholder="招待コード（例: S9-SAKURA）" maxlength="32" />
+      <input type="text" id="authUserInput" class="input" placeholder="ユーザー名（特殊文字不可・2文字以上）" maxlength="24" />
       <input type="password" id="authPassInput" class="input" placeholder="パスワード（4文字以上）" maxlength="64" />
       <div style="display:flex; gap:8px; justify-content:flex-end;">
         <button class="btn" onclick="closeAuthModal()">閉じる</button>
@@ -377,6 +437,158 @@
       </div>
     </div>
   </div>
+
+  <!-- Admin Modal -->
+  <div class="backdrop modal" id="adminModal" onclick="if(event.target===this) closeAdminModal()">
+    <div class="modal-card">
+      <h2 class="serif" style="margin:0 0 12px; font-size:1rem; color:var(--brass);">管理者パネル</h2>
+      <div id="adminAuthStep">
+        <input type="text" id="adminNameInput" class="input" placeholder="管理者名" />
+        <input type="password" id="adminPassInput" class="input" placeholder="パスワード" />
+        <button class="btn btn-brass" style="width:100%;" onclick="verifyAdminLogin()">認証</button>
+      </div>
+      <div id="adminFullPanel" style="display:none;">
+        <div class="admin-tabs" style="grid-template-columns: repeat(5, 1fr);">
+          <button type="button" class="admin-tab active" id="aTabCoins" onclick="switchAdminTab('coins')">コイン</button>
+          <button type="button" class="admin-tab" id="aTabChat" onclick="switchAdminTab('chat')">チャット</button>
+          <button type="button" class="admin-tab" id="aTabConfig" onclick="switchAdminTab('config')">設定・JP</button>
+          <button type="button" class="admin-tab" id="aTabLog" onclick="switchAdminTab('log')">ログ</button>
+          <button type="button" class="admin-tab" id="aTabVerif" onclick="switchAdminTab('verif')">認証確認</button>
+        </div>
+
+        <div class="admin-pane active" id="aPaneCoins">
+          <div class="box">
+            <h3>対象プレイヤー & コイン操作</h3>
+            <select id="modalTargetSelect" class="input"></select>
+            <div class="preset-row">
+              <button class="chip" onclick="setModalGrant(1000000)">100万</button>
+              <button class="chip" onclick="setModalGrant(100000000)">1億</button>
+              <button class="chip" onclick="setModalGrant(1000000000)">10億</button>
+              <button class="chip" onclick="setModalGrant(1000000000000)">1兆</button>
+            </div>
+            <input type="number" id="modalCoinInput" class="input" value="100000000" min="0" step="any" />
+            <input type="text" id="modalGiftLine" class="input" placeholder="セリフ（個人は本人とsakuのみ表示）" maxlength="80" />
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; margin-bottom:6px;">
+              <button class="btn btn-brass" onclick="modalGift('personal','add')">個人に加算</button>
+              <button class="btn btn-danger" onclick="modalGift('personal','sub')">個人から減算</button>
+              <button class="btn" onclick="modalGift('personal','set')">個人を指定</button>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px;">
+              <button class="btn btn-brass" onclick="modalGift('all','add')">全員に加算</button>
+              <button class="btn btn-danger" onclick="modalGift('all','sub')">全員から減算</button>
+              <button class="btn" onclick="modalGift('all','set')">全員を指定</button>
+            </div>
+
+            <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--line);">
+              <h3>プレイヤー名変更（過去データ一括移行）</h3>
+              <input type="text" id="adminRenameInput" class="input" placeholder="選択中のプレイヤーの新しい名前" maxlength="24" />
+              <button type="button" class="btn btn-brass" id="adminRenameBtn" style="width:100%;" onclick="adminRenamePlayer()">名前を変更して移行</button>
+            </div>
+
+            
+            <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--line);">
+              <h3>バンク残高の確認・変更 / 一時凍結</h3>
+              <input type="number" id="adminVaultInput" class="input" placeholder="バンク残高を設定（例: 1000000）" min="0" step="any" />
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+                <button type="button" class="btn btn-brass" onclick="adminSetVault()">バンク反映</button>
+                <button type="button" class="btn btn-danger" onclick="adminToggleFreeze()">凍結 / 解除</button>
+              </div>
+            </div>
+
+            
+            <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--line);">
+              <h3>転生（Rank）の管理者変更</h3>
+              <input type="number" id="adminRankInput" class="input" placeholder="新しいRank（例: 0, 1, 5）" min="0" max="999" step="1" />
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+                <button type="button" class="btn btn-brass" onclick="adminSetRank()">Rankを反映</button>
+                <button type="button" class="btn" onclick="adminResetRank()">Rankを0にリセット</button>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:6px; margin-top:12px; padding-top:10px; border-top:1px solid var(--line);">
+              <button class="btn" style="flex:1;" onclick="forceLogoutTarget()">強制ログアウト</button>
+              <button class="btn btn-danger" style="flex:1;" onclick="openDeleteConfirm()">垢消し確認...</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-pane" id="aPaneChat">
+          <div class="box">
+            <h3>タイムアウト・固定文・全削除</h3>
+            <select id="adminChatTarget" class="input"></select>
+            <div class="preset-row">
+              <button class="chip" onclick="setChatTimeout(null, 60)">1分TO</button>
+              <button class="chip" onclick="setChatTimeout(null, 300)">5分TO</button>
+              <button class="chip" onclick="setChatTimeout(null, 1800)">30分TO</button>
+              <button class="chip" onclick="setChatTimeout(null, 0)">TO解除</button>
+            </div>
+            <input type="text" id="adminPinInput" class="input" placeholder="全体チャットの固定お知らせ" maxlength="100" />
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-brass" style="flex:1;" onclick="saveChatPin()">固定文を保存</button>
+              <button class="btn btn-danger" style="flex:1;" onclick="clearGlobalChat()">全体チャット全削除</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-pane" id="aPaneConfig">
+          <div class="box" style="margin-bottom:10px;">
+            <h3>ジャックポットプール & 上限キャップ</h3>
+            <div class="preset-row">
+              <button class="chip" onclick="setAdminJpInput(1000000)">100万</button>
+              <button class="chip" onclick="setAdminJpInput(100000000)">1億</button>
+              <button class="chip" onclick="setAdminJpInput(10000000000)">100億</button>
+            </div>
+            <input type="number" id="adminJpInput" class="input" value="1000000" min="0" step="any" />
+            <label style="font-size:0.72rem; color:var(--muted);">JP上限キャップ（上がりすぎ防止）</label>
+            <input type="number" id="adminJpCapInput" class="input" value="100000000000" min="1000000" step="any" />
+            <button class="btn btn-brass" style="width:100%;" onclick="applyAdminJackpot()">JP・上限を反映</button>
+          </div>
+          <div class="box">
+            <h3>配当倍率設定</h3>
+            <input type="number" id="payoutScaleInput" class="input" value="1.0" step="0.05" min="0.5" max="10" />
+            <button class="btn btn-brass" style="width:100%;" onclick="saveEconomyConfig()">保存</button>
+          </div>
+        </div>
+
+        <div class="admin-pane" id="aPaneLog">
+          <div class="box" style="margin-bottom:10px;">
+            <div style="font-size:0.74rem; color:var(--muted);" id="dbStatusText">待機中</div>
+            <button class="btn" style="width:100%; margin-top:8px;" onclick="loadUsersOnceForAdmin()">Firebase から取得</button>
+          </div>
+          <div class="audit" id="adminAuditLogList"></div>
+        </div>
+      </div>
+
+        <div class="admin-pane" id="aPaneVerif">
+          <div class="box">
+            <h3>事前認証の申請一覧（管理者専用）</h3>
+            <div style="font-size:0.72rem; color:var(--muted); margin-bottom:8px;">※名前入力欄はなし（特殊文字回避）。選択したアカウントを確認後に削除できます。</div>
+            <div id="adminVerifList"></div>
+          </div>
+        </div>
+
+      <div style="display:flex; justify-content:flex-end; margin-top:12px;">
+        <button class="btn" onclick="closeAdminModal()">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirm Modal -->
+  <div class="backdrop confirm" id="deleteConfirmModal" onclick="if(event.target===this) closeDeleteConfirm()">
+    <div class="modal-card" style="max-width:380px; border-color:rgba(159,42,60,0.85);">
+      <h2 class="serif" style="margin:0 0 8px; font-size:1rem; color:#e29ca6;">アカウント完全削除の確認</h2>
+      <p style="margin:0 0 12px; font-size:0.78rem; color:var(--muted); line-height:1.5;">
+        対象: <strong id="deleteTargetLabel" style="color:var(--ink);"></strong><br/>
+        強制ログアウトを送信し、Firebase とローカルからアカウントを完全削除します。
+      </p>
+      <input type="text" id="deleteConfirmInput" class="input" placeholder="確認のため対象ユーザー名を入力" />
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button class="btn" onclick="closeDeleteConfirm()">キャンセル</button>
+        <button class="btn btn-danger" onclick="confirmDeleteUser()">削除を実行する</button>
+      </div>
+    </div>
+  </div>
+
 
   <!-- Logout Warning Modal -->
   <div class="backdrop modal" id="logoutWarnModal" onclick="if(event.target===this) closeLogoutWarnModal()">
@@ -393,10 +605,14 @@
     </div>
   </div>
 
-  <!-- Pre-Auth Verification Modal -->
+  <!-- Pre-Auth Verification Modal (no name input) -->
   <div class="backdrop modal" id="preAuthModal" onclick="if(event.target===this) closePreAuthModal()">
     <div class="modal-card" style="max-width:440px;">
-      <h2 class="serif" style="margin:0 0 10px; font-size:1rem; color:var(--brass);">別垢の事前確認</h2>
+      <h2 class="serif" style="margin:0 0 10px; font-size:1rem; color:var(--brass);">招待コード・事前認証</h2>
+      <p style="margin:0 0 10px; font-size:0.78rem; color:var(--muted); line-height:1.5;">
+        オープンチャットの名前は特殊文字で反応しないため、<strong>名前を入力する場所はありません</strong>。<br/>
+        招待コードとアカウント所持数を確認してください。
+      </p>
       <input type="text" id="verifInviteInput" class="input" placeholder="招待コード（必須）" maxlength="32" />
       <div style="font-size:0.78rem; margin-bottom:6px;">アカウントは何個持っていますか？</div>
       <select id="verifCountSelect" class="input" onchange="renderVerifAccountChoices()">
@@ -405,7 +621,7 @@
         <option value="3" selected>3個（3つ選択してください）</option>
         <option value="4">4個以上</option>
       </select>
-      <div id="verifSelectGuide" style="font-size:0.74rem; color:var(--brass-bright); margin-bottom:4px;"></div>
+      <div id="verifSelectGuide" style="font-size:0.74rem; color:var(--brass-bright); margin-bottom:4px;">垢が3ならその垢を選択してください</div>
       <div class="choice-grid" id="verifChoices"></div>
       <label style="display:flex; align-items:center; gap:8px; font-size:0.76rem; margin:10px 0 14px; cursor:pointer;">
         <input type="checkbox" id="verifConfirmCheck" />
@@ -413,41 +629,50 @@
       </label>
       <div style="display:flex; gap:8px; justify-content:flex-end;">
         <button class="btn" onclick="closePreAuthModal()">閉じる</button>
-        <button class="btn btn-brass" onclick="submitPreAuthVerification()">送信して新規登録に戻る</button>
+        <button class="btn btn-brass" onclick="submitPreAuthVerification()">認証を送信して続行</button>
       </div>
     </div>
   </div>
 
   <script>
     const DB_URL = "https://saku-casino-db-default-rtdb.firebaseio.com";
-    const RESERVED_ADMIN_NAME = "saku";
+    const ADMIN_NAME = "saku", ADMIN_PASS = "0309saku";
     const INFINITE_CAP = 1e300;
     const INITIAL_JP = 1000000;
-    const DEFAULT_JP_CAP = 100000000000;
+    const DEFAULT_JP_CAP = 100000000000; // 1000億上限（上がりすぎ防止）
     const INITIAL_MEMBER_COINS = 100000;
 
     const USERS_KEY = "saku_royale_users_v2";
     const SESSION_KEY = "saku_royale_session_v2";
+    const AUDIT_KEY = "saku_royale_audit_v2";
     const JP_POOL_KEY = "saku_royale_jp_v2";
     const JP_CAP_KEY = "saku_royale_jp_cap_v2";
-    const RENAME_NOTICE_KEY = "saku_royale_renamed_notice_v2";
+    const ECON_KEY = "saku_royale_econ_v2";
 
     const PAGE_ENTERED_AT = Date.now();
-    let seenGiftKeys = new Set(), seenJpKeys = new Set();
+    let seenGiftKeys = new Set();
+    let seenJpKeys = new Set();
+
     let abbrMode = localStorage.getItem("saku_abbr_v2") === "1";
     let jpCap = Math.max(INITIAL_JP, Number(localStorage.getItem(JP_CAP_KEY)) || DEFAULT_JP_CAP);
     let jpPool = Math.min(jpCap, Number(localStorage.getItem(JP_POOL_KEY)) || INITIAL_JP);
+    let econ = { payoutScale: 1.0 };
+    try { const se = JSON.parse(localStorage.getItem(ECON_KEY) || "null"); if (se && Number(se.payoutScale) > 0) econ.payoutScale = Number(se.payoutScale); } catch (_) {}
+
     let session = null;
     try { const s = JSON.parse(localStorage.getItem(SESSION_KEY) || "null"); if (s && s.username && s.username !== "Guest") session = s; } catch (_) {}
+    let isAdminAuth = !!(session && session.role === "ADMIN" && session.username === ADMIN_NAME);
 
     let currentGame = "roulette", bet = 1000, lastWinAmount = 0, soundOn = true, authMode = "login";
+    let auditLogs = [];
+    try { auditLogs = JSON.parse(localStorage.getItem(AUDIT_KEY) || "[]"); } catch (_) {}
     let sessionLoginAt = Date.now();
-    let chatMode = "global", chatDmTarget = "", chatPinText = "", chatMessages = [];
-    let chatLastSentAt = 0, chatTimeoutUntil = 0, chatLastSeenTs = Date.now(), chatHasUnread = false;
-    let verifSelectedAccounts = [];
-    let slotFastSpin = localStorage.getItem("saku_slot_fast") === "1";
-    let publicUsersCache = {}; // Firebase上の全プレイヤー一覧（ランキング＆DM用）
 
+    /* Chat State */
+    let chatMode = "global", chatDmTarget = "", chatPinText = "", chatMessages = [];
+    let chatLastSentAt = 0, chatLastSentText = "", chatTimeoutUntil = 0, chatLastSeenTs = Date.now(), chatHasUnread = false;
+
+    /* Gold Leaf Confetti FX */
     const fxCanvas = document.getElementById("fxCanvas"), fxCtx = fxCanvas.getContext("2d");
     let particles = [];
     function resizeFx() { fxCanvas.width = innerWidth; fxCanvas.height = innerHeight; }
@@ -471,89 +696,186 @@
       if (particles.length) requestAnimationFrame(stepFx);
     }
 
-    function clampInf(n) { const v = Number(n); if (!Number.isFinite(v) || v < 0) return 0; return v >= INFINITE_CAP ? INFINITE_CAP : Math.floor(v); }
+    function clampInf(n) {
+      const v = Number(n);
+      if (!Number.isFinite(v) || v < 0) return 0;
+      return v >= INFINITE_CAP ? INFINITE_CAP : Math.floor(v);
+    }
+
     function addToJackpotPool(delta) {
       const next = jpPool + Math.max(0, Number(delta) || 0);
       if (next >= jpCap) {
+        // 上限到達時は自動放出ボーナス（10%を現在プレイヤーへ、残りを初期JPへリセット）
+        const overflow = Math.floor((next - jpCap) * 0.01);
         jpPool = INITIAL_JP;
         localStorage.setItem(JP_POOL_KEY, String(jpPool));
         fetch(`${DB_URL}/jackpot.json`, { method: "PUT", body: String(jpPool) }).catch(() => {});
-        return;
+        if (overflow > 0 && session) addDeltaCoins(overflow, true, "JP CAP RESET");
+        return overflow;
       }
       jpPool = clampInf(next);
       localStorage.setItem(JP_POOL_KEY, String(jpPool));
       fetch(`${DB_URL}/jackpot.json`, { method: "PUT", body: String(jpPool) }).catch(() => {});
+      return 0;
     }
+
     function fmtNum(n) {
       const v = Number(n) || 0;
       if (!Number.isFinite(v) || v >= 1e30) return "∞";
       const units = [[1e24, "𥝱"], [1e20, "垓"], [1e16, "京"], [1e12, "兆"], [1e8, "億"], [1e4, "万"]];
-      if (abbrMode || String(Math.floor(v)).length >= 10) {
-        for (const [div, u] of units) if (v >= div) return (v / div).toFixed(2).replace(/\.00$/, "") + u;
+      const digits = String(Math.floor(v)).length;
+      if (abbrMode || digits >= 10) {
+        for (const [div, u] of units) {
+          if (v >= div) return (v / div).toFixed(2).replace(/\.00$/, "") + u;
+        }
       }
       return Math.floor(v).toLocaleString();
     }
+
     function toggleAbbr() { abbrMode = !abbrMode; localStorage.setItem("saku_abbr_v2", abbrMode ? "1" : "0"); syncHud(); if (session) renderCurrentGame(); }
+
     function loadUsers() { try { const obj = JSON.parse(localStorage.getItem(USERS_KEY) || "{}"); delete obj.Guest; return obj; } catch (_) { return {}; } }
-    function saveLocalUsers(users) { if (users && users.Guest) delete users.Guest; localStorage.setItem(USERS_KEY, JSON.stringify(users)); }
+    function saveLocalUsers(users) { if (users && users.Guest) delete users.Guest; localStorage.setItem(USERS_KEY, JSON.stringify(users)); refreshAdminSelects(users); }
+    function refreshAdminSelects(usersObj = loadUsers()) {
+      const prevD = document.getElementById("drawerTargetSelect")?.value;
+      const prevM = document.getElementById("modalTargetSelect")?.value;
+      const prevC = document.getElementById("adminChatTarget")?.value;
+      const entries = Object.entries(usersObj || {}).filter(([k]) => k && k !== "Guest" && k !== ADMIN_NAME).sort((a, b) => (b[1]?.lastLoginAt || 0) - (a[1]?.lastLoginAt || 0));
+      const html = entries.length ? entries.map(([n, u]) => `<option value="${n}">${n} (R${u?.prestige || 0} · ${fmtNum(u?.coins || 0)})</option>`).join("") : `<option value="">対象なし</option>`;
+      [["drawerTargetSelect", prevD], ["modalTargetSelect", prevM], ["adminChatTarget", prevC]].forEach(([id, prev]) => {
+        const el = document.getElementById(id); if (!el) return; el.innerHTML = html;
+        if (prev && entries.some(([n]) => n === prev)) el.value = prev;
+      });
+    }
+
     async function saveUserToFirebase(username, data) {
       if (!username || username === "Guest") return;
       try { await fetch(`${DB_URL}/users/${encodeURIComponent(username)}.json`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) }); } catch (_) {}
     }
 
+    async function loadUsersOnceForAdmin() {
+      const st = document.getElementById("dbStatusText"); if (st) st.textContent = "取得中...";
+      try {
+        const res = await fetch(`${DB_URL}/users.json`, { cache: "no-store" });
+        const remote = (await res.json()) || {}; delete remote.Guest;
+        Object.keys(remote).forEach(k => { if (remote[k]?.deleted) delete remote[k]; });
+        saveLocalUsers(remote);
+        if (st) st.textContent = `${Object.keys(remote).length} 名取得`;
+      } catch (_) { if (st) st.textContent = "取得失敗"; }
+    }
+
+    function pushAudit(msg) {
+      auditLogs.unshift(`${new Date().toLocaleTimeString()} · ${msg}`); auditLogs = auditLogs.slice(0, 50);
+      localStorage.setItem(AUDIT_KEY, JSON.stringify(auditLogs));
+      const el = document.getElementById("adminAuditLogList"); if (el) el.innerHTML = auditLogs.map(x => `<div>${x}</div>`).join("");
+    }
+
+    const isAdmin = () => isAdminAuth || (session && session.role === "ADMIN" && session.username === ADMIN_NAME);
     const getUserObj = () => (session ? (loadUsers()[session.username] || { coins: 0, vault: 0, prestige: 0, quests: {} }) : { coins: 0, vault: 0, prestige: 0, quests: {} });
     const getCoins = () => clampInf(getUserObj().coins || 0);
     const getVault = () => clampInf(getUserObj().vault || 0);
     const getPrestige = () => Math.max(0, Number(getUserObj().prestige || 0));
-    const getPrestigeBonusMult = () => 1 + getPrestige() * 0.15; // 1ランクごとに +15%（上限なし）
-    const getStartCoinsForRank = rank => Math.min(1e12, INITIAL_MEMBER_COINS * Math.pow(10, Math.max(0, rank)));
-    const getPrestigeThreshold = rank => Math.min(INFINITE_CAP, 10000000 * Math.pow(10, Math.max(0, rank))); // 10倍ずつ増加
+    const getPrestigeMult = () => 1 + getPrestige() * 0.15;
+    const scaledPayout = b => Math.max(1, Math.round(Number(b) * econ.payoutScale * getPrestigeMult()));
 
-    function getRankBadgeInfo(rank) {
-      if (rank >= 12) return { label: "IMMORTAL", cls: "emperor" };
-      if (rank >= 8)  return { label: "EMPEROR", cls: "emperor" };
-      if (rank >= 5)  return { label: "ROYAL", cls: "royal" };
-      if (rank >= 3)  return { label: "GOLD", cls: "gold" };
-      if (rank >= 2)  return { label: "SILVER", cls: "silver" };
-      if (rank >= 1)  return { label: "BRONZE", cls: "bronze" };
-      return null;
-    }
-    function renderRankBadge(rank) {
-      const info = getRankBadgeInfo(Number(rank) || 0);
-      if (!info) return "";
-      return `<span class="rank-badge ${info.cls}">${info.label}</span>`;
-    }
-
-    const scaledPayout = b => Math.max(1, Math.round(Number(b)));
-    const scaledSidePayout = b => Math.max(1, Math.round(Number(b) * getPrestigeBonusMult()));
-
+    /* Quests / Milestones for endless replay */
     function bumpQuest(key, add = 1) {
       if (!session) return;
-      const users = loadUsers(), cur = users[session.username] || { username: session.username, coins: INITIAL_MEMBER_COINS, vault: 0, prestige: 0, quests: {} };
-      const q = { ...(cur.quests || {}) }; q[key] = (Number(q[key]) || 0) + add;
+      const users = loadUsers();
+      const cur = users[session.username] || { username: session.username, coins: INITIAL_MEMBER_COINS, vault: 0, prestige: 0, quests: {} };
+      const q = { ...(cur.quests || {}) };
+      q[key] = (Number(q[key]) || 0) + add;
       users[session.username] = { ...cur, quests: q, updatedAt: Date.now() };
-      saveLocalUsers(users); saveUserToFirebase(session.username, { quests: q, updatedAt: users[session.username].updatedAt });
+      saveLocalUsers(users);
+      saveUserToFirebase(session.username, { quests: q, updatedAt: users[session.username].updatedAt });
     }
-    function showRenamedNoticeIfNeeded() {
-      const el = document.getElementById("renameNoticeBanner"); if (!el) return;
-      const flag = localStorage.getItem(RENAME_NOTICE_KEY);
-      if (flag) { el.textContent = flag; el.classList.add("show"); localStorage.removeItem(RENAME_NOTICE_KEY); }
+
+    function getPrestigeThreshold(rank) {
+      return 10000000 * Math.pow(10, Math.min(rank, 8)); // 1000万 → 1億 → 10億 → ...
     }
+
     function doPrestige() {
       if (!session) return;
-      const rank = getPrestige(), req = getPrestigeThreshold(rank), total = getCoins() + getVault();
+      const rank = getPrestige();
+      const req = getPrestigeThreshold(rank);
+      const total = getCoins() + getVault();
       if (total < req) { alert(`転生には総資産 ${fmtNum(req)} 以上が必要です。`); return; }
+      if (!confirm(`Rank ${rank} → Rank ${rank + 1} に転生しますか？\n所持コインとバンクはリセットされますが、全配当倍率 +15% が永続付与されます。`)) return;
       const nextRank = rank + 1;
-      const nextStart = getStartCoinsForRank(nextRank);
-      if (!confirm(`Rank ${rank} → Rank ${nextRank} に転生しますか？\n・報酬倍率: ${(1 + nextRank * 0.15).toFixed(2)}x\n・初期コイン: ${fmtNum(nextStart)}`)) return;
-      const users = loadUsers(), cur = users[session.username] || {};
-      users[session.username] = { ...cur, coins: nextStart, vault: 0, prestige: nextRank, updatedAt: Date.now() };
-      saveLocalUsers(users); saveUserToFirebase(session.username, users[session.username]);
-      burstGold(110); syncHud(); renderBank();
+      const users = loadUsers();
+      const cur = users[session.username] || {};
+      users[session.username] = {
+        ...cur,
+        coins: INITIAL_MEMBER_COINS,
+        vault: 0,
+        prestige: nextRank,
+        updatedAt: Date.now()
+      };
+      saveLocalUsers(users);
+      saveUserToFirebase(session.username, users[session.username]);
+      pushAudit(`転生: ${session.username} Rank ${nextRank}`);
+      burstGold(90);
+  
+    /* Merged enhancements: rename notice, admin vault edit, freeze toggle, drift detection */
+    const RENAME_NOTICE_KEY = "saku_royale_renamed_notice_v2";
+    function showRenamedNoticeIfNeeded() {
+      const el = document.getElementById("renameNoticeBanner");
+      if (!el) return;
+      const flag = localStorage.getItem(RENAME_NOTICE_KEY);
+      if (flag) {
+        el.textContent = flag;
+        el.classList.add("show");
+        localStorage.removeItem(RENAME_NOTICE_KEY);
+      }
     }
+
+    async function adminSetVault() {
+      if (!isAdmin()) return;
+      const target = document.getElementById("modalTargetSelect")?.value;
+      if (!target || target === "Guest") return;
+      const val = clampInf(document.getElementById("adminVaultInput")?.value || 0);
+      const now = Date.now();
+      const users = loadUsers();
+      users[target] = { ...(users[target] || { username: target, coins: 0 }), username: target, vault: val, updatedAt: now };
+      saveLocalUsers(users);
+      await saveUserToFirebase(target, { vault: val, updatedAt: now });
+      pushAudit(`バンク変更: ${target} → ${fmtNum(val)}`);
+      await emitPlayerChangeNotice("personal", target, `バンク残高が ${fmtNum(val)} に変更されました`, (document.getElementById("modalGiftLine")?.value || document.getElementById("drawerGiftLine")?.value || ""), { mode: "set", actionType: "vault", amount: val });
+      if (session && session.username === target) syncHud();
+    }
+
+    async function adminToggleFreeze() {
+      if (!isAdmin()) return;
+      const target = document.getElementById("modalTargetSelect")?.value;
+      if (!target || target === "Guest") return;
+      const users = loadUsers();
+      const cur = users[target] || {};
+      const nextFrozen = !cur.frozen;
+      const now = Date.now();
+      users[target] = { ...cur, username: target, frozen: nextFrozen, updatedAt: now };
+      saveLocalUsers(users);
+      await saveUserToFirebase(target, { frozen: nextFrozen, updatedAt: now });
+      pushAudit(`${nextFrozen ? "凍結" : "凍結解除"}: ${target}`);
+      await emitPlayerChangeNotice("personal", target, nextFrozen ? "アカウントが一時凍結されました" : "アカウントの凍結が解除されました", (document.getElementById("modalGiftLine")?.value || document.getElementById("drawerGiftLine")?.value || ""), { mode: "set", actionType: "freeze", amount: 0 });
+    }
+
+    function checkClockDrift(serverTs) {
+      if (!serverTs) return;
+      const diffMs = Math.abs(Date.now() - Number(serverTs));
+      if (diffMs > 120000) {
+        pushAudit(`時刻ズレ検知: 約${Math.round(diffMs / 1000)}秒`);
+      }
+    }
+
+    showRenamedNoticeIfNeeded();
+    syncHud();
+      renderBank();
+    }
+
     function updateWallet({ coins = null, vault = null, lastDaily = null }) {
       if (!session) return;
-      const users = loadUsers(), cur = users[session.username] || { username: session.username, coins: INITIAL_MEMBER_COINS, vault: 0, prestige: 0, quests: {} };
+      const users = loadUsers();
+      const cur = users[session.username] || { username: session.username, coins: INITIAL_MEMBER_COINS, vault: 0, prestige: 0, quests: {} };
       users[session.username] = {
         ...cur, username: session.username,
         coins: coins !== null ? clampInf(coins) : clampInf(cur.coins || 0),
@@ -561,25 +883,34 @@
         lastDaily: lastDaily !== null ? lastDaily : (cur.lastDaily || ""),
         updatedAt: Date.now()
       };
-      saveLocalUsers(users); saveUserToFirebase(session.username, users[session.username]);
-      if (publicUsersCache[session.username]) publicUsersCache[session.username] = { ...publicUsersCache[session.username], ...users[session.username] };
-      syncHud();
+      saveLocalUsers(users); saveUserToFirebase(session.username, users[session.username]); syncHud();
       if (currentGame === "bank") updateBankDynamic();
     }
-    function escapeHtml(s) { return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m])); }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
     function showJpBanner(winner, amount) {
       const el = document.getElementById("jpBanner"); if (!el) return;
-      el.innerHTML = `JACKPOT — <strong>${escapeHtml(winner)}</strong> が <strong>+${fmtNum(amount)}</strong> を獲得`;
+      el.innerHTML = `JACKPOT — <strong>${escapeHtml(winner)}</strong> が <strong>+${fmtNum(amount)}</strong> を獲得（プール初期化）`;
       el.classList.add("show"); clearTimeout(showJpBanner._t); showJpBanner._t = setTimeout(() => el.classList.remove("show"), 5500);
     }
+
     function showGiftToast(from, target, amount, mode, quote, scope) {
       const el = document.getElementById("giftToast"); if (!el) return;
       const tag = scope === "all" ? "全員" : "個人";
-      const isStatus = String(quote || "").startsWith("【通知】");
-      const amtText = isStatus ? String(quote).replace(/^【通知】/, "") : (mode === "set" ? `残高を ${fmtNum(amount)} に設定` : (mode === "sub" ? `-${fmtNum(amount)} 減算` : `+${fmtNum(amount)} 配布`));
-      el.innerHTML = `<div>[${tag}] <strong>${escapeHtml(from)}</strong> → <strong>${escapeHtml(target)}</strong> : ${escapeHtml(amtText)}</div>${!isStatus && quote ? `<div class="quote">「${escapeHtml(quote)}」</div>` : ""}`;
+      const isStatusNotice = String(quote || "").startsWith("【通知】");
+      const amtText = isStatusNotice
+        ? String(quote).replace(/^【通知】/, "")
+        : (mode === "set" ? `残高を ${fmtNum(amount)} に設定` : (mode === "sub" ? `-${fmtNum(amount)} 減算` : `+${fmtNum(amount)} 配布`));
+      const quoteLine = isStatusNotice
+        ? `<div class="quote" style="font-style:normal; font-size:0.74rem; color:var(--muted);">（セリフ未入力のため変更内容を自動通知）</div>`
+        : (quote ? `<div class="quote">「${escapeHtml(quote)}」</div>` : "");
+      el.innerHTML = `<div>[${tag}] <strong>${escapeHtml(from)}</strong> → <strong>${escapeHtml(target)}</strong> : ${escapeHtml(amtText)}</div>${quoteLine}`;
       el.classList.add("show"); clearTimeout(showGiftToast._t); showGiftToast._t = setTimeout(() => el.classList.remove("show"), 4800);
     }
+
     function showWinBanner(amount, label = "") {
       const el = document.getElementById("winBanner"); if (!el) return;
       el.classList.add("show");
@@ -589,20 +920,24 @@
         el.textContent = `${label ? label + "  " : ""}+${fmtNum(amount * eased)}`;
         if (p < 1) requestAnimationFrame(step);
       };
-      requestAnimationFrame(step); setTimeout(() => el.classList.remove("show"), 2100);
+      requestAnimationFrame(step);
+      setTimeout(() => el.classList.remove("show"), 2100);
     }
+
     function addDeltaCoins(delta, trackWin = true, label = "") {
-      updateWallet({ coins: Math.max(0, getCoins() + Number(delta || 0)) });
+      const next = Math.max(0, getCoins() + Number(delta || 0));
+      updateWallet({ coins: next });
       if (delta > 0 && trackWin) {
         lastWinAmount = delta; syncHud();
         document.body.classList.remove("hit-pulse"); void document.body.offsetWidth; document.body.classList.add("hit-pulse");
         tone(523, 0.08, "triangle"); setTimeout(() => tone(659, 0.09, "triangle"), 70); setTimeout(() => tone(784, 0.14, "sine"), 140);
-        burstGold(delta >= bet * 10 ? 75 : 36); showWinBanner(delta, label);
+        burstGold(delta >= bet * 10 ? 75 : 36);
+        showWinBanner(delta, label);
       }
     }
+
     function syncHud() {
       const loggedIn = !!session;
-      const rank = getPrestige();
       document.getElementById("gameNav").style.display = loggedIn ? "flex" : "none";
       document.getElementById("coinBalance").textContent = fmtNum(getCoins());
       document.getElementById("bankBalance").textContent = fmtNum(getVault());
@@ -611,10 +946,15 @@
       document.getElementById("hudLastWin").textContent = fmtNum(lastWinAmount);
       document.getElementById("hudUserName").textContent = loggedIn ? session.username : "未ログイン";
       document.getElementById("drawerUserName").textContent = loggedIn ? session.username : "未ログイン";
-      document.getElementById("hudRoleBadge").innerHTML = loggedIn ? `${renderRankBadge(rank)} <span style="margin-left:4px;">R${rank} (${getPrestigeBonusMult().toFixed(2)}x)</span>` : "";
+      const rank = getPrestige();
+      document.getElementById("hudRoleBadge").textContent = loggedIn ? (session.role === "ADMIN" ? "· ADMIN" : `· Rank ${rank} (${getPrestigeMult().toFixed(2)}x)`) : "";
       document.getElementById("drawerLogoutBtn").style.display = loggedIn ? "block" : "none";
-      const rBox = document.getElementById("drawerRenameBox"); if (rBox) rBox.style.display = loggedIn ? "block" : "none";
-      const dot = document.getElementById("chatUnreadDot"); if (dot) dot.style.display = chatHasUnread && currentGame !== "chat" ? "inline-block" : "none";
+      const rBox = document.getElementById("drawerRenameBox");
+      if (rBox) rBox.style.display = loggedIn && session.username !== ADMIN_NAME ? "block" : "none";
+      document.getElementById("drawerAdminQuick").style.display = isAdmin() ? "block" : "none";
+      const dot = document.getElementById("chatUnreadDot");
+      if (dot) dot.style.display = chatHasUnread && currentGame !== "chat" ? "inline-block" : "none";
+      refreshAdminSelects();
     }
 
     const actx = typeof AudioContext !== "undefined" ? new AudioContext() : null;
@@ -627,18 +967,16 @@
       o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + dur);
     }
     function toggleSound() { soundOn = !soundOn; document.getElementById("menuSoundBtn").textContent = soundOn ? "サウンド：ON" : "サウンド：OFF"; }
-    function openMenuDrawer() { document.getElementById("menuDrawer").classList.add("open"); }
-    function closeMenuDrawer() { document.getElementById("menuDrawer").classList.remove("open"); }
-    function hasSpecialChar(str) { return !/^[A-Za-z0-9_\-ぁ-んァ-ヶ一-龠ー]+$/.test(String(str || "")); }
 
+    function openMenuDrawer() { document.getElementById("menuDrawer").classList.add("open"); if (isAdmin()) loadUsersOnceForAdmin(); }
+    function closeMenuDrawer() { document.getElementById("menuDrawer").classList.remove("open"); }
     function openAuthModal(m = "login") {
+      if (!preAuthPassed && !isAdmin()) { openPreAuthModal(); return; }
       authMode = m; const isLogin = m === "login";
       document.getElementById("authTitle").textContent = isLogin ? "ログイン" : "新規登録";
       document.getElementById("authSubmitBtn").textContent = isLogin ? "ログイン" : "登録";
       document.getElementById("authTabLogin").className = isLogin ? "btn btn-brass" : "btn";
       document.getElementById("authTabRegister").className = !isLogin ? "btn btn-brass" : "btn";
-      const altBtn = document.getElementById("altAccountNoticeBtn");
-      if (altBtn) altBtn.style.display = isLogin ? "none" : "block";
       document.getElementById("authModal").classList.add("open");
     }
     function closeAuthModal() { document.getElementById("authModal").classList.remove("open"); }
@@ -651,14 +989,16 @@
 
     async function submitAuth() {
       const username = document.getElementById("authUserInput").value.trim(), pass = document.getElementById("authPassInput").value;
-      if (hasSpecialChar(username)) { alert("特殊文字は使えません！"); return; }
-      if (username.toLowerCase() === RESERVED_ADMIN_NAME) { alert("その名前は使用できません。"); return; }
+      if (hasSpecialChar(username)) { alert("ログインの時も特殊文字使うのやめてー！"); return; }
       if (username.length < 2 || pass.length < 4 || username.toLowerCase() === "guest") { alert("ユーザー名（2文字以上）とパスワード（4文字以上）を入力してください。"); return; }
       const pwHash = await hashPassword(pass), now = Date.now();
       let remoteUser = null;
       try { const res = await fetch(`${DB_URL}/users/${encodeURIComponent(username)}.json`, { cache: "no-store" }); remoteUser = await res.json(); } catch (_) {}
       const users = loadUsers();
       if (authMode === "register") {
+        const existingNames = Object.keys(users).filter(k => k && k !== "Guest" && k !== username);
+        if (existingNames.length && !confirm("サブアカウントを作成する場合、現在使っているアカウントは消去されます。続行しますか？")) return;
+        for (const oldN of existingNames) { delete users[oldN]; try { await fetch(`${DB_URL}/users/${encodeURIComponent(oldN)}.json`, { method: "DELETE" }); } catch (_) {} }
         if ((remoteUser && !remoteUser.deleted) || users[username]) { alert("そのユーザー名は登録済みです。"); return; }
         users[username] = { username, pwHash, coins: INITIAL_MEMBER_COINS, vault: 0, prestige: 0, quests: {}, online: true, forceLogout: false, lastLoginAt: now, updatedAt: now };
       } else {
@@ -668,87 +1008,137 @@
       }
       try { await fetch(`${DB_URL}/forced_logouts/${encodeURIComponent(username)}.json`, { method: "DELETE" }); } catch (_) {}
       saveLocalUsers(users); await saveUserToFirebase(username, users[username]);
-      session = { username, role: "USER" }; sessionLoginAt = Date.now();
-      localStorage.setItem(SESSION_KEY, JSON.stringify(session));
-      closeAuthModal(); showRenamedNoticeIfNeeded(); syncHud(); renderCurrentGame();
+      session = { username, role: username === ADMIN_NAME ? "ADMIN" : "USER" };
+      sessionLoginAt = Date.now();
+      isAdminAuth = session.role === "ADMIN"; localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      closeAuthModal(); syncHud(); renderCurrentGame();
+    }
+
+    /* Core migration helper used by both user self-rename and admin rename */
+    async function migratePlayerName(oldName, newName, forceLogoutTargetClient = false) {
+      let remoteCheck = null;
+      try {
+        const res = await fetch(`${DB_URL}/users/${encodeURIComponent(newName)}.json`, { cache: "no-store" });
+        remoteCheck = await res.json();
+      } catch (_) {}
+      const users = loadUsers();
+      if ((remoteCheck && !remoteCheck.deleted) || users[newName]) {
+        return { ok: false, error: "その名前はすでに使われています。" };
+      }
+      let remoteOld = null;
+      try {
+        const res = await fetch(`${DB_URL}/users/${encodeURIComponent(oldName)}.json`, { cache: "no-store" });
+        remoteOld = await res.json();
+      } catch (_) {}
+
+      const now = Date.now();
+      const base = remoteOld || users[oldName] || { coins: INITIAL_MEMBER_COINS, vault: 0, prestige: 0, quests: {} };
+      const migrated = { ...base, username: newName, lastLoginAt: now, updatedAt: now };
+
+      try {
+        await fetch(`${DB_URL}/users/${encodeURIComponent(newName)}.json`, {
+          method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(migrated)
+        });
+        await fetch(`${DB_URL}/users/${encodeURIComponent(oldName)}.json`, { method: "DELETE" });
+
+        const toRes = await fetch(`${DB_URL}/chat_timeouts/${encodeURIComponent(oldName)}.json`, { cache: "no-store" });
+        const toVal = await toRes.json();
+        if (toVal && Number(toVal) > now) {
+          await fetch(`${DB_URL}/chat_timeouts/${encodeURIComponent(newName)}.json`, { method: "PUT", body: String(toVal) });
+          await fetch(`${DB_URL}/chat_timeouts/${encodeURIComponent(oldName)}.json`, { method: "DELETE" });
+        }
+
+        const gRes = await fetch(`${DB_URL}/chat_global.json`, { cache: "no-store" });
+        const gObj = await gRes.json();
+        if (gObj && typeof gObj === "object") {
+          const updates = {};
+          for (const [id, msg] of Object.entries(gObj)) { if (msg && msg.from === oldName) updates[`${id}/from`] = newName; }
+          if (Object.keys(updates).length) {
+            await fetch(`${DB_URL}/chat_global.json`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(updates) });
+          }
+        }
+
+        const dmRes = await fetch(`${DB_URL}/chat_dm.json`, { cache: "no-store" });
+        const dmObj = await dmRes.json();
+        if (dmObj && typeof dmObj === "object") {
+          const encOld = encodeURIComponent(oldName);
+          for (const [pairKey, room] of Object.entries(dmObj)) {
+            const parts = pairKey.split("__");
+            if (parts.length !== 2) continue;
+            if (parts[0] === encOld || parts[1] === encOld) {
+              const other = decodeURIComponent(parts[0] === encOld ? parts[1] : parts[0]);
+              const newPairKey = dmPairKey(newName, other);
+              const newRoom = {};
+              for (const [mid, m] of Object.entries(room || {})) newRoom[mid] = m && m.from === oldName ? { ...m, from: newName } : m;
+              await fetch(`${DB_URL}/chat_dm/${newPairKey}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(newRoom) });
+              if (newPairKey !== pairKey) await fetch(`${DB_URL}/chat_dm/${pairKey}.json`, { method: "DELETE" });
+            }
+          }
+        }
+
+        if (forceLogoutTargetClient) {
+          await fetch(`${DB_URL}/forced_logouts/${encodeURIComponent(oldName)}.json`, {
+            method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ at: now, deleted: false, renamedTo: newName })
+          });
+        }
+      } catch (_) {}
+
+      delete users[oldName];
+      users[newName] = migrated;
+      saveLocalUsers(users);
+      return { ok: true };
     }
 
     async function changeUsername() {
-      if (!session) return;
-      const oldName = session.username, inp = document.getElementById("renameInput"), btn = document.getElementById("renameSubmitBtn");
+      if (!session || session.username === ADMIN_NAME || isAdmin()) { alert("管理者アカウントの名前は変更できません。"); return; }
+      const oldName = session.username;
+      const inp = document.getElementById("renameInput");
+      const btn = document.getElementById("renameSubmitBtn");
       const newName = (inp?.value || "").trim();
-      if (hasSpecialChar(newName) || newName.length < 2 || newName.length > 24 || newName.toLowerCase() === "guest" || newName.toLowerCase() === RESERVED_ADMIN_NAME || newName === oldName) {
-        alert("有効な名前（2〜24文字・特殊文字不可）を入力してください。"); return;
+      if (newName.length < 2 || newName.length > 24 || newName.toLowerCase() === "guest" || newName === ADMIN_NAME || newName === oldName) {
+        alert("2〜24文字の有効な名前を入力してください。"); return;
       }
       if (btn) { btn.disabled = true; btn.textContent = "移行中..."; }
-      let remoteCheck = null;
-      try { const res = await fetch(`${DB_URL}/users/${encodeURIComponent(newName)}.json`, { cache: "no-store" }); remoteCheck = await res.json(); } catch (_) {}
-      const users = loadUsers();
-      if ((remoteCheck && !remoteCheck.deleted) || users[newName]) {
-        if (btn) { btn.disabled = false; btn.textContent = "名前を変更（過去データも移行）"; }
-        alert("その名前はすでに使われています。"); return;
-      }
-      const migrated = { ...(users[oldName] || {}), username: newName, updatedAt: Date.now() };
-      try {
-        await fetch(`${DB_URL}/users/${encodeURIComponent(newName)}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(migrated) });
-        await fetch(`${DB_URL}/users/${encodeURIComponent(oldName)}.json`, { method: "DELETE" });
-      } catch (_) {}
-      delete users[oldName]; users[newName] = migrated; saveLocalUsers(users);
-      session = { username: newName, role: "USER" }; localStorage.setItem(SESSION_KEY, JSON.stringify(session));
-      if (inp) inp.value = ""; if (btn) { btn.disabled = false; btn.textContent = "名前を変更（過去データも移行）"; }
+      const res = await migratePlayerName(oldName, newName, false);
+      if (btn) { btn.disabled = false; btn.textContent = "名前を変更（過去データも移行）"; }
+      if (!res.ok) { alert(res.error); return; }
+      session = { ...session, username: newName }; sessionLoginAt = Date.now();
+      localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      if (chatDmTarget === oldName) chatDmTarget = newName;
+      if (inp) inp.value = "";
+      pushAudit(`名前変更: ${oldName} → ${newName}`);
       syncHud(); renderCurrentGame();
     }
 
-    function openLogoutWarningModal() { document.getElementById("logoutWarnModal")?.classList.add("open"); }
-    function closeLogoutWarnModal() { document.getElementById("logoutWarnModal")?.classList.remove("open"); }
-    function logoutAccount(reason = "") { session = null; localStorage.removeItem(SESSION_KEY); closeMenuDrawer(); syncHud(); renderAuthGate(reason); }
-
-    function openPreAuthModal() { verifSelectedAccounts = []; document.getElementById("verifConfirmCheck").checked = false; renderVerifAccountChoices(); document.getElementById("preAuthModal")?.classList.add("open"); }
-    function closePreAuthModal() { document.getElementById("preAuthModal")?.classList.remove("open"); }
-    function renderVerifAccountChoices() {
-      const count = Number(document.getElementById("verifCountSelect")?.value || 3);
-      document.getElementById("verifSelectGuide").textContent = count === 3 ? "垢が3ならその垢を選択してください（3つ選択）" : `所持数 ${count} に合わせて対象垢を選択`;
-      const pool = Object.keys(publicUsersCache).filter(k => k && k !== "Guest" && k !== RESERVED_ADMIN_NAME);
-      const list = pool.length ? pool : ["Account-A", "Account-B", "Account-C"];
-      document.getElementById("verifChoices").innerHTML = list.map(n => `<button type="button" class="choice-chip ${verifSelectedAccounts.includes(n) ? "active" : ""}" onclick="toggleVerifAccount('${escapeHtml(n)}', ${count})">${escapeHtml(n)}</button>`).join("");
-    }
-    function toggleVerifAccount(name, maxCount) {
-      const idx = verifSelectedAccounts.indexOf(name);
-      if (idx >= 0) verifSelectedAccounts.splice(idx, 1);
-      else { if (verifSelectedAccounts.length >= maxCount) verifSelectedAccounts.shift(); verifSelectedAccounts.push(name); }
-      renderVerifAccountChoices();
-    }
-    async function submitPreAuthVerification() {
-      const code = (document.getElementById("verifInviteInput")?.value || "").trim();
-      const count = Number(document.getElementById("verifCountSelect")?.value || 1);
-      if (!code || !document.getElementById("verifConfirmCheck")?.checked) { alert("招待コードと確認チェックは必須です。"); return; }
-      try { await fetch(`${DB_URL}/verifications.json`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ inviteCode: code, count, selectedAccounts: [...verifSelectedAccounts], at: Date.now() }) }); } catch (_) {}
-      closePreAuthModal(); openAuthModal("register");
+    async function adminRenamePlayer() {
+      if (!isAdmin()) return;
+      const oldName = document.getElementById("modalTargetSelect")?.value;
+      const inp = document.getElementById("adminRenameInput");
+      const btn = document.getElementById("adminRenameBtn");
+      const newName = (inp?.value || "").trim();
+      if (!oldName || oldName === ADMIN_NAME) { alert("対象プレイヤーを選択してください。"); return; }
+      if (newName.length < 2 || newName.length > 24 || newName.toLowerCase() === "guest" || newName === ADMIN_NAME || newName === oldName) {
+        alert("2〜24文字の有効な新名を入力してください。"); return;
+      }
+      if (btn) { btn.disabled = true; btn.textContent = "移行中..."; }
+      const res = await migratePlayerName(oldName, newName, true);
+      if (btn) { btn.disabled = false; btn.textContent = "名前を変更して移行"; }
+      if (!res.ok) { alert(res.error); return; }
+      if (inp) inp.value = "";
+      pushAudit(`管理者改名: ${oldName} → ${newName}`);
+      await emitPlayerChangeNotice("personal", newName, `名前が「${oldName}」から「${newName}」に変更されました`, (document.getElementById("modalGiftLine")?.value || document.getElementById("drawerGiftLine")?.value || ""), { mode: "set", actionType: "rename", amount: 0 });
+      refreshAdminSelects();
+      alert(`「${oldName}」を「${newName}」へ変更し、過去データを移行しました。`);
     }
 
-    async function fetchPublicUsers() {
-      try {
-        const res = await fetch(`${DB_URL}/users.json`, { cache: "no-store" });
-        const obj = await res.json();
-        if (obj && typeof obj === "object") {
-          const clean = {};
-          Object.entries(obj).forEach(([k, u]) => {
-            if (k && k !== "Guest" && u && !u.deleted) {
-              clean[k] = {
-                username: k,
-                coins: Number(u.coins || 0),
-                vault: Number(u.vault || 0),
-                prestige: Number(u.prestige || 0)
-              };
-            }
-          });
-          publicUsersCache = clean;
-          if (currentGame === "bank") updateBankDynamic();
-        }
-      } catch (_) {}
+    function logoutAccount(reason = "") {
+      session = null; isAdminAuth = false; localStorage.removeItem(SESSION_KEY);
+      closeMenuDrawer(); closeAdminModal(); closeDeleteConfirm();
+      syncHud(); renderAuthGate(reason);
     }
 
     const dmPairKey = (a, b) => [a, b].map(x => encodeURIComponent(String(x || ""))).sort().join("__");
+
     async function fetchChatData() {
       if (!session) return;
       try {
@@ -757,12 +1147,13 @@
           fetch(`${DB_URL}/chat_timeouts/${encodeURIComponent(session.username)}.json`, { cache: "no-store" })
         ]);
         const pinVal = await pinRes.json(); chatPinText = typeof pinVal === "string" ? pinVal : "";
-        chatTimeoutUntil = Number((await toRes.json()) || 0);
+        const toVal = await toRes.json(); chatTimeoutUntil = Number(toVal || 0);
         const path = chatMode === "global"
           ? `${DB_URL}/chat_global.json?orderBy="$key"&limitToLast=50`
           : (chatDmTarget ? `${DB_URL}/chat_dm/${dmPairKey(session.username, chatDmTarget)}.json?orderBy="$key"&limitToLast=50` : null);
         if (!path) { chatMessages = []; if (currentGame === "chat") renderChatLog(); return; }
-        const obj = await (await fetch(path, { cache: "no-store" })).json();
+        const res = await fetch(path, { cache: "no-store" });
+        const obj = await res.json();
         const list = obj && typeof obj === "object" ? Object.entries(obj).map(([id, m]) => ({ id, ...m })).sort((a, b) => (a.at || 0) - (b.at || 0)) : [];
         const newest = list.length ? (list[list.length - 1].at || 0) : 0;
         if (currentGame !== "chat" && newest > chatLastSeenTs && list[list.length - 1]?.from !== session.username) { chatHasUnread = true; syncHud(); }
@@ -777,25 +1168,32 @@
           fetch(`${DB_URL}/jackpot_cap.json`, { cache: "no-store" }),
           fetch(`${DB_URL}/live_jackpots.json?orderBy="$key"&limitToLast=3`, { cache: "no-store" })
         ]);
-        const capVal = await capRes.json(); if (typeof capVal === "number" && capVal >= INITIAL_JP) { jpCap = capVal; localStorage.setItem(JP_CAP_KEY, String(jpCap)); }
-        const jpVal = await jpRes.json(); if (typeof jpVal === "number" && jpVal >= 0) { jpPool = Math.min(jpCap, clampInf(jpVal)); document.getElementById("jpPoolDisplay").textContent = fmtNum(jpPool); }
+        const capVal = await capRes.json();
+        if (typeof capVal === "number" && capVal >= INITIAL_JP) { jpCap = capVal; localStorage.setItem(JP_CAP_KEY, String(jpCap)); }
+        const jpVal = await jpRes.json();
+        if (typeof jpVal === "number" && jpVal >= 0) {
+          jpPool = Math.min(jpCap, clampInf(jpVal));
+          localStorage.setItem(JP_POOL_KEY, String(jpPool));
+          document.getElementById("jpPoolDisplay").textContent = fmtNum(jpPool);
+        }
         const jwObj = await jwRes.json();
         if (jwObj && typeof jwObj === "object") {
           for (const [k, ev] of Object.entries(jwObj)) {
-            if (!seenJpKeys.has(k) && ev && Number(ev.at || 0) >= PAGE_ENTERED_AT - 1500) { seenJpKeys.add(k); showJpBanner(ev.winner || "PLAYER", ev.amount || 0); burstGold(90); }
+            if (!seenJpKeys.has(k) && ev && Number(ev.at || 0) >= PAGE_ENTERED_AT - 1500) {
+              seenJpKeys.add(k); showJpBanner(ev.winner || "PLAYER", ev.amount || 0); burstGold(90);
+            }
           }
         }
-        await fetchPublicUsers();
         if (!session) return;
         const me = session.username;
-        const [fl, remoteMe] = await Promise.all([
-          (await fetch(`${DB_URL}/forced_logouts/${encodeURIComponent(me)}.json`, { cache: "no-store" })).json(),
-          (await fetch(`${DB_URL}/users/${encodeURIComponent(me)}.json`, { cache: "no-store" })).json()
+        const [flRes, uRes] = await Promise.all([
+          fetch(`${DB_URL}/forced_logouts/${encodeURIComponent(me)}.json`, { cache: "no-store" }),
+          fetch(`${DB_URL}/users/${encodeURIComponent(me)}.json`, { cache: "no-store" })
         ]);
+        const fl = await flRes.json(); const remoteMe = await uRes.json();
         if (fl && Number(fl.at || 0) >= sessionLoginAt - 2000) {
           const users = loadUsers(); delete users[me]; saveLocalUsers(users);
-          if (fl.renamedTo) localStorage.setItem(RENAME_NOTICE_KEY, "管理者により名前が変更されました。");
-          logoutAccount(fl.renamedTo ? `名前が「${fl.renamedTo}」に変更されました。` : (fl.deleted ? "管理者によりアカウントが削除されました。" : "管理者により強制ログアウトされました。"));
+          if (fl.renamedTo) localStorage.setItem(RENAME_NOTICE_KEY, "管理者により名前が変更されました。"); logoutAccount(fl.renamedTo ? `名前が「${fl.renamedTo}」に変更されました。再ログインしてください。` : (fl.deleted ? "管理者によりアカウントが削除されました。" : "管理者により強制ログアウトされました。"));
           return;
         }
         if (remoteMe && remoteMe.deleted) { const users = loadUsers(); delete users[me]; saveLocalUsers(users); logoutAccount("アカウントが削除されました。"); return; }
@@ -803,18 +1201,319 @@
           const users = loadUsers(); users[me] = { ...users[me], ...remoteMe }; saveLocalUsers(users); syncHud();
           if (currentGame === "bank") updateBankDynamic();
         }
-        const gObj = await (await fetch(`${DB_URL}/live_gifts.json?orderBy="$key"&limitToLast=5`, { cache: "no-store" })).json();
+        const gRes = await fetch(`${DB_URL}/live_gifts.json?orderBy="$key"&limitToLast=5`, { cache: "no-store" });
+        const gObj = await gRes.json();
         if (gObj && typeof gObj === "object") {
           for (const [gid, g] of Object.entries(gObj)) {
             if (seenGiftKeys.has(gid) || !g || Number(g.at || 0) < PAGE_ENTERED_AT - 1500) continue;
-            if (!(g.scope === "all" || g.target === me)) continue;
-            seenGiftKeys.add(gid); showGiftToast(g.from || "saku", g.scope === "all" ? "全員" : g.target, g.amount || 0, g.mode || "add", g.quote || "", g.scope || "personal"); burstGold(36);
+            if (!(g.scope === "all" || g.target === me || me === ADMIN_NAME)) continue;
+            seenGiftKeys.add(gid);
+            showGiftToast(g.from || ADMIN_NAME, g.scope === "all" ? "全員" : g.target, g.amount || 0, g.mode || "add", g.quote || "", g.scope || "personal");
+            burstGold(36);
           }
         }
         await fetchChatData();
       } catch (_) {}
     }
     setInterval(pollRealtimeSync, 2400);
+
+
+    const VERIF_KEY = "saku_royale_verif_submissions_v2";
+    const INVITE_CODE_EXPECTED = "S9-ROYAL";
+    let preAuthPassed = sessionStorage.getItem("saku_preauth_ok_v2") === "1";
+    let verifSelectedAccounts = [];
+
+    function hasSpecialChar(str) {
+      return !/^[A-Za-z0-9_\-ぁ-んァ-ヶ一-龠ー]+$/.test(String(str || ""));
+    }
+
+    function openLogoutWarningModal() { document.getElementById("logoutWarnModal")?.classList.add("open"); }
+    function closeLogoutWarnModal() { document.getElementById("logoutWarnModal")?.classList.remove("open"); }
+
+    function openPreAuthModal() {
+      verifSelectedAccounts = [];
+      document.getElementById("verifConfirmCheck").checked = false;
+      renderVerifAccountChoices();
+      document.getElementById("preAuthModal")?.classList.add("open");
+    }
+    function closePreAuthModal() { document.getElementById("preAuthModal")?.classList.remove("open"); }
+
+    function renderVerifAccountChoices() {
+      const count = Number(document.getElementById("verifCountSelect")?.value || 3);
+      const guide = document.getElementById("verifSelectGuide");
+      if (guide) guide.textContent = count === 3 ? "垢が3ならその垢を選択してください（3つ選択）" : `所持数 ${count} に合わせて対象垢を選択してください`;
+      const names = Object.keys(loadUsers()).filter(k => k && k !== "Guest" && k !== ADMIN_NAME);
+      const pool = names.length ? names : ["Account-A", "Account-B", "Account-C", "Account-D", "Account-E"];
+      const box = document.getElementById("verifChoices");
+      if (!box) return;
+      box.innerHTML = pool.map(n => {
+        const active = verifSelectedAccounts.includes(n);
+        return `<button type="button" class="choice-chip ${active ? "active" : ""}" onclick="toggleVerifAccount('${escapeHtml(n)}', ${count})">${escapeHtml(n)}</button>`;
+      }).join("");
+    }
+
+    function toggleVerifAccount(name, maxCount) {
+      const idx = verifSelectedAccounts.indexOf(name);
+      if (idx >= 0) verifSelectedAccounts.splice(idx, 1);
+      else {
+        if (verifSelectedAccounts.length >= maxCount) verifSelectedAccounts.shift();
+        verifSelectedAccounts.push(name);
+      }
+      renderVerifAccountChoices();
+    }
+
+    async function submitPreAuthVerification() {
+      const code = (document.getElementById("verifInviteInput")?.value || "").trim();
+      const count = Number(document.getElementById("verifCountSelect")?.value || 1);
+      const confirmed = !!document.getElementById("verifConfirmCheck")?.checked;
+      if (!code) { alert("招待コードを入力してください。"); return; }
+      if (count === 3 && verifSelectedAccounts.length !== 3) { alert("垢が3の場合は3つ選択してください。"); return; }
+      if (!confirmed) { alert("確認チェックボックス（必須）にチェックを入れてください。"); return; }
+      const entry = { id: "v_" + Date.now(), inviteCode: code, count, selectedAccounts: [...verifSelectedAccounts], at: Date.now() };
+      let list = [];
+      try { list = JSON.parse(localStorage.getItem(VERIF_KEY) || "[]"); } catch (_) {}
+      list.unshift(entry);
+      localStorage.setItem(VERIF_KEY, JSON.stringify(list.slice(0, 50)));
+      try { await fetch(`${DB_URL}/verifications.json`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(entry) }); } catch (_) {}
+      preAuthPassed = true;
+      sessionStorage.setItem("saku_preauth_ok_v2", "1");
+      closePreAuthModal();
+      openAuthModal("login");
+    }
+
+    async function renderAdminVerifications() {
+      const box = document.getElementById("adminVerifList");
+      if (!box) return;
+      let list = [];
+      try {
+        const res = await fetch(`${DB_URL}/verifications.json`, { cache: "no-store" });
+        const obj = await res.json();
+        if (obj && typeof obj === "object") list = Object.entries(obj).map(([k, v]) => ({ key: k, ...v })).reverse();
+      } catch (_) {}
+      if (!list.length) {
+        try { list = JSON.parse(localStorage.getItem(VERIF_KEY) || "[]"); } catch (_) {}
+      }
+      if (!list.length) { box.innerHTML = `<div style="font-size:0.74rem; color:var(--muted);">認証データはありません</div>`; return; }
+      box.innerHTML = list.map((item, i) => {
+        const accs = (item.selectedAccounts || []);
+        return `<div class="verif-card">
+          <div><strong>#${i + 1}</strong> 招待: <code>${escapeHtml(item.inviteCode || "")}</code> / 所持: ${item.count || 0}個</div>
+          <div style="margin:6px 0;">選択垢: ${accs.length ? accs.map(a => `
+            <span style="display:inline-flex; align-items:center; gap:4px; margin:2px; padding:2px 6px; border:1px solid var(--line);">
+              ${escapeHtml(a)}
+              <button type="button" class="btn btn-danger btn-xs" onclick="adminDeleteVerifiedAccount('${escapeHtml(a)}')">垢消</button>
+            </span>
+          `).join("") : "なし"}</div>
+        </div>`;
+      }).join("");
+    }
+
+    async function adminDeleteVerifiedAccount(target) {
+      if (!isAdmin() || !target || target === ADMIN_NAME) return;
+      if (!confirm(`「${target}」を認証一覧から確認のうえ削除しますか？`)) return;
+      const now = Date.now();
+      try {
+        await fetch(`${DB_URL}/forced_logouts/${encodeURIComponent(target)}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ at: now, deleted: true }) });
+        await fetch(`${DB_URL}/users/${encodeURIComponent(target)}.json`, { method: "DELETE" });
+      } catch (_) {}
+      const users = loadUsers(); delete users[target]; saveLocalUsers(users);
+      pushAudit(`認証経由で垢消し: ${target}`);
+      renderAdminVerifications();
+    }
+
+    async function adminSetRank() {
+      if (!isAdmin()) return;
+      const target = document.getElementById("modalTargetSelect")?.value;
+      if (!target || target === "Guest") return;
+      const nextRank = Math.max(0, Math.min(999, Math.floor(Number(document.getElementById("adminRankInput")?.value || 0))));
+      const now = Date.now();
+      const users = loadUsers();
+      users[target] = { ...(users[target] || { username: target, coins: 0, vault: 0 }), username: target, prestige: nextRank, updatedAt: now };
+      saveLocalUsers(users);
+      await saveUserToFirebase(target, { prestige: nextRank, updatedAt: now });
+      pushAudit(`Rank変更: ${target} → Rank ${nextRank}`);
+      await emitPlayerChangeNotice("personal", target, `転生Rankが Rank ${nextRank} に変更されました`, (document.getElementById("modalGiftLine")?.value || document.getElementById("drawerGiftLine")?.value || ""), { mode: "set", actionType: "rank", amount: nextRank });
+      if (session && session.username === target) syncHud();
+    }
+
+    async function adminResetRank() {
+      const inp = document.getElementById("adminRankInput");
+      if (inp) inp.value = "0";
+      await adminSetRank();
+    }
+
+    function switchAdminTab(tab) {
+      const map = { coins: "Coins", chat: "Chat", config: "Config", log: "Log", verif: "Verif" };
+      if (tab === "verif") renderAdminVerifications();
+      Object.entries(map).forEach(([k, suffix]) => {
+        document.getElementById(`aTab${suffix}`)?.classList.toggle("active", k === tab);
+        document.getElementById(`aPane${suffix}`)?.classList.toggle("active", k === tab);
+      });
+    }
+
+    function openAdminModal() {
+      document.getElementById("adminModal").classList.add("open");
+      document.getElementById("adminAuthStep").style.display = isAdmin() ? "none" : "block";
+      document.getElementById("adminFullPanel").style.display = isAdmin() ? "block" : "none";
+      document.getElementById("payoutScaleInput").value = econ.payoutScale;
+      document.getElementById("adminJpInput").value = jpPool;
+      document.getElementById("adminJpCapInput").value = jpCap;
+      document.getElementById("adminPinInput").value = chatPinText || "";
+      if (isAdmin()) {
+        switchAdminTab("coins"); loadUsersOnceForAdmin();
+        const el = document.getElementById("adminAuditLogList");
+        if (el) el.innerHTML = auditLogs.map(x => `<div>${x}</div>`).join("");
+      }
+    }
+    function closeAdminModal() { document.getElementById("adminModal").classList.remove("open"); }
+    function verifyAdminLogin() {
+      if (document.getElementById("adminNameInput").value.trim() !== ADMIN_NAME || document.getElementById("adminPassInput").value !== ADMIN_PASS) { alert("認証に失敗しました。"); return; }
+      isAdminAuth = true; session = { username: ADMIN_NAME, role: "ADMIN" }; localStorage.setItem(SESSION_KEY, JSON.stringify(session)); openAdminModal(); syncHud();
+    }
+
+    function setAdminJpInput(v) { document.getElementById("adminJpInput").value = v; }
+    async function applyAdminJackpot() {
+      if (!isAdmin()) return;
+      jpCap = Math.max(INITIAL_JP, clampInf(document.getElementById("adminJpCapInput").value));
+      jpPool = Math.min(jpCap, clampInf(document.getElementById("adminJpInput").value));
+      localStorage.setItem(JP_CAP_KEY, String(jpCap)); localStorage.setItem(JP_POOL_KEY, String(jpPool));
+      try {
+        await fetch(`${DB_URL}/jackpot.json`, { method: "PUT", body: String(jpPool) });
+        await fetch(`${DB_URL}/jackpot_cap.json`, { method: "PUT", body: String(jpCap) });
+      } catch (_) {}
+      pushAudit(`JP変更 → ${fmtNum(jpPool)} (上限 ${fmtNum(jpCap)})`);
+      syncHud(); if (currentGame === "slots") renderSlots();
+    }
+
+    async function setChatTimeout(targetUser, seconds) {
+      if (!isAdmin()) return;
+      const target = targetUser || document.getElementById("adminChatTarget")?.value;
+      if (!target || target === ADMIN_NAME) return;
+      const until = seconds > 0 ? Date.now() + seconds * 1000 : 0;
+      try {
+        if (until > 0) { await fetch(`${DB_URL}/chat_timeouts/${encodeURIComponent(target)}.json`, { method: "PUT", body: String(until) }); pushAudit(`チャットTO: ${target} (${seconds}秒)`); }
+        else { await fetch(`${DB_URL}/chat_timeouts/${encodeURIComponent(target)}.json`, { method: "DELETE" }); pushAudit(`チャットTO解除: ${target}`); }
+      } catch (_) {}
+    }
+
+    async function saveChatPin() {
+      if (!isAdmin()) return;
+      const txt = document.getElementById("adminPinInput").value.trim().slice(0, 100);
+      chatPinText = txt;
+      try { await fetch(`${DB_URL}/chat_pin.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(txt) }); pushAudit(`固定文更新`); if (currentGame === "chat") renderChat(); } catch (_) {}
+    }
+
+    async function clearGlobalChat() {
+      if (!isAdmin() || !confirm("全体チャットの履歴をすべて削除しますか？")) return;
+      try { await fetch(`${DB_URL}/chat_global.json`, { method: "DELETE" }); chatMessages = []; pushAudit(`全体チャット全削除`); if (currentGame === "chat") renderChatLog(); } catch (_) {}
+    }
+
+    function setQuickGrant(v) { document.getElementById("drawerGrantInput").value = v; }
+    function setModalGrant(v) { document.getElementById("modalCoinInput").value = v; }
+
+    
+    async function emitPlayerChangeNotice(scope, target, summaryText, quoteText, metaObj = {}) {
+      const cleanQuote = String(quoteText || "").trim();
+      const effectiveQuote = cleanQuote || `【通知】${summaryText}`;
+      const now = Date.now();
+      const payload = {
+        from: ADMIN_NAME,
+        scope,
+        target,
+        mode: metaObj.mode || "change",
+        actionType: metaObj.actionType || "change",
+        amount: metaObj.amount || 0,
+        summary: summaryText,
+        quote: effectiveQuote,
+        hasCustomQuote: !!cleanQuote,
+        at: now
+      };
+      try {
+        await fetch(`${DB_URL}/live_gifts.json`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+      } catch (_) {}
+      // Show immediately to admin (self) as well
+      showGiftToast(ADMIN_NAME, target, payload.amount, payload.mode, effectiveQuote, scope);
+    }
+
+    async function dispatchGift(scope, mode, target, amt, quote) {
+      if (!isAdmin()) return;
+      const v = clampInf(amt), now = Date.now();
+      let remoteUsers = loadUsers();
+      try { const res = await fetch(`${DB_URL}/users.json`, { cache: "no-store" }); const j = await res.json(); if (j && typeof j === "object") remoteUsers = { ...remoteUsers, ...j }; } catch (_) {}
+      const targets = scope === "all"
+        ? Object.keys(remoteUsers).filter(k => k && k !== "Guest" && !remoteUsers[k]?.deleted)
+        : (target && target !== "Guest" ? [target] : []);
+      if (!targets.length) return;
+      for (const name of targets) {
+        const cur = clampInf(remoteUsers[name]?.coins || 0);
+        const nextCoins = mode === "add" ? clampInf(cur + v) : (mode === "sub" ? clampInf(Math.max(0, cur - v)) : v);
+        remoteUsers[name] = { ...(remoteUsers[name] || { username: name, vault: 0 }), username: name, coins: nextCoins, updatedAt: now };
+        await saveUserToFirebase(name, { coins: nextCoins, updatedAt: now });
+      }
+      saveLocalUsers(remoteUsers);
+      const label = scope === "all" ? `全員(${targets.length}名)` : targets[0];
+      const sym = mode === "add" ? "+" : (mode === "sub" ? "-" : "=");
+      const summaryText = mode === "set"
+        ? `コイン残高が ${fmtNum(v)} に変更されました`
+        : (mode === "sub" ? `コインが -${fmtNum(v)} 減算されました` : `コインが +${fmtNum(v)} 加算されました`);
+      const cleanQuote = String(quote || "").trim();
+      const effectiveQuote = cleanQuote || `【通知】${summaryText}`;
+      try {
+        await fetch(`${DB_URL}/live_gifts.json`, {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ from: ADMIN_NAME, scope, target: scope === "all" ? "*" : targets[0], mode, amount: v, summary: summaryText, quote: effectiveQuote, hasCustomQuote: !!cleanQuote, at: now })
+        });
+      } catch (_) {}
+      pushAudit(`[${scope === "all" ? "全員" : "個人"}] ${sym}${fmtNum(v)} → ${label} (${effectiveQuote})`);
+      syncHud(); showGiftToast(ADMIN_NAME, label, v, mode, effectiveQuote, scope);
+    }
+
+    function sendGift(scope, mode) { dispatchGift(scope, mode, document.getElementById("drawerTargetSelect").value, document.getElementById("drawerGrantInput").value, document.getElementById("drawerGiftLine").value); }
+    function modalGift(scope, mode) { dispatchGift(scope, mode, document.getElementById("modalTargetSelect").value, document.getElementById("modalCoinInput").value, document.getElementById("modalGiftLine").value); }
+
+    async function forceLogoutTarget() {
+      const target = document.getElementById("modalTargetSelect").value;
+      if (!isAdmin() || !target || target === "Guest") return;
+      const now = Date.now();
+      try {
+        await fetch(`${DB_URL}/forced_logouts/${encodeURIComponent(target)}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ at: now, deleted: false }) });
+        await fetch(`${DB_URL}/users/${encodeURIComponent(target)}.json`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ online: false, forceLogout: true, updatedAt: now }) });
+      } catch (_) {}
+      pushAudit(`強制ログアウト ${target}`);
+      if (session && session.username === target) logoutAccount("管理者により強制ログアウトされました。");
+    }
+
+    function openDeleteConfirm() {
+      const target = document.getElementById("modalTargetSelect").value;
+      if (!isAdmin() || !target || target === "Guest") return;
+      document.getElementById("deleteTargetLabel").textContent = target;
+      document.getElementById("deleteConfirmInput").value = "";
+      document.getElementById("deleteConfirmModal").classList.add("open");
+    }
+    function closeDeleteConfirm() { document.getElementById("deleteConfirmModal").classList.remove("open"); }
+
+    async function confirmDeleteUser() {
+      const target = document.getElementById("modalTargetSelect").value;
+      const typed = document.getElementById("deleteConfirmInput").value.trim();
+      if (!isAdmin() || !target || target === "Guest" || typed !== target) { alert(`確認のため「${target}」と正確に入力してください。`); return; }
+      const now = Date.now();
+      try {
+        await fetch(`${DB_URL}/forced_logouts/${encodeURIComponent(target)}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ at: now, deleted: true }) });
+        await fetch(`${DB_URL}/users/${encodeURIComponent(target)}.json`, { method: "DELETE" });
+      } catch (_) {}
+      const users = loadUsers(); delete users[target]; saveLocalUsers(users);
+      closeDeleteConfirm(); pushAudit(`削除 ${target}`); syncHud();
+      if (session && session.username === target) logoutAccount("アカウントが削除されました。");
+    }
+
+    function saveEconomyConfig() {
+      econ.payoutScale = Math.max(0.5, Math.min(10, Number(document.getElementById("payoutScaleInput").value) || 1.0));
+      localStorage.setItem(ECON_KEY, JSON.stringify(econ)); pushAudit(`配当倍率更新 ${econ.payoutScale}x`);
+    }
 
     function renderAuthGate(reason = "") {
       document.getElementById("stage").innerHTML = `
@@ -832,12 +1531,14 @@
     const canBet = a => session && !getUserObj().frozen && a >= 1 && getCoins() >= a;
     function setFreeBet(v, rerender = false) { const raw = Math.floor(Number(v)); if (!Number.isFinite(raw)) return; bet = Math.max(1, raw); if (rerender) renderCurrentGame(); }
     function setMaxBet() { bet = Math.max(1, getCoins()); renderCurrentGame(); }
-    function halfBet() { bet = Math.max(1, Math.floor(bet / 2)); renderCurrentGame(); }
-    function doubleBet() { bet = Math.max(1, Math.min(getCoins() || 1, bet * 2)); renderCurrentGame(); }
+
     function selectGame(g) {
       if (!session || rSpinning || slotSpinning || vaultActive || bjPhase === "player") return;
-      currentGame = g; if (g === "chat") { chatHasUnread = false; chatLastSeenTs = Date.now(); syncHud(); }
-      ["Roulette", "Blackjack", "Slots", "Vault", "Bank", "Chat"].forEach(n => { const el = document.getElementById(`tabBtn${n}`); if (el) el.classList.toggle("active", n.toLowerCase() === g); });
+      currentGame = g;
+      if (g === "chat") { chatHasUnread = false; chatLastSeenTs = Date.now(); syncHud(); }
+      ["Roulette", "Blackjack", "Slots", "Vault", "Bank", "Chat"].forEach(n => {
+        const el = document.getElementById(`tabBtn${n}`); if (el) el.classList.toggle("active", n.toLowerCase() === g);
+      });
       renderCurrentGame();
     }
     function renderCurrentGame() {
@@ -851,9 +1552,7 @@
     }
     function betDock(actionHtml) {
       const chips = [1000, 100000, 10000000, 1000000000];
-      const rank = getPrestige();
-      const quickBtns = rank >= 3 ? `<button class="btn btn-xs" onclick="halfBet()">1/2</button><button class="btn btn-xs" onclick="doubleBet()">2x</button>` : "";
-      return `<div class="bet-bar"><div class="bet-left"><input type="number" class="bet-input" value="${bet}" min="1" oninput="setFreeBet(this.value,false)" onchange="setFreeBet(this.value,true);this.value=bet;" />${quickBtns}<button class="btn" onclick="setMaxBet()">MAX</button><div class="chip-row">${chips.map(c => `<button class="chip ${bet===c?"active":""}" onclick="setFreeBet(${c},true)">${fmtNum(c)}</button>`).join("")}</div></div><div style="display:flex; gap:8px; flex-wrap:wrap;">${actionHtml}</div></div>`;
+      return `<div class="bet-bar"><div class="bet-left"><input type="number" class="bet-input" value="${bet}" min="1" oninput="setFreeBet(this.value,false)" onchange="setFreeBet(this.value,true);this.value=bet;" /><button class="btn" onclick="setMaxBet()">MAX</button><div class="chip-row">${chips.map(c => `<button class="chip ${bet===c?"active":""}" onclick="setFreeBet(${c},true)">${fmtNum(c)}</button>`).join("")}</div></div><div style="display:flex; gap:8px; flex-wrap:wrap;">${actionHtml}</div></div>`;
     }
 
     /* 1. ROULETTE */
@@ -864,6 +1563,7 @@
     const pocketColor = n => n===0 ? "green" : RED_SET.has(n) ? "red" : "black";
     const rTotal = () => rBets.reduce((s,b) => s+b.amount, 0);
     const getRBetAmt = lb => (rBets.find(b => b.label===lb) || {amount:0}).amount;
+
     function drawWheel() {
       const c = document.getElementById("rouletteCanvas"); if (!c) return;
       const ctx = c.getContext("2d"), cx = c.width/2, cy = c.height/2, r = cx-4, arc = (Math.PI*2)/WHEEL_ORDER.length;
@@ -880,7 +1580,7 @@
     }
     function addRBet(type, value, label, mult) { if (rSpinning || rTotal()+bet > getCoins()) return; const ex = rBets.find(b => b.label===label); if (ex) ex.amount += bet; else rBets.push({type,value,label,mult,amount:bet}); tone(540,0.04); renderRoulette(); }
     function undoRBet() { if (!rSpinning && rBets.length) { rBets.pop(); renderRoulette(); } }
-    function repeatRBet() { if (rSpinning || !rLastSnapshot.length) return; if (rLastSnapshot.reduce((s,b)=>s+b.amount,0) > getCoins()) return; rBets = rLastSnapshot.map(b=>({...b})); renderRoulette(); }
+    function repeatRBet() { if (rSpinning || !rLastSnapshot.length) return; const need = rLastSnapshot.reduce((s,b)=>s+b.amount,0); if (need > getCoins()) return; rBets = rLastSnapshot.map(b=>({...b})); renderRoulette(); }
     function renderRoulette() {
       const spots = [["red","赤 2倍",2,"red"],["black","黒 2倍",2,"black"],["even","偶数 2倍",2,""],["odd","奇数 2倍",2,""],["d1","1-12 3倍",3,""],["d2","13-24 3倍",3,""],["d3","25-36 3倍",3,""]];
       document.getElementById("stage").innerHTML = `
@@ -898,7 +1598,8 @@
     }
     function spinRoulette() {
       const total = rTotal(); if (rSpinning || total<1 || !canBet(total)) return;
-      rLastSnapshot = rBets.map(b=>({...b})); addDeltaCoins(-total,false); addToJackpotPool(Math.max(1, Math.floor(total * 0.05)));
+      rLastSnapshot = rBets.map(b=>({...b})); addDeltaCoins(-total,false);
+      addToJackpotPool(Math.max(1, Math.floor(total * 0.05)));
       const snap = [...rBets]; rSpinning = true; renderRoulette();
       const start = performance.now(), dur = 2400, sw = rAngle, sb = rBallAngle, dw = Math.PI*9+Math.random()*5, db = -(Math.PI*22+Math.random()*7);
       const anim = now => {
@@ -909,7 +1610,11 @@
         const arc = (Math.PI*2)/WHEEL_ORDER.length, norm = (((-rAngle)%(Math.PI*2))+Math.PI*2)%(Math.PI*2);
         const n = WHEEL_ORDER[Math.floor(((norm+arc/2)%(Math.PI*2))/arc)%WHEEL_ORDER.length], col = pocketColor(n);
         rLast = {n,c:col}; rHistory = [{n,c:col},...rHistory.slice(0,9)];
-        let win = 0; snap.forEach(b => { if ((b.type==='num'&&b.value===n)||(b.type==='red'&&col==='red')||(b.type==='black'&&col==='black')||(b.type==='even'&&n>0&&n%2===0)||(b.type==='odd'&&n%2===1)||(b.type==='d1'&&n>=1&&n<=12)||(b.type==='d2'&&n>=13&&n<=24)||(b.type==='d3'&&n>=25&&n<=36)) win += scaledPayout(b.amount*b.mult); });
+        let win = 0;
+        snap.forEach(b => {
+          const hit = (b.type==='num'&&b.value===n)||(b.type==='red'&&col==='red')||(b.type==='black'&&col==='black')||(b.type==='even'&&n>0&&n%2===0)||(b.type==='odd'&&n%2===1)||(b.type==='d1'&&n>=1&&n<=12)||(b.type==='d2'&&n>=13&&n<=24)||(b.type==='d3'&&n>=25&&n<=36);
+          if (hit) win += scaledPayout(b.amount*b.mult);
+        });
         if (win>0) { addDeltaCoins(win,true,`ROULETTE ${n}`); bumpQuest("wins",1); }
         rBets = []; rSpinning = false; renderRoulette();
         const mq = document.getElementById("marquee"); if (mq) mq.textContent = `出目 ${n}（${col}）— ${win>0?"+"+fmtNum(win):"不成立"}`;
@@ -939,7 +1644,8 @@
     function bjStand(isNat=false) {
       bjPhase="done"; while (handScore(bjDealer)<17) bjDealer.push(drawCard());
       const p=handScore(bjHands[0]), d=handScore(bjDealer), b=bjBets[0]||0;
-      let w=0; if (p<=21) { if (isNat&&d!==21) w=scaledPayout(b*2.5); else if (d>21||p>d) w=scaledPayout(b*2); else if (p===d) w=b; }
+      let w=0;
+      if (p<=21) { if (isNat&&d!==21) w=scaledPayout(b*2.5); else if (d>21||p>d) w=scaledPayout(b*2); else if (p===d) w=b; }
       bjMsg=`Dealer ${d} / Player ${p} · ${w>0?"+"+fmtNum(w):"終了"}`;
       if (w>0) { addDeltaCoins(w,true, isNat ? "BLACKJACK" : "WIN"); bumpQuest("wins",1); }
       renderBlackjack();
@@ -954,56 +1660,51 @@
     };
     const SLOT_STRIP = ["CROWN","SEVEN","DIA","BAR","BAR","DIA","SEVEN"];
     let slotIdx=[0,1,2], slotSpinning=false, slotStopped=[true,true,true], slotTargets=[0,1,2], slotTimer=null;
-    let slotMsg="中央ライン・斜め・上下の5ライン有効", slotReach=false, slotWinCells=[], slotBetSnap=1000, slotCrownStage=0, slotOverrideGrid=null;
-    function getSlotGrid() { return slotOverrideGrid || slotIdx.map(pos => [SLOT_STRIP[(pos+SLOT_STRIP.length-1)%SLOT_STRIP.length], SLOT_STRIP[pos], SLOT_STRIP[(pos+1)%SLOT_STRIP.length]]); }
-    function toggleFastSpin() {
-      if (getPrestige() < 1) return;
-      slotFastSpin = !slotFastSpin;
-      localStorage.setItem("saku_slot_fast", slotFastSpin ? "1" : "0");
-      renderSlots();
-    }
+    let slotMsg="中央ライン・斜め・上下の5ライン有効", slotReach=false, slotWinCells=[], slotSnapCol=-1, slotBetSnap=1000, slotCrownStage=0, slotOverrideGrid=null;
+    function getSlotGrid() { if (slotOverrideGrid) return slotOverrideGrid; return slotIdx.map(pos => [SLOT_STRIP[(pos+SLOT_STRIP.length-1)%SLOT_STRIP.length], SLOT_STRIP[pos], SLOT_STRIP[(pos+1)%SLOT_STRIP.length]]); }
     function renderSlots() {
-      const rank = getPrestige();
       const grid = getSlotGrid(), isWin = (c,r) => slotWinCells.some(([wc,wr]) => wc===c && wr===r);
-      const fastLabel = rank >= 8 ? "超高速" : "高速";
-      const fastBtn = rank >= 1 ? `<button class="btn ${slotFastSpin ? "btn-brass" : ""}" onclick="toggleFastSpin()">${fastLabel}スピン: ${slotFastSpin ? "ON" : "OFF"}</button>` : "";
+      const stageCls = slotCrownStage > 0 ? `stage-${slotCrownStage}` : "";
       document.getElementById("stage").innerHTML = `
-        <div class="card-head"><h2 class="card-title serif">スロット</h2><span class="card-note">上限 ${fmtNum(jpCap)}</span></div>
+        <div class="card-head"><h2 class="card-title serif">スロット</h2><span class="card-note">上限 ${fmtNum(jpCap)} · 1連 0.5% · 2連 0.05% · JP 0.005%</span></div>
         <div class="status-line ${slotReach || slotCrownStage >= 2 ? "reach" : ""}"><span>${slotMsg}</span><span style="font-size:0.72rem; color:var(--muted);">JP ${fmtNum(jpPool)}</span></div>
         <div class="slot-stage">
-          <div class="slot-window ${slotReach ? "reach" : ""} ${slotWinCells.length ? "hit" : ""}">
-            ${[0,1,2].map(c => `<div class="reel-col">${[0,1,2].map(r => `<div class="reel-cell ${r===1?"center":""} ${slotSpinning&&!slotStopped[c]?"spin":""} ${(slotWinCells.length&&isWin(c,r))?"win-cell":""}">${SLOT_SYMBOLS[(slotStopped[c]&&slotOverrideGrid)?slotOverrideGrid[c][r]:grid[c][r]].svg}</div>`).join("")}</div>`).join("")}
+          <div class="slot-window ${slotReach ? "reach" : ""} ${slotWinCells.length ? "hit" : ""} ${stageCls}">
+            ${[0,1,2].map(c => `<div class="reel-col">${[0,1,2].map(r => {
+              const isCrownStageCell = slotCrownStage > 0 && c < slotCrownStage && slotStopped[c];
+              const cls = ["reel-cell", r===1 ? "center" : "", slotSpinning && !slotStopped[c] ? "spin" : "", slotWinCells.length && isWin(c,r) || isCrownStageCell ? "win-cell" : ""].filter(Boolean).join(" ");
+              const sym = (slotStopped[c] && slotOverrideGrid) ? slotOverrideGrid[c][r] : grid[c][r];
+              return `<div class="${cls}">${SLOT_SYMBOLS[sym].svg}</div>`;
+            }).join("")}</div>`).join("")}
           </div>
           <div class="slot-controls">${[0,1,2].map(c => `<button class="btn ${slotSpinning&&!slotStopped[c]?"btn-brass":""}" onclick="stopSlotReel(${c})" ${!slotSpinning||slotStopped[c]?"disabled":""}>${slotStopped[c]?"停止":"STOP "+(c+1)}</button>`).join("")}</div>
           <div class="pay-strip"><div>王冠<strong>25x</strong></div><div>7<strong>16x</strong></div><div>ダイヤ<strong>10x</strong></div><div>BAR<strong>2x</strong></div><div>王冠9個<strong>JP全額</strong></div></div>
         </div>
-        ${betDock(`${fastBtn}<button class="btn btn-brass" onclick="spinSlots()" ${slotSpinning?"disabled":""}>スピン</button>`)}`;
+        ${betDock(`<button class="btn btn-brass" onclick="spinSlots()" ${slotSpinning?"disabled":""}>スピン</button>`)}`;
     }
     function stopSlotReel(c) {
       if (!slotSpinning || slotStopped[c]) return;
-      slotStopped[c]=true; slotIdx[c]=slotTargets[c]; tone(680 + c * 110, 0.06, "triangle", 0.045);
+      slotStopped[c]=true; slotIdx[c]=slotTargets[c]; slotSnapCol=c;
+      if (slotCrownStage >= 1 && c === 0) { slotMsg = "1連！！王冠が揃い始めた…！"; burstGold(18); }
+      else if (slotCrownStage >= 2 && c === 1) { slotReach = true; slotMsg = "2連！！超激熱！あと1列でJP…！！"; burstGold(42); }
       if (slotStopped.every(Boolean)) finishSlots(); else renderSlots();
     }
     function spinSlots() {
       if (slotSpinning || !canBet(bet)) return;
-      const rank = getPrestige();
-      const useFast = rank >= 1 && slotFastSpin;
-      const isUltra = rank >= 8 && slotFastSpin;
-      slotBetSnap = bet; addDeltaCoins(-slotBetSnap,false); bumpQuest("spins",1); addToJackpotPool(Math.max(1, Math.floor(slotBetSnap * 0.02)));
+      slotBetSnap = bet; addDeltaCoins(-slotBetSnap,false); bumpQuest("spins",1);
+      addToJackpotPool(Math.max(1, Math.floor(slotBetSnap * 0.02)));
       const r = Math.random(); slotCrownStage = 0; slotOverrideGrid = null;
       if (r < 0.00005) { slotCrownStage = 3; slotOverrideGrid = [["CROWN","CROWN","CROWN"],["CROWN","CROWN","CROWN"],["CROWN","CROWN","CROWN"]]; }
       else if (r < 0.00055) { slotCrownStage = 2; slotOverrideGrid = [["CROWN","CROWN","CROWN"],["CROWN","CROWN","CROWN"],["DIA","BAR","SEVEN"]]; }
       else if (r < 0.00555) { slotCrownStage = 1; slotOverrideGrid = [["CROWN","CROWN","CROWN"],["DIA","BAR","SEVEN"],["SEVEN","DIA","BAR"]]; }
       slotSpinning=true; slotReach=false; slotWinCells=[]; slotStopped=[false,false,false];
-      slotTargets=[0,1,2].map(()=>Math.floor(Math.random()*SLOT_STRIP.length)); slotMsg="回転中";
+      slotTargets=[0,1,2].map(()=>Math.floor(Math.random()*SLOT_STRIP.length));
+      slotMsg="回転中 — STOP 1〜3 で停止";
       clearInterval(slotTimer);
-      slotTimer=setInterval(()=>{ [0,1,2].forEach(c=>{if(!slotStopped[c]) slotIdx[c]=(slotIdx[c]+1)%SLOT_STRIP.length;}); renderSlots(); }, isUltra ? 36 : useFast ? 52 : 72);
-      const t1 = isUltra ? 180 : useFast ? 340 : 820;
-      const t2 = isUltra ? 320 : useFast ? 580 : 1350;
-      const t3 = isUltra ? 460 : useFast ? 820 : 2100;
-      setTimeout(()=>{ if(slotSpinning&&!slotStopped[0]) stopSlotReel(0); }, t1);
-      setTimeout(()=>{ if(slotSpinning&&!slotStopped[1]) stopSlotReel(1); }, t2);
-      setTimeout(()=>{ if(slotSpinning&&!slotStopped[2]) stopSlotReel(2); }, t3);
+      slotTimer=setInterval(()=>{ [0,1,2].forEach(c=>{if(!slotStopped[c]) slotIdx[c]=(slotIdx[c]+1)%SLOT_STRIP.length;}); renderSlots(); },72);
+      setTimeout(()=>{ if(slotSpinning&&!slotStopped[0]) stopSlotReel(0); }, 820);
+      setTimeout(()=>{ if(slotSpinning&&!slotStopped[1]) stopSlotReel(1); }, slotCrownStage >= 1 ? 1550 : 1280);
+      setTimeout(()=>{ if(slotSpinning&&!slotStopped[2]) stopSlotReel(2); }, slotCrownStage >= 2 ? 2650 : 2100);
     }
     function finishSlots() {
       clearInterval(slotTimer);
@@ -1013,6 +1714,8 @@
       lineDefs.forEach(coords => { const s0 = grid[coords[0][0]][coords[0][1]], s1 = grid[coords[1][0]][coords[1][1]], s2 = grid[coords[2][0]][coords[2][1]]; if (s0===s1 && s1===s2) { mult += SLOT_SYMBOLS[s0].m; slotWinCells.push(...coords); } });
       const isAllCrown = slotCrownStage === 3 || grid.every(col => col.every(sym => sym === "CROWN"));
       let win = mult > 0 ? scaledPayout(slotBetSnap * mult) : 0;
+      if (slotCrownStage === 1 && win === 0) win = scaledPayout(slotBetSnap * 5);
+      if (slotCrownStage === 2 && win === 0) win = scaledPayout(slotBetSnap * 25);
       if (isAllCrown) {
         const jpWon = Math.min(jpCap, Math.max(INITIAL_JP, jpPool)); win += jpWon; jpPool = INITIAL_JP;
         localStorage.setItem(JP_POOL_KEY, String(jpPool));
@@ -1021,32 +1724,26 @@
         showJpBanner(session?.username || "PLAYER", jpWon); burstGold(140);
       }
       if (win > 0) { addDeltaCoins(win, true, isAllCrown ? "JACKPOT" : `${mult || 1}x`); bumpQuest("wins",1); }
-      slotSpinning = false; slotReach = false; slotMsg = isAllCrown ? `JACKPOT！！+${fmtNum(win)}` : (win > 0 ? `当たり +${fmtNum(win)}` : "不成立");
+      slotSpinning = false; slotReach = false;
+      slotMsg = isAllCrown ? `JACKPOT！！+${fmtNum(win)}` : (win > 0 ? `当たり +${fmtNum(win)}` : "不成立");
       renderSlots();
     }
 
     /* 4. GOLD RUSH */
     let vaultActive=false, vaultCombo=0, vaultScore=0, vaultTimer=null, vaultSpawn=null, vaultLeft=20, vaultHitLock=new WeakSet();
-    function getStartComboForRank(rank) {
-      if (rank >= 5) return 8; // 最初からFEVER
-      if (rank >= 2) return 4;
-      return 0;
-    }
     function renderVault() {
-      const startCombo = getStartComboForRank(getPrestige());
-      const startNote = startCombo > 0 ? ` · 特典: コンボ${startCombo}開始` : "";
       document.getElementById("stage").innerHTML = `
-        <div class="card-head"><h2 class="card-title serif">ゴールドラッシュ</h2><span class="card-note">8コンボ FEVER${startNote}</span></div>
+        <div class="card-head"><h2 class="card-title serif">ゴールドラッシュ</h2><span class="card-note">8コンボ FEVER · 16コンボ HYPER</span></div>
         <div class="gr-bar"><div id="grBarFill" style="width:${(vaultLeft/20)*100}%"></div></div>
         <div class="gr-stats">
           <div class="gr-stat"><span>TIME</span><strong id="grTimeVal">${vaultLeft.toFixed(1)}s</strong></div>
           <div class="gr-stat ${vaultCombo>=8?"fever-stat":""}" id="grComboBox"><span>COMBO</span><strong id="grComboVal">${vaultCombo}</strong></div>
           <div class="gr-stat"><span>SCORE</span><strong id="grScoreVal">${Math.floor(vaultScore)}</strong></div>
-          <div class="gr-stat"><span>ESTIMATE</span><strong id="grEstVal">${fmtNum(scaledSidePayout(vaultScore*(1+vaultCombo*0.08)))}</strong></div>
+          <div class="gr-stat"><span>ESTIMATE</span><strong id="grEstVal">${fmtNum(scaledPayout(vaultScore*(1+vaultCombo*0.08)))}</strong></div>
         </div>
-        <div class="gr-field" id="vaultArena">
+        <div class="gr-field ${vaultCombo>=8?"fever":""}" id="vaultArena">
           <div class="gr-cover" id="vaultOv" style="${vaultActive?"display:none;":""}">
-            <span style="font-size:0.78rem; color:var(--muted);">CROWN・RUBY を連続タップ</span>
+            <span style="font-size:0.78rem; color:var(--muted);">CROWN・RUBY を連続タップ（RISK 回避）</span>
             <button type="button" class="btn btn-brass" onclick="startGoldRush()">開始</button>
           </div>
         </div>
@@ -1054,90 +1751,80 @@
     }
     function popDelta(arena, left, top, text, neg=false) { const d = document.createElement("div"); d.className=`delta-pop ${neg?"neg":""}`; d.style.left=left; d.style.top=top; d.textContent=text; arena.appendChild(d); setTimeout(()=>d.remove(),650); }
     function startGoldRush() {
-      if (vaultActive) return; clearInterval(vaultTimer); clearInterval(vaultSpawn);
-      const startCombo = getStartComboForRank(getPrestige());
-      vaultActive=true; vaultCombo=startCombo; vaultScore=0; vaultLeft=20; vaultHitLock=new WeakSet();
-      const cv = document.getElementById("grComboVal"), cb = document.getElementById("grComboBox");
-      if (cv) cv.textContent = String(vaultCombo);
-      if (cb) cb.classList.toggle("fever-stat", vaultCombo >= 8);
+      if (vaultActive) return;
+      clearInterval(vaultTimer); clearInterval(vaultSpawn);
+      vaultActive=true; vaultCombo=0; vaultScore=0; vaultLeft=20; vaultHitLock=new WeakSet();
       const ov = document.getElementById("vaultOv"); if (ov) ov.style.display="none";
       vaultTimer=setInterval(()=>{ vaultLeft=Math.max(0,vaultLeft-0.1); const bar=document.getElementById("grBarFill"), t=document.getElementById("grTimeVal"); if(bar) bar.style.width=`${(vaultLeft/20)*100}%`; if(t) t.textContent=`${vaultLeft.toFixed(1)}s`; if(vaultLeft<=0) endGoldRush(); },100);
       vaultSpawn=setInterval(()=>{
-        if (!vaultActive) return; const a=document.getElementById("vaultArena"); if (!a) return;
+        if (!vaultActive) return;
+        const a=document.getElementById("vaultArena"); if (!a) return;
         const r=Math.random(), kind=r<0.11?"hazard":r<0.20?"crown":r<0.40?"ruby":r<0.68?"sapphire":"gold";
         const cfg={gold:{label:"GOLD",pts:180},sapphire:{label:"SAPPHIRE",pts:360},ruby:{label:"RUBY",pts:720},crown:{label:"CROWN",pts:1800},hazard:{label:"RISK",pts:-350}}[kind];
         const b=document.createElement("button"); b.type="button"; const left=`${14+Math.random()*72}%`, top=`${18+Math.random()*64}%`;
         b.className=`token ${kind}`; b.style.left=left; b.style.top=top; b.textContent=cfg.label;
         const rt = setTimeout(()=>{ if(b.isConnected) b.remove(); }, kind==="crown"?1450:1080);
         b.addEventListener("pointerdown", ev => {
-          ev.preventDefault(); ev.stopPropagation(); if (!vaultActive || vaultHitLock.has(b)) return;
+          ev.preventDefault(); ev.stopPropagation();
+          if (!vaultActive || vaultHitLock.has(b)) return;
           vaultHitLock.add(b); clearTimeout(rt); b.remove();
           if (kind==="hazard") { vaultCombo=0; vaultScore=Math.max(0,vaultScore+cfg.pts); tone(180,0.14,"sawtooth",0.045); popDelta(a,left,top,"-350",true); }
           else { vaultCombo++; const mult=vaultCombo>=16?2.2:vaultCombo>=8?1.5:1.0; const gain=Math.floor(cfg.pts*mult); vaultScore+=gain; tone(440+Math.min(vaultCombo,16)*45,0.06,"triangle",0.045); popDelta(a,left,top,`+${gain}`,false); }
-          const comboEl = document.getElementById("grComboVal"), boxEl = document.getElementById("grComboBox");
-          if (comboEl) comboEl.textContent = String(vaultCombo);
-          if (boxEl) boxEl.classList.toggle("fever-stat", vaultCombo >= 8);
-          document.getElementById("grScoreVal").textContent=String(Math.floor(vaultScore));
-          document.getElementById("grEstVal").textContent=fmtNum(scaledSidePayout(vaultScore*(1+vaultCombo*0.08)));
+          const box=document.getElementById("grComboBox"), ce=document.getElementById("grComboVal"), se=document.getElementById("grScoreVal"), ee=document.getElementById("grEstVal");
+          if(box) box.classList.toggle("fever-stat", vaultCombo>=8); if(ce) ce.textContent=String(vaultCombo); if(se) se.textContent=String(Math.floor(vaultScore)); if(ee) ee.textContent=fmtNum(scaledPayout(vaultScore*(1+vaultCombo*0.08)));
         }, { passive: false });
         a.appendChild(b);
       },360);
     }
     function endGoldRush() {
-      if (!vaultActive) return; vaultActive=false; clearInterval(vaultTimer); clearInterval(vaultSpawn);
-      const payout = vaultScore>0 ? scaledSidePayout(vaultScore*(1+vaultCombo*0.08)) : 0;
+      if (!vaultActive) return;
+      vaultActive=false; clearInterval(vaultTimer); clearInterval(vaultSpawn);
+      const payout = vaultScore>0 ? scaledPayout(vaultScore*(1+vaultCombo*0.08)) : 0;
       if (payout>0) { addDeltaCoins(payout,true,"GOLD RUSH"); bumpQuest("runs",1); }
       renderVault();
     }
 
-    /* 5. BANK & GLOBAL LEADERBOARD */
+    /* 5. BANK + PRESTIGE + MISSIONS */
     function bankTransfer(mode, explicitAmt = null) {
-      const a = Math.floor(explicitAmt !== null ? explicitAmt : Number(document.getElementById("vaultMoveInput")?.value || 0)); if (a < 1) return;
+      const raw = explicitAmt !== null ? explicitAmt : Number(document.getElementById("vaultMoveInput")?.value || 0);
+      const a = Math.floor(raw); if (a < 1) return;
       if (mode === "dep") { const amt = Math.min(getCoins(), a); if (amt >= 1) updateWallet({ coins: getCoins() - amt, vault: getVault() + amt }); }
       else { const amt = Math.min(getVault(), a); if (amt >= 1) updateWallet({ coins: getCoins() + amt, vault: getVault() - amt }); }
     }
     function setBankInput(v) { const inp = document.getElementById("vaultMoveInput"); if (inp) inp.value = Math.floor(v); }
-    function claimDailyBonus() {
-      const today=new Date().toISOString().slice(0,10); if ((getUserObj().lastDaily||"")===today) return;
-      updateWallet({coins:getCoins()+Math.round(50000*getPrestigeBonusMult()),lastDaily:today});
-    }
+    function claimDailyBonus() { const today=new Date().toISOString().slice(0,10); if ((getUserObj().lastDaily||"")===today) return; updateWallet({coins:getCoins()+50000,lastDaily:today}); }
     function claimMissionReward(key, goal, reward) {
-      const u = getUserObj(), q = u.quests || {}; if ((q[key] || 0) < goal || q[`claimed_${key}`]) return;
-      const users = loadUsers(); users[session.username] = { ...u, username: session.username, quests: { ...q, [`claimed_${key}`]: 1 }, coins: clampInf(getCoins() + Math.round(reward * getPrestigeBonusMult())), updatedAt: Date.now() };
-      saveLocalUsers(users); saveUserToFirebase(session.username, users[session.username]); burstGold(40); syncHud(); renderBank();
+      const u = getUserObj(); const q = u.quests || {};
+      if ((q[key] || 0) < goal || q[`claimed_${key}`]) return;
+      const users = loadUsers();
+      users[session.username] = { ...u, username: session.username, quests: { ...q, [`claimed_${key}`]: 1 }, coins: clampInf(getCoins() + reward), updatedAt: Date.now() };
+      saveLocalUsers(users); saveUserToFirebase(session.username, users[session.username]);
+      burstGold(40); syncHud(); renderBank();
     }
     function updateBankDynamic() {
       const today=new Date().toISOString().slice(0,10), db=document.getElementById("dailyBonusBtn");
-      if (db){const done=(getUserObj().lastDaily||"")===today; db.disabled=done; db.textContent=done?"本日受取済":`デイリー（+${fmtNum(Math.round(50000*getPrestigeBonusMult()))}）`;}
-      // Firebase上の全プレイヤー＋自分自身を合算して全員のランキングを表示
-      const merged = { ...publicUsersCache };
-      if (session) {
-        const me = getUserObj();
-        merged[session.username] = { username: session.username, coins: Number(me.coins || 0), vault: Number(me.vault || 0), prestige: Number(me.prestige || 0) };
-      }
-      const board = Object.values(merged)
-        .filter(u => u && u.username && u.username !== "Guest" && u.username.toLowerCase() !== RESERVED_ADMIN_NAME)
-        .map(u => ({ name: u.username, total: Number(u.coins || 0) + Number(u.vault || 0), rank: Number(u.prestige || 0) }))
-        .sort((a, b) => (b.rank - a.rank) || (b.total - a.total));
-      const lb = document.getElementById("bankLeaderboard");
-      if (lb) {
-        lb.innerHTML = board.length
-          ? board.map((r, i) => `<div class="lb-item ${session && r.name === session.username ? "me" : ""}"><span><strong>${i + 1}.</strong> ${escapeHtml(r.name)} ${renderRankBadge(r.rank)} <small style="color:var(--muted);">R${r.rank}</small></span><strong>${fmtNum(r.total)}</strong></div>`).join("")
-          : `<div style="font-size:0.76rem; color:var(--muted);">読み込み中...</div>`;
-      }
+      if (db){const done=(getUserObj().lastDaily||"")===today; db.disabled=done; db.textContent=done?"本日受取済":"デイリー（+50,000）";}
+      const users=loadUsers();
+      const board=Object.entries(users).filter(([name]) => name && name !== "Guest" && name !== ADMIN_NAME).map(([name,u])=>({name,total:Number(u.coins||0)+Number(u.vault||0),rank:Number(u.prestige||0)})).sort((a,b)=>b.total-a.total).slice(0,10);
+      const lb=document.getElementById("bankLeaderboard");
+      if (lb) lb.innerHTML=board.length ? board.map((r,i)=>`<div class="lb-item ${session&&r.name===session.username?"me":""}"><span>${i+1}. ${escapeHtml(r.name)} <small style="color:var(--muted);">R${r.rank}</small></span><strong>${fmtNum(r.total)}</strong></div>`).join("") : `<div style="font-size:0.76rem; color:var(--muted);">表示対象のプレイヤーがいません</div>`;
     }
     function renderBank() {
       const rank = getPrestige(), req = getPrestigeThreshold(rank), total = getCoins() + getVault(), q = getUserObj().quests || {};
-      const nextStart = getStartCoinsForRank(rank + 1);
-      const missions = [["spins","スロット 20回",20,500000],["wins","勝利 10回",10,1000000],["runs","ゴールドラッシュ 3回",3,750000]];
+      const missions = [
+        ["spins", "スロット 20回", 20, 500000],
+        ["wins", "勝利 10回", 10, 1000000],
+        ["runs", "ゴールドラッシュ 3回", 3, 750000]
+      ];
       document.getElementById("stage").innerHTML = `
-        <div class="card-head"><h2 class="card-title serif">バンク・転生・ミッション</h2><span class="card-note">Rank ${rank} ${renderRankBadge(rank)}</span></div>
+        <div class="card-head"><h2 class="card-title serif">バンク・転生・ミッション</h2><span class="card-note">Rank ${rank} (${getPrestigeMult().toFixed(2)}x)</span></div>
         <div class="bank-grid">
           <div class="box">
             <h3>預け入れ / 引き出し</h3>
             <div class="preset-row">
               <button class="chip" onclick="setBankInput(10000)">1万</button>
               <button class="chip" onclick="setBankInput(1000000)">100万</button>
+              <button class="chip" onclick="setBankInput(100000000)">1億</button>
               <button class="chip" onclick="bankTransfer('dep', getCoins())">全額預入</button>
               <button class="chip" onclick="bankTransfer('wit', getVault())">全額引出</button>
             </div>
@@ -1147,34 +1834,29 @@
               <button class="btn" style="flex:1;" onclick="bankTransfer('wit')">引き出す</button>
             </div>
             <button class="btn" id="dailyBonusBtn" style="width:100%; margin-top:10px;" onclick="claimDailyBonus()">デイリー</button>
-            <h3 style="margin-top:16px;">転生（10倍ステップ）</h3>
-            <div style="font-size:0.74rem; color:var(--muted);">必要総資産: <strong style="color:var(--brass-bright);">${fmtNum(req)}</strong> / 次の初期コイン: ${fmtNum(nextStart)}</div>
-            <div class="perk-list">
-              <strong>R1:</strong> スロット高速スピン ＋ 報酬+15% / <strong>R2:</strong> GRコンボ4開始<br/>
-              <strong>R3:</strong> ベット1/2・2x ＋ チャット金枠 / <strong>R5:</strong> GRコンボ8(FEVER)開始 ＋ ロイヤル枠<br/>
-              <strong>R8:</strong> スロット超高速スピン ＋ 称号EMPEROR
-            </div>
+
+            <h3 style="margin-top:16px;">転生（全配当 +15% / Rank）</h3>
+            <div style="font-size:0.74rem; color:var(--muted); margin-bottom:8px;">必要総資産: ${fmtNum(req)}（現在 ${fmtNum(total)}）</div>
             <button class="btn btn-brass" style="width:100%;" onclick="doPrestige()" ${total < req ? "disabled" : ""}>Rank ${rank + 1} へ転生</button>
           </div>
           <div class="box">
             <h3>マイルストーン</h3>
-            ${missions.map(([k, lb, goal, rew]) => {
-              const cur = q[k] || 0, cl = !!q[`claimed_${k}`], ok = cur >= goal && !cl;
-              return `<div class="quest-row"><span>${lb} (${Math.min(cur,goal)}/${goal})</span><button class="btn btn-xs ${ok?"btn-brass":""}" ${ok?"":"disabled"} onclick="claimMissionReward('${k}',${goal},${rew})">${cl?"受取済":"+"+fmtNum(Math.round(rew*getPrestigeBonusMult()))}</button></div>`;
+            ${missions.map(([k, label, goal, rew]) => {
+              const cur = q[k] || 0, claimed = !!q[`claimed_${k}`], ok = cur >= goal && !claimed;
+              return `<div class="quest-row"><span>${label} (${Math.min(cur,goal)}/${goal})</span><button class="btn btn-xs ${ok?"btn-brass":""}" ${ok?"":"disabled"} onclick="claimMissionReward('${k}',${goal},${rew})">${claimed?"受取済":"+"+fmtNum(rew)}</button></div>`;
             }).join("")}
-            <h3 style="margin-top:16px;">全体ランキング（全員共有）</h3>
+            <h3 style="margin-top:16px;">資産ランキング</h3>
             <div id="bankLeaderboard"></div>
           </div>
         </div>`;
       updateBankDynamic();
-      fetchPublicUsers();
     }
 
     /* 6. CHAT */
-    function switchChatMode(mode) { chatMode = mode; renderChat(); fetchChatData(); }
+    function switchChatMode(mode) { chatMode = mode; if (mode === "dm" && !chatDmTarget) { const others = Object.keys(loadUsers()).filter(k => k && k !== "Guest" && k !== session?.username); chatDmTarget = others[0] || ""; } renderChat(); fetchChatData(); }
     function setChatDmTarget(name) { chatDmTarget = name; fetchChatData(); }
     function renderChat() {
-      const others = Object.keys(publicUsersCache).filter(k => k && k !== "Guest" && k !== session?.username);
+      const others = Object.keys(loadUsers()).filter(k => k && k !== "Guest" && k !== session?.username);
       if (chatMode === "dm" && !chatDmTarget && others.length) chatDmTarget = others[0];
       const toRemain = Math.max(0, Math.ceil((chatTimeoutUntil - Date.now()) / 1000));
       document.getElementById("stage").innerHTML = `
@@ -1187,28 +1869,31 @@
         ${chatMode === "global" && chatPinText ? `<div class="chat-pin">📌 ${escapeHtml(chatPinText)}</div>` : ""}
         <div class="chat-log" id="chatLogBox"></div>
         <form class="chat-form" onsubmit="event.preventDefault(); sendChatMessage();">
-          <input type="text" id="chatInput" maxlength="140" placeholder="${toRemain > 0 ? `タイムアウト中（残り ${toRemain}秒）` : "メッセージを入力（最大140文字）"}" ${toRemain > 0 ? "disabled" : ""} />
+          <input type="text" id="chatInput" maxlength="140" placeholder="${toRemain > 0 ? `タイムアウト中（残り ${toRemain}秒）` : "メッセージを入力（最大140文字）"}" oninput="document.getElementById('chatCount').textContent=this.value.length+'/140';" ${toRemain > 0 ? "disabled" : ""} />
           <button type="submit" class="btn btn-brass" ${toRemain > 0 ? "disabled" : ""}>送信</button>
-        </form>`;
+        </form>
+        <div class="chat-foot"><span id="chatStatusNote">${toRemain > 0 ? `タイムアウト中（残り ${toRemain}秒）` : "連投制限: 1.5秒間隔"}</span><span id="chatCount">0/140</span></div>`;
       renderChatLog(); fetchChatData();
     }
     function renderChatLog() {
       const box = document.getElementById("chatLogBox"); if (!box) return;
       if (!chatMessages.length) { box.innerHTML = `<div style="font-size:0.78rem; color:var(--muted); text-align:center; margin-top:40px;">まだメッセージはありません</div>`; return; }
       box.innerHTML = chatMessages.map(m => {
-        const isMe = m.from === session?.username, t = m.at ? new Date(m.at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
-        const senderRank = Number(publicUsersCache[m.from]?.prestige || (isMe ? getPrestige() : 0));
-        const frameCls = senderRank >= 5 ? "rank-royal" : (senderRank >= 3 ? "rank-gold" : "");
-        return `<div class="chat-msg ${isMe ? "me" : ""} ${frameCls}"><div class="chat-meta"><span><strong>${escapeHtml(m.from || "?")}</strong>${renderRankBadge(senderRank)} · ${t}</span>${isMe ? `<button type="button" class="btn btn-danger btn-xs" onclick="deleteChatMessage('${escapeHtml(m.id)}')">削除</button>` : ""}</div><div class="chat-text">${escapeHtml(m.text || "")}</div></div>`;
+        const isMe = m.from === session?.username, isMsgAdmin = m.from === ADMIN_NAME, canDel = isMe || isAdmin(), canTo = isAdmin() && !isMsgAdmin;
+        const t = m.at ? new Date(m.at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
+        return `<div class="chat-msg ${isMe ? "me" : ""} ${isMsgAdmin ? "admin" : ""}"><div class="chat-meta"><span><strong class="${isMsgAdmin ? "admin-name" : ""}">${escapeHtml(m.from || "?")}</strong>${isMsgAdmin ? " · ADMIN" : ""} · ${t}</span><span style="display:flex; gap:4px;">${canTo ? `<button type="button" class="btn btn-xs" onclick="setChatTimeout('${escapeHtml(m.from)}', 300)">TO5分</button>` : ""}${canDel ? `<button type="button" class="btn btn-danger btn-xs" onclick="deleteChatMessage('${escapeHtml(m.id)}')">削除</button>` : ""}</span></div><div class="chat-text">${escapeHtml(m.text || "")}</div></div>`;
       }).join("");
       box.scrollTop = box.scrollHeight;
     }
     async function sendChatMessage() {
       if (!session) return;
-      const now = Date.now(); if (chatTimeoutUntil > now || now - chatLastSentAt < 1500) return;
-      const inp = document.getElementById("chatInput"); const text = (inp?.value || "").trim();
-      if (!text || (chatMode === "dm" && !chatDmTarget)) return;
-      chatLastSentAt = now; inp.value = "";
+      const now = Date.now(), note = document.getElementById("chatStatusNote");
+      if (chatTimeoutUntil > now) { if (note) note.textContent = `タイムアウト中（残り ${Math.ceil((chatTimeoutUntil-now)/1000)}秒）`; return; }
+      const inp = document.getElementById("chatInput"); if (!inp) return;
+      const text = inp.value.trim(); if (!text || (chatMode === "dm" && !chatDmTarget)) return;
+      if (now - chatLastSentAt < 1500) { if (note) note.textContent = "連投制限中です。"; return; }
+      chatLastSentAt = now; chatLastSentText = text; inp.value = "";
+      const cnt = document.getElementById("chatCount"); if (cnt) cnt.textContent = "0/140";
       const path = chatMode === "global" ? `${DB_URL}/chat_global.json` : `${DB_URL}/chat_dm/${dmPairKey(session.username, chatDmTarget)}.json`;
       try { await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ from: session.username, text, at: now }) }); await fetchChatData(); } catch (_) {}
     }
@@ -1218,7 +1903,6 @@
       try { await fetch(path, { method: "DELETE" }); chatMessages = chatMessages.filter(m => m.id !== msgId); renderChatLog(); } catch (_) {}
     }
 
-    showRenamedNoticeIfNeeded();
     syncHud();
     if (session) renderCurrentGame();
     else renderAuthGate();
