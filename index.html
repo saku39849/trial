@@ -112,12 +112,13 @@
       display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
       margin: 12px 0 8px;
     }
-    .seg-group { display: inline-flex; border: 1px solid var(--line); border-radius: 2px; overflow: hidden; background: var(--bg); }
+    .seg-group { display: inline-flex; border: 1px solid var(--line); border-radius: 2px; overflow: hidden; background: var(--bg); flex-wrap: wrap; }
     .seg-btn {
       background: transparent; border: none; color: var(--muted); padding: 8px 14px;
       font-size: 0.78rem; cursor: pointer; letter-spacing: 0.05em;
     }
     .seg-btn.active { background: rgba(212,178,112,0.18); color: var(--brass-bright); font-weight: 600; }
+    .seg-btn.locked { opacity: 0.55; }
 
     .nav { display: flex; border-bottom: 1px solid var(--line); margin-bottom: 16px; overflow-x: auto; }
     .nav-btn {
@@ -276,14 +277,9 @@
     /* VIP Games */
     .duo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     @media (max-width: 640px) { .duo-grid { grid-template-columns: 1fr; } }
-    .vip-choice {
-      padding: 16px; border: 1px solid var(--line); background: var(--bg);
-      display: flex; flex-direction: column; gap: 6px; cursor: pointer; text-align: left;
-    }
-    .vip-choice.active { border-color: var(--brass-bright); background: rgba(212,178,112,0.12); }
     .dice-box {
       display: flex; align-items: center; justify-content: center; gap: 16px;
-      padding: 24px; border: 1px solid var(--brass-soft); background: var(--bg);
+      padding: 24px; border: 1px solid var(--brass-soft); background: var(--bg); flex-wrap: wrap;
     }
     .dice-num {
       font-size: 2.6rem; font-weight: 600; color: var(--brass-bright);
@@ -380,10 +376,11 @@
 
     <div class="floor-bar" id="floorBar" style="display:none;">
       <div class="seg-group">
-        <button type="button" class="seg-btn active" id="floorBtnNormal" onclick="setFloor('normal')">通常フロア（COIN）</button>
-        <button type="button" class="seg-btn" id="floorBtnVip" onclick="setFloor('vip')">VIPフロア（CREDIT · 1,000C=1CR）</button>
+        <button type="button" class="seg-btn active" id="floorBtnNormal" onclick="setFloor('normal')">通常フロア</button>
+        <button type="button" class="seg-btn" id="floorBtnVip" onclick="setFloor('vip')">VIPフロア</button>
+        <button type="button" class="seg-btn" id="floorBtnBank" onclick="setFloor('bank')">Bank・換金</button>
       </div>
-      <div class="card-note" id="vipUnlockHint">解放: R3 HL / R4 DT / R5 Baccarat / R6 Dice</div>
+      <div class="card-note" id="vipUnlockHint">VIP解放: R3 HL / R4 DT / R5 Baccarat / R6 Dice</div>
     </div>
 
     <nav class="nav" id="normalNav" style="display:none;">
@@ -391,7 +388,6 @@
       <button class="nav-btn" id="tabBtnBlackjack" onclick="selectGame('blackjack')">ブラックジャック</button>
       <button class="nav-btn" id="tabBtnSlots" onclick="selectGame('slots')">スロット</button>
       <button class="nav-btn" id="tabBtnVault" onclick="selectGame('vault')">ゴールドラッシュ</button>
-      <button class="nav-btn" id="tabBtnBank" onclick="selectGame('bank')">バンク・換金・譲渡</button>
       <button class="nav-btn" id="tabBtnChat" onclick="selectGame('chat')">個人DM<span id="chatUnreadDot" class="unread-dot" style="display:none;"></span></button>
     </nav>
 
@@ -400,7 +396,6 @@
       <button class="nav-btn" id="tabBtnDragontiger" onclick="selectGame('dragontiger')">ドラゴンタイガー (R4)</button>
       <button class="nav-btn" id="tabBtnBaccarat" onclick="selectGame('baccarat')">バカラ (R5)</button>
       <button class="nav-btn" id="tabBtnDice" onclick="selectGame('dice')">ダイス (R6)</button>
-      <button class="nav-btn" id="tabBtnBankVip" onclick="selectGame('bank')">バンク・換金・譲渡</button>
     </nav>
 
     <section class="card" id="stage"></section>
@@ -495,7 +490,7 @@
     const DB_URL = "https://saku-casino-db-default-rtdb.firebaseio.com";
     const RESERVED_ADMIN_NAME = "saku";
     const INFINITE_CAP = 1e300;
-    const CREDIT_RATE = 1000; // 1,000コイン = 1クレジット
+    const CREDIT_RATE = 1000;
     const INITIAL_JP = 1000000;
     const DEFAULT_JP_CAP = 100000000000;
     const INITIAL_MEMBER_COINS = 100000;
@@ -514,7 +509,7 @@
     let session = null;
     try { const s = JSON.parse(localStorage.getItem(SESSION_KEY) || "null"); if (s && s.username && s.username !== "Guest") session = s; } catch (_) {}
 
-    let currentFloor = "normal"; // normal | vip
+    let currentFloor = "normal"; // normal | vip | bank
     let currentGame = "roulette";
     let bet = 1000, vipBet = 10;
     let lastWinAmount = 0, lastWinUnit = "COIN";
@@ -704,6 +699,9 @@
       }
     }
 
+    function canUnlockVip(reqRank) { return isAdjutant() || getPrestige() >= reqRank; }
+    function hasAnyVipAccess() { return isAdjutant() || getPrestige() >= 3; }
+
     function syncHud() {
       const loggedIn = !!session;
       const u = getUserObj();
@@ -733,18 +731,25 @@
       const rBox = document.getElementById("drawerRenameBox"); if (rBox) rBox.style.display = loggedIn ? "block" : "none";
       const dot = document.getElementById("chatUnreadDot"); if (dot) dot.style.display = chatHasUnread && currentGame !== "chat" ? "inline-block" : "none";
 
+      const vipBtn = document.getElementById("floorBtnVip");
+      if (vipBtn) {
+        const ok = loggedIn && hasAnyVipAccess();
+        vipBtn.classList.toggle("locked", !ok);
+        vipBtn.textContent = ok ? "VIPフロア" : "VIPフロア (R3〜)";
+      }
+
       document.getElementById("floorBar").style.display = loggedIn ? "flex" : "none";
       document.getElementById("normalNav").style.display = (loggedIn && currentFloor === "normal") ? "flex" : "none";
       document.getElementById("vipNav").style.display = (loggedIn && currentFloor === "vip") ? "flex" : "none";
       document.getElementById("floorBtnNormal")?.classList.toggle("active", currentFloor === "normal");
       document.getElementById("floorBtnVip")?.classList.toggle("active", currentFloor === "vip");
+      document.getElementById("floorBtnBank")?.classList.toggle("active", currentFloor === "bank");
 
       const locks = [["tabBtnHilow", 3], ["tabBtnDragontiger", 4], ["tabBtnBaccarat", 5], ["tabBtnDice", 6]];
       locks.forEach(([id, req]) => {
         const el = document.getElementById(id);
         if (!el) return;
-        const ok = adj || rank >= req;
-        el.classList.toggle("locked", !ok);
+        el.classList.toggle("locked", !(adj || rank >= req));
       });
     }
 
@@ -975,21 +980,31 @@
         </div>`;
     }
 
-    function canUnlockVip(reqRank) { return isAdjutant() || getPrestige() >= reqRank; }
     function setFloor(floor) {
       if (!session || rSpinning || slotSpinning || vaultActive || bjPhase === "player" || vipBusy) return;
-      currentFloor = floor;
       if (floor === "vip") {
+        if (!hasAnyVipAccess()) {
+          alert("VIPフロアは Rank 3 以上（または副官）で解放されます。まずは通常フロアか Bank・換金 をご利用ください。");
+          currentFloor = "normal";
+          if (!["roulette", "blackjack", "slots", "vault", "chat"].includes(currentGame)) currentGame = "roulette";
+          syncNavActive(); syncHud(); renderCurrentGame();
+          return;
+        }
+        currentFloor = "vip";
         if (canUnlockVip(3)) currentGame = "hilow";
         else if (canUnlockVip(4)) currentGame = "dragontiger";
         else if (canUnlockVip(5)) currentGame = "baccarat";
-        else if (canUnlockVip(6)) currentGame = "dice";
-        else currentGame = "hilow";
+        else currentGame = "dice";
+      } else if (floor === "bank") {
+        currentFloor = "bank";
+        currentGame = "bank";
       } else {
-        currentGame = "roulette";
+        currentFloor = "normal";
+        if (!["roulette", "blackjack", "slots", "vault", "chat"].includes(currentGame)) currentGame = "roulette";
       }
       syncNavActive(); syncHud(); renderCurrentGame();
     }
+
     function selectGame(g) {
       if (!session || rSpinning || slotSpinning || vaultActive || bjPhase === "player" || vipBusy) return;
       const reqMap = { hilow: 3, dragontiger: 4, baccarat: 5, dice: 6 };
@@ -1007,11 +1022,7 @@
         hilow: "tabBtnHilow", dragontiger: "tabBtnDragontiger", baccarat: "tabBtnBaccarat", dice: "tabBtnDice"
       };
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-      if (currentGame === "bank") {
-        (currentFloor === "vip" ? document.getElementById("tabBtnBankVip") : document.getElementById("tabBtnBank"))?.classList.add("active");
-      } else if (map[currentGame]) {
-        document.getElementById(map[currentGame])?.classList.add("active");
-      }
+      if (map[currentGame]) document.getElementById(map[currentGame])?.classList.add("active");
     }
     function renderCurrentGame() {
       if (!session) return renderAuthGate();
@@ -1362,7 +1373,7 @@
       if (dtPick === winner) {
         pay = winner === "TIE" ? scaledCreditPayout(vipBet * 9) : scaledCreditPayout(vipBet * 2);
       } else if (winner === "TIE") {
-        pay = scaledCreditPayout(vipBet * 0.5); // タイ時半額返還
+        pay = scaledCreditPayout(vipBet * 0.5);
       }
       if (pay > 0) { addDeltaCredits(pay, true, `DT ${winner}`); bumpQuest("wins", 1); }
       dtMsg = `結果: ${winner}（D:${dv} vs T:${tv}）· ${pay > 0 ? "+" + fmtNum(pay) + " CR" : "不成立"}`;
@@ -1555,7 +1566,7 @@
       const missions = [["spins","スロット 20回",20,500000],["wins","勝利 10回",10,1000000],["runs","ゴールドラッシュ 3回",3,750000]];
       const maxExCr = adj ? 999999 : Math.floor(Math.max(0, getCoins()) / CREDIT_RATE);
       document.getElementById("stage").innerHTML = `
-        <div class="card-head"><h2 class="card-title serif">バンク・換金・コイン譲渡・転生</h2><span class="card-note">Rank ${rank} ${renderRankBadge(rank, adj)}</span></div>
+        <div class="card-head"><h2 class="card-title serif">Bank・換金・コイン譲渡・転生</h2><span class="card-note">Rank ${rank} ${renderRankBadge(rank, adj)}</span></div>
         <div class="bank-grid">
           <div class="box">
             <h3>バンク預入 / 引出</h3>
