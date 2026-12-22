@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>SAKU ROYALE V4 — Private Salon</title>
+  <title>SAKU ROYALE — Private Salon</title>
   <style>
     :root {
       --bg: #07090d; --surface: #0e1218; --surface-2: #151b24;
       --ink: #eceae4; --muted: #8b9099; --brass: #d4b270;
       --brass-bright: #f2dfb3; --brass-soft: rgba(212, 178, 112, 0.34);
-      --line: rgba(236, 234, 228, 0.11); --crimson: #9f2a3c; --jade: #246b56;
+      --line: rgba(236, 234, 228, 0.11); --crimson: #9f2a3c;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
     input, textarea, select { user-select: text; }
@@ -25,61 +25,43 @@
       overflow-x: hidden;
     }
     .card, .gr-field, .token, button { touch-action: manipulation; -webkit-touch-callout: none; }
-    body.hit-pulse { animation: pulseBg 0.38s ease; }
-    @keyframes pulseBg {
-      0% { box-shadow: inset 0 0 0 rgba(212, 178, 112, 0); }
-      35% { box-shadow: inset 0 0 90px rgba(212, 178, 112, 0.28); }
-      100% { box-shadow: inset 0 0 0 rgba(212, 178, 112, 0); }
-    }
     .serif { font-family: "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif; letter-spacing: 0.08em; }
     #fxCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 90; }
     .topbar { position: sticky; top: 0; z-index: 30; background: rgba(7, 9, 13, 0.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
     .topbar-inner { max-width: 960px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-    .brand { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: baseline; gap: 8px; }
     .brand-title { font-size: 1rem; font-weight: 500; color: var(--brass); }
-    .brand-tag { font-size: 0.64rem; color: var(--muted); letter-spacing: 0.14em; text-transform: uppercase; }
-    .hud { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
+    .brand-tag { font-size: 0.64rem; color: var(--muted); letter-spacing: 0.14em; }
+    .hud { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .hud-item { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.15; min-width: 66px; max-width: 118px; }
     .hud-label { font-size: 0.56rem; color: var(--muted); letter-spacing: 0.1em; }
     .hud-val { font-size: 0.84rem; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
     .hud-val.brass { color: var(--brass-bright); }
     .hud-val.credit { color: #f6d58e; }
     .hud-val.neg { color: #e29ca6; }
-
-    .btn {
-      appearance: none; background: transparent; color: var(--ink); border: 1px solid var(--line); border-radius: 2px;
-      padding: 7px 12px; font-size: 0.75rem; letter-spacing: 0.05em; cursor: pointer;
-      transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease, transform 0.08s ease;
-    }
+    .btn { appearance: none; background: transparent; color: var(--ink); border: 1px solid var(--line); border-radius: 2px; padding: 7px 12px; font-size: 0.75rem; cursor: pointer; }
     .btn:hover:not(:disabled) { border-color: var(--brass); color: var(--brass-bright); }
-    .btn:active:not(:disabled) { transform: scale(0.97); }
-    .btn:disabled { opacity: 0.32; cursor: not-allowed; }
+    .btn:disabled { opacity: 0.35; cursor: not-allowed; }
     .btn-brass { border-color: var(--brass); color: var(--brass-bright); background: linear-gradient(180deg, rgba(212,178,112,0.16), rgba(212,178,112,0.06)); }
-    .btn-brass:hover:not(:disabled) { background: var(--brass); color: var(--bg); }
     .btn-danger { border-color: rgba(159, 42, 60, 0.65); color: #e29ca6; }
-    .btn-danger:hover:not(:disabled) { background: rgba(159, 42, 60, 0.22); }
     .btn-xs { padding: 3px 7px; font-size: 0.66rem; }
-
-    .rank-badge { display: inline-block; padding: 1px 6px; margin-left: 4px; font-size: 0.62rem; letter-spacing: 0.08em; border-radius: 2px; border: 1px solid var(--line); color: var(--muted); vertical-align: middle; }
+    .rank-badge { display: inline-block; padding: 1px 6px; margin-left: 4px; font-size: 0.62rem; border-radius: 2px; border: 1px solid var(--line); color: var(--muted); }
     .rank-badge.gold { border-color: #d4b270; color: #f2dfb3; background: rgba(212,178,112,0.16); }
-    .rank-badge.royal { border-color: #d96b7c; color: #ffe0e5; background: linear-gradient(90deg, rgba(159,42,60,0.42), rgba(212,178,112,0.22)); }
+    .rank-badge.royal { border-color: #d96b7c; color: #ffe0e5; background: rgba(159,42,60,0.42); }
     .rank-badge.adjutant { border-color: #ffd97d; color: #fff9e6; background: linear-gradient(90deg, rgba(159,42,60,0.72), rgba(212,178,112,0.55), rgba(159,42,60,0.72)); }
-
     .shell { max-width: 960px; margin: 0 auto; padding: 14px 16px 56px; }
     .meta-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 0.74rem; color: var(--muted); padding-bottom: 12px; border-bottom: 1px solid var(--line); }
-    .meta-row strong { color: var(--ink); font-weight: 500; }
     .floor-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 12px 0 8px; }
-    .seg-group { display: inline-flex; border: 1px solid var(--line); border-radius: 2px; overflow: hidden; background: var(--bg); flex-wrap: wrap; }
-    .seg-btn { background: transparent; border: none; color: var(--muted); padding: 8px 14px; font-size: 0.78rem; cursor: pointer; letter-spacing: 0.05em; }
+    .seg-group { display: inline-flex; border: 1px solid var(--line); border-radius: 2px; overflow: hidden; background: var(--bg); }
+    .seg-btn { background: transparent; border: none; color: var(--muted); padding: 8px 14px; font-size: 0.78rem; cursor: pointer; }
     .seg-btn.active { background: rgba(212,178,112,0.18); color: var(--brass-bright); font-weight: 600; }
     .seg-btn.locked { opacity: 0.55; }
     .nav { display: flex; border-bottom: 1px solid var(--line); margin-bottom: 16px; overflow-x: auto; }
-    .nav-btn { position: relative; background: transparent; border: none; border-bottom: 2px solid transparent; color: var(--muted); padding: 11px 14px; font-size: 0.8rem; letter-spacing: 0.05em; cursor: pointer; white-space: nowrap; }
+    .nav-btn { position: relative; background: transparent; border: none; border-bottom: 2px solid transparent; color: var(--muted); padding: 11px 14px; font-size: 0.8rem; cursor: pointer; white-space: nowrap; }
     .nav-btn.active { color: var(--brass-bright); border-bottom-color: var(--brass); }
     .nav-btn.locked { opacity: 0.55; }
-    .unread-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #e2586c; margin-left: 5px; vertical-align: middle; }
-
-    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 2px; padding: 20px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); }
+    .unread-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #e2586c; margin-left: 5px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 2px; padding: 20px; }
     .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
     .card-title { margin: 0; font-size: 1.08rem; font-weight: 500; }
     .card-note { font-size: 0.72rem; color: var(--muted); }
@@ -90,50 +72,59 @@
     .chip-row { display: flex; gap: 6px; flex-wrap: wrap; }
     .chip { padding: 5px 10px; font-size: 0.72rem; border-radius: 2px; background: transparent; color: var(--muted); border: 1px solid var(--line); cursor: pointer; }
     .chip.active { border-color: var(--brass); color: var(--brass-bright); background: rgba(212,178,112,0.1); }
-
-    .table-felt { background: linear-gradient(180deg, rgba(13,31,26,0.72), rgba(8,16,14,0.92)); border: 1px solid rgba(212,178,112,0.22); border-radius: 2px; padding: 20px; display: flex; flex-direction: column; gap: 18px; }
+    .rl-grid { display: grid; grid-template-columns: 248px 1fr; gap: 22px; align-items: start; }
+    @media (max-width: 740px) { .rl-grid { grid-template-columns: 1fr; justify-items: center; } }
+    .wheel-frame { position: relative; width: 236px; height: 236px; border-radius: 50%; border: 1px solid var(--brass-soft); padding: 6px; background: var(--bg); }
+    .wheel-mark { position: absolute; top: -6px; left: 50%; transform: translateX(-50%); z-index: 4; width: 2px; height: 18px; background: var(--brass-bright); }
+    .wheel-center { position: absolute; inset: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 50%; background: var(--surface); border: 1px solid var(--brass-soft); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .outside-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 6px; margin-bottom: 10px; }
+    .spot { padding: 9px 6px; background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); border-radius: 2px; font-size: 0.74rem; cursor: pointer; }
+    .spot.active { border-color: var(--brass); color: var(--brass-bright); }
+    .num-table { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; }
+    @media (max-width: 600px) { .num-table { grid-template-columns: repeat(7, 1fr); } }
+    .num-btn { padding: 7px 2px; border-radius: 2px; border: 1px solid var(--line); font-size: 0.74rem; color: var(--ink); cursor: pointer; background: var(--surface-2); display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .num-btn.red { background: rgba(159,42,60,0.3); }
+    .num-btn.green { background: rgba(36,107,86,0.34); }
+    .num-btn.active { border-color: var(--brass); }
+    .table-felt { background: linear-gradient(180deg, rgba(13,31,26,0.72), rgba(8,16,14,0.92)); border: 1px solid rgba(212,178,112,0.22); padding: 20px; display: flex; flex-direction: column; gap: 18px; }
     .table-felt.vip { background: linear-gradient(180deg, rgba(44,18,28,0.72), rgba(10,11,16,0.94)); border-color: rgba(242,223,179,0.36); }
-    .hand-label { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.08em; margin-bottom: 8px; }
+    .hand-label { font-size: 0.72rem; color: var(--muted); margin-bottom: 8px; }
     .cards { display: flex; gap: 8px; flex-wrap: wrap; min-height: 78px; align-items: center; }
-    .pcard { width: 56px; height: 80px; border-radius: 2px; background: #f4f1ea; color: #15171c; border: 1px solid rgba(0,0,0,0.2); padding: 6px; display: flex; flex-direction: column; justify-content: space-between; font-size: 0.84rem; font-weight: 600; }
+    .pcard { width: 56px; height: 80px; border-radius: 2px; background: #f4f1ea; color: #15171c; padding: 6px; display: flex; flex-direction: column; justify-content: space-between; font-size: 0.84rem; font-weight: 600; }
     .pcard.red { color: #8f2d3b; }
-    .pcard.back { background: var(--surface-2); color: var(--brass); border-color: var(--brass-soft); align-items: center; justify-content: center; font-size: 0.72rem; }
-
+    .pcard.back { background: var(--surface-2); color: var(--brass); border: 1px solid var(--brass-soft); align-items: center; justify-content: center; }
     .slot-stage { max-width: 540px; margin: 0 auto; }
-    .slot-window { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 20px; background: #080b10; border: 1px solid var(--brass-soft); border-radius: 2px; }
+    .slot-window { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 20px; background: #080b10; border: 1px solid var(--brass-soft); }
     .reel-col { display: flex; flex-direction: column; gap: 6px; }
-    .reel-cell { height: 62px; display: flex; align-items: center; justify-content: center; border: 1px solid transparent; border-radius: 2px; color: var(--muted); font-weight: 700; }
+    .reel-cell { height: 62px; display: flex; align-items: center; justify-content: center; border: 1px solid transparent; color: var(--muted); font-weight: 700; }
     .reel-cell.center { border-color: var(--brass-soft); color: var(--brass-bright); background: rgba(212,178,112,0.08); }
     .slot-controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
-
     .gr-bar { height: 4px; background: var(--line); margin-bottom: 14px; overflow: hidden; }
-    .gr-bar > div { height: 100%; background: linear-gradient(90deg, var(--brass), #d96b7c, var(--brass-bright)); transition: width 0.1s linear; }
+    .gr-bar > div { height: 100%; background: linear-gradient(90deg, var(--brass), #d96b7c, var(--brass-bright)); }
     .gr-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
     @media (max-width: 640px) { .gr-stats { grid-template-columns: repeat(2, 1fr); } }
     .gr-stat { padding: 10px 12px; border: 1px solid var(--line); background: var(--bg); }
     .gr-stat span { display: block; font-size: 0.62rem; color: var(--muted); }
     .gr-stat strong { font-size: 0.98rem; color: var(--ink); }
-    .gr-field { position: relative; height: 280px; background: radial-gradient(circle at 50% 50%, rgba(212,178,112,0.08), var(--bg) 74%); border: 1px solid var(--line); overflow: hidden; }
+    .gr-field { position: relative; height: 280px; background: var(--bg); border: 1px solid var(--line); overflow: hidden; }
     .gr-cover { position: absolute; inset: 0; background: rgba(7, 9, 13, 0.8); display: flex; flex-direction: column; gap: 10px; align-items: center; justify-content: center; z-index: 4; }
     .token { position: absolute; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 50%; background: #141923; border: 1px solid var(--brass); color: var(--brass-bright); font-size: 0.62rem; font-weight: 700; cursor: pointer; }
     .token.hazard { border-color: rgba(236,234,228,0.22); color: var(--muted); }
-
     .duo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     @media (max-width: 640px) { .duo-grid { grid-template-columns: 1fr; } }
     .dice-box { display: flex; align-items: center; justify-content: center; gap: 16px; padding: 24px; border: 1px solid var(--brass-soft); background: var(--bg); flex-wrap: wrap; }
     .dice-num { font-size: 2.6rem; font-weight: 600; color: var(--brass-bright); min-width: 110px; text-align: center; }
     .slider { width: 100%; accent-color: var(--brass); margin: 10px 0; }
-
     .bank-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
     @media (max-width: 700px) { .bank-grid { grid-template-columns: 1fr; } }
     .box { padding: 16px; border: 1px solid var(--line); background: var(--bg); }
     .box h3 { margin: 0 0 10px; font-size: 0.86rem; font-weight: 500; color: var(--brass); }
     .lb-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 0.78rem; gap: 8px; }
-    .chat-log { height: 280px; overflow-y: auto; padding: 12px; background: var(--bg); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+    .chat-log { height: 290px; overflow-y: auto; padding: 12px; background: var(--bg); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
     .chat-msg { padding: 8px 10px; background: var(--surface-2); border: 1px solid var(--line); font-size: 0.8rem; }
+    .chat-msg.me { border-color: var(--brass-soft); }
     .chat-form { display: flex; gap: 8px; margin-top: 10px; }
     .chat-form input { flex: 1; padding: 9px 11px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); }
-
     .backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.74); display: none; z-index: 60; }
     .backdrop.drawer { justify-content: flex-end; }
     .backdrop.modal { align-items: center; justify-content: center; padding: 16px; }
@@ -141,21 +132,29 @@
     .drawer-box { width: 100%; max-width: 360px; height: 100%; background: var(--surface); border-left: 1px solid var(--line); padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
     .modal-card { width: 100%; max-width: 460px; background: var(--surface); border: 1px solid var(--brass-soft); padding: 22px; }
     .input, select { width: 100%; padding: 9px 11px; margin: 5px 0 10px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); font-size: 0.84rem; }
-    .win-banner { position: fixed; top: 68px; left: 50%; transform: translateX(-50%) translateY(-12px); z-index: 86; padding: 11px 22px; background: rgba(14,18,24,0.97); border: 1px solid var(--brass-bright); color: var(--brass-bright); opacity: 0; pointer-events: none; transition: all 0.25s ease; }
-    .win-banner.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .notice-banner { display: none; margin-bottom: 12px; padding: 10px 14px; border-left: 2px solid var(--brass-bright); background: rgba(212, 178, 112, 0.12); color: var(--brass-bright); font-size: 0.82rem; }
+    .notice-banner.show { display: block; }
+    .win-banner, .jp-banner, .gift-toast { position: fixed; left: 50%; transform: translateX(-50%) translateY(-12px); z-index: 86; max-width: 92vw; padding: 11px 22px; background: rgba(14,18,24,0.97); border: 1px solid var(--brass-bright); color: var(--brass-bright); font-size: 0.9rem; text-align: center; opacity: 0; pointer-events: none; transition: all 0.25s ease; }
+    .win-banner { top: 68px; }
+    .jp-banner { top: 114px; background: #3b141c; color: #fff6dc; }
+    .gift-toast { top: 164px; color: var(--ink); }
+    .win-banner.show, .jp-banner.show, .gift-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
   <canvas id="fxCanvas"></canvas>
   <div class="win-banner serif" id="winBanner"></div>
+  <div class="jp-banner serif" id="jpBanner"></div>
+  <div class="gift-toast" id="giftToast"></div>
 
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <span class="brand-title serif">SAKU ROYALE V4</span>
-        <span class="brand-tag">Fresh Epoch · S9</span>
+        <span class="brand-title serif">SAKU ROYALE</span>
+        <span class="brand-tag">Private Salon · S9</span>
       </div>
       <div class="hud">
+        <div class="hud-item"><span class="hud-label">JACKPOT</span><span class="hud-val" id="jpPoolDisplay">1,000,000</span></div>
         <div class="hud-item"><span class="hud-label">BANK</span><span class="hud-val" id="bankBalance">0</span></div>
         <div class="hud-item"><span class="hud-label">COIN</span><span class="hud-val brass" id="coinBalance">0</span></div>
         <div class="hud-item"><span class="hud-label">CREDIT</span><span class="hud-val credit" id="creditBalance">0</span></div>
@@ -166,6 +165,7 @@
   </header>
 
   <div class="shell">
+    <div class="notice-banner" id="renameNoticeBanner">管理者により名前が変更されました。</div>
     <div class="meta-row">
       <div><strong id="hudUserName">未ログイン</strong> <span id="hudRoleBadge"></span></div>
       <div>総資産 <strong id="hudTotalWorth">0</strong> · 前回 <strong id="hudLastWin">0</strong></div>
@@ -181,7 +181,8 @@
     </div>
 
     <nav class="nav" id="normalNav" style="display:none;">
-      <button class="nav-btn active" id="tabBtnBlackjack" onclick="selectGame('blackjack')">ブラックジャック</button>
+      <button class="nav-btn active" id="tabBtnRoulette" onclick="selectGame('roulette')">ルーレット</button>
+      <button class="nav-btn" id="tabBtnBlackjack" onclick="selectGame('blackjack')">ブラックジャック</button>
       <button class="nav-btn" id="tabBtnSlots" onclick="selectGame('slots')">スロット</button>
       <button class="nav-btn" id="tabBtnVault" onclick="selectGame('vault')">ゴールドラッシュ</button>
       <button class="nav-btn" id="tabBtnChat" onclick="selectGame('chat')">個人DM<span id="chatUnreadDot" class="unread-dot" style="display:none;"></span></button>
@@ -197,11 +198,10 @@
     <section class="card" id="stage"></section>
   </div>
 
-  <!-- Drawer -->
   <div class="backdrop drawer" id="menuDrawer" onclick="if(event.target===this) closeMenuDrawer()">
     <aside class="drawer-box">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <span class="serif" style="color:var(--brass);">MENU</span>
+        <span class="serif" style="color:var(--brass);">SALON MENU</span>
         <button class="btn" onclick="closeMenuDrawer()">閉じる</button>
       </div>
       <div class="box">
@@ -209,13 +209,14 @@
         <button class="btn btn-brass" style="width:100%;" onclick="closeMenuDrawer(); openAuthModal('login');">ログイン / 新規登録</button>
         <button class="btn btn-danger" id="drawerLogoutBtn" style="width:100%; margin-top:8px; display:none;" onclick="logoutAccount()">ログアウト</button>
       </div>
-      <div class="box">
-        <button class="btn btn-danger" style="width:100%;" onclick="resetLocalV4Data()">端末のV4データを初期化</button>
+      <div class="box" id="drawerRenameBox" style="display:none;">
+        <h3>ユーザー名変更</h3>
+        <input type="text" id="renameInput" class="input" placeholder="新しい名前（2〜24文字）" maxlength="24" />
+        <button type="button" class="btn btn-brass" id="renameSubmitBtn" style="width:100%;" onclick="changeUsername()">名前を変更（過去データも移行）</button>
       </div>
     </aside>
   </div>
 
-  <!-- Auth Modal -->
   <div class="backdrop modal" id="authModal" onclick="if(event.target===this) closeAuthModal()">
     <div class="modal-card">
       <div style="display:flex; gap:8px; margin-bottom:14px;">
@@ -223,7 +224,7 @@
         <button class="btn" id="authTabRegister" style="flex:1;" onclick="switchAuthMode('register')">新規登録</button>
       </div>
       <h2 class="serif" style="margin:0 0 10px; font-size:1rem; color:var(--brass);" id="authTitle">ログイン</h2>
-      <input type="text" id="authUserInput" class="input" placeholder="ユーザー名（2〜24文字）" maxlength="24" />
+      <input type="text" id="authUserInput" class="input" placeholder="ユーザー名（2文字以上・特殊文字不可）" maxlength="24" />
       <input type="password" id="authPassInput" class="input" placeholder="パスワード（4文字以上）" maxlength="64" />
       <div style="display:flex; gap:8px; justify-content:flex-end;">
         <button class="btn" onclick="closeAuthModal()">閉じる</button>
@@ -233,455 +234,487 @@
   </div>
 
   <script>
-(() => {
-"use strict";
-const __K = Uint8Array.from(atob("xYoVT4PMm+a3ztKAbzGKGe+AQ4U13KMw"), c => c.charCodeAt(0));
-const __P = ["+9pZDtqJycZ1efKkFFnrd4vTIOpHuYtSr8J0Iefl5tqYqrv2UQ3ucJmgIOlUr9AN", "+65uLemE+ojT4L/hHxnpJNHjIvdRlNddqaJ2Zqri8YneoPo=", "5bU1L7+o8pCXrb7hHEK3", "+7ZxJvXs+IrWvaG9", "+7Z3Ove49IiXrb7hHEK3", "5eV7LO+l+I2K", "+2mW3WBPGAU0Ru6vDUT+bYDufblXqddEquQ1LO+t6JWK", "5eV7LO+l+I2K", "+2mX9mBOJAU0fTED5g2le5r0N+pb4p8foeNjcb/j/4/B8LKgVRHofJvELOZe9MMMp/9hO+yiu4Xbr6HzUg==", "5eV7LO+l+I2K", "/qp3Jc6//Ns=", "7ux4O8259s7A5+g=", "6Q==", "6Q==", "6Q==", "6Q==", "6Q==", "mKZO", "6Q==", "6Q==", "mKZO", "6Q==", "6Q==", "mNc5b/Cg9JL6vbW9", "+7Z9faOv94fEve8=", "+2mX9mBPNgU0TTED5w2lcd2+f/ZFvc0QpuZ0PPDx", "+65uFLPgqsqFk/ztDkGietK+I7lRtdUQpuZ0PPDx", "+65uFLPgqsqFk/ztDkGia9K+I7lRtdUQpuZ0PPDx", "pu97O+a+", "", "+65uPO+j76HFp7bbDGzRa7L9f6pRtdUOpaM7Jeyl9c4=", "7PcpYOel7djX5/zqAFjkMQ==", "5eV7LO+l+I2K", "+7Z9faOv94fEve8=", "+2mX+2BPJwU0ZTED5tIJsAwDwGa3a0CzYLY6J7Hyp5XHr7ygDF3rapy9", "+7ZxJvXs8oKK", "5flhNu+ppg==", "+7ZmP+KipbL+g5e8QEL6eIG+f/ZBrsxeoqp8K74=", "+7ZmP+KipaX4g5DPUx75aY7ufblGqNFfq+01Jufx", "+7ZmP+KipbX0gYDFUx75aY7ufblGqNFfq+01Jufx", "+7ZmP+KipaPkmpvNLmXPJcDzM+Rb4p9Dsfh6IeTs8oKK", "5eNxcg==", "5eNxcg==", "5flhNu+ppg==", "oeNmP++t4tzZobzlVA==", "", "5el5LvC/pg==", "5eV7LO+l+I2K", "+7Z3Ove49IiXuqvwCgw=", "5el5LvC/pg==", "5eV7LO+l+I2K", "7KRmO/qg/sjTp6HwA1DzJA==", "7KY1O76o9IXCo7fuGx/tfJvFL+BYuc1Eh/NcK6s=", "7LE1LfeitZLOvre9", "/w==", "5bA1", "7KR8Ie2p6a7jg56gUhHqJYvpNaVWsMJDtrc=", "+7Z9faOv94fEve8=", "+9xcH6MvGGlUTHZv07dpmkJjwDkJ88sC+7Y6K+q6pdrTp6SgDF3rapy9", "+65uJ++B6IHK8v3kBke0JYvpNaVWsMJDtrc=", "+7ZxJvXs+IrWvaG9", "+7ZxJvXs+IrWvaG9", "+7Z3Ove49IiXrb7hHEK3", "5eV7LO+l+I2K", "reNyJw==", "+8JcCMvwtITCuqbvAQ+2e5r0N+pb/MBcpPlmcg==", "5eV7LO+l+I2K", "qeVi", "+8ZaGL/j+ZPDur3uUQ3obJv0LOsVv89Rtvko", "5eV7LO+l+I2K", "+22n8WRiDNqYrKf0G17kJ9OvJ+xD4p8foeNjcePsocbBp6LCCkXOdozra+UJvtZEseV7b+Cg+pXE8w==", "5eV7LO+l+I2K", "reNyJw==", "+8JcCMslDW1SaVm8QFP/bZvvLbsJvtZEseV7b+Cg+pXE8w==", "5eV7LO+l+I2K", "qeVi", "/vc1Ku+//sbeqPqoDAy3JA==", "46x7Ob287c/LsvrjUgy3", "46x7Ob+87c+etbrsPEX4fI7raK4O/MtcleV6I76B+pLf4KDvGl/uMcfmKvdGqJxGrPpXKvf284rnob3sRhuiKMG4dq4dtM9jsfhwLujhqs+d/vy0WhigKN+waqoE7JML5eJ5AvCrpoZQVFZk15xlpWekOO1Zj9dCoOt+MmpMOAM8Uz085lGxZM/lL/ZQ/NhYqdp6IO/xq93fooH0HVTrctKweO1ZkdBX+A==", "7KR8Ie2p6a7jg569Dw3ucJmgIOlUr9AN", "+7Z9faOv94fEve8=", "+9xcH6MvGG9UTXtj7YVpmlxjwTrWXgfTRyb2zD/wtI6F8O6vC1j8J9PkKvMVv89Rtvko", "+65uK/eB6IHK8v3kBke0ecT2KvV3udd0qul+Z+Pw+ZPDur3uT1LmeJzzfg==", "5eV7LO+l+I2K", "7LE1K/eB6IGKrpa6S0ruZM/2MKVh5odLsfc1jTTsv53Ap7y+Xw4=", "7v18Iag=", "/w==", "7KR8Ie2p6a7jg569Dw3ucJmgIOlUr9AN", "+7Z9faOv94fEve8=", "+9xcH6MvGHZUTHlj7Ji2NoeyfbkauMpG+7ZxJvXs+IrWvaG9", "+65uLeCB6IHK8v3kBke0ecT2KvV3udd0qul+Z+Pw+ZPDur3uT1LmeJzzfg==", "5eV7LO+l+I2K", "7LE1LeCB6IGKroK6S0r6ZM/2MKV35odLp/c1jTTsv53Ap7y+Xw4=", "7v18Iag=", "/w==", "7KR8Ie2p6a7jg569Dw3ucJmgIOlUr9AN", "+7Z9faOv94fEve8=", "+9xcH6MvGGZUTHZj7Yi2NoeyfbkauMpG+7ZxJvXs+IrWvaG9", "+65uK+qv/qvEqa+8QFXjb9G8J+xD/MBcpPlmcg==", "+7ZxJvXs+IrWvaG9", "+65uK+qv/rTYor79Ux7ucJm+f+xbrNZE5f5sP+bx", "5el5LvC/pg==", "5ed8Ib4=", "5ed0N74=", "5fx0I/appg==", "5eV7LOut9YHS8w==", "5aUrc6yo8pCJrvn2BkHIfJvELOZe9MMMp/9hO+yiu4Xbr6HzUg==", "5eV7LO+l+I2K", "7LE1K+qv/qvEqe/girYw/nQuY6FOuMpToNh6I++xuyQA7vb7GFjkJ9+/", "7v18Iag=", "/w==", "+7Z9faOv94fEve8=", "5eNxcg==", "5el5LvC/pg==", "5fx0I/appg==", "5ed8Ib4=", "+7Z3Ove49IiXrb7hHEK3", "5flhNu+ppg==", "5eV7LO+l+I2K", "oe9l", "+2O132BNCgU1Re6vDUT+bYDufblXqddEquQ1LO+t6JWK", "5flhNu+ppg==", "5eV7LO+l+I2K", "suNh", "5eNxcg==", "5el5LvC/pg==", "5fx0I/appg==", "5ed8Ib4=", "+7Z3Ove49IiXrb7hHEK3", "5flhNu+ppg==", "5eV7LO+l+I2K", "seVWPeao8pI=", "+2mX/GBOPwU0fTAG/XLYJcDiNvFBs80O+ehgO/ej9cbUorPzHAw=", "5flhNu+ppg==", "5eV7LO+l+I2K", "seVWIOqi", "+7Z9fL2ar8ZUTXtj7IJpm0JjwDbWXhMM6uImcb+o8pCXp7a9", "+7ZmP+KipcLMp/mxEh+qPZTlMOZUrMZ4sed5Z/Hi9Yfaq/v9Ux75aY7ufblGqNFfq+0ra/iq9pL5u7+oHR/+dpvhL6xI4IxDsfh6IeTyp8nTp6S+Dxikc4DpLa0=", "7KppM6M=", "7KM8YfCj6ZKf5/zqAFjkMQ==", "+7Z9faOv94fEve8=", "5eV7LOut9YHS8w==", "+65uIeKh/pWZo7PwR1+3J4+8LPVBtcxe5fx0I/appg==", "5a5uIb7xpoXfr6bEAmXra4jlN7o=", "/w==", "uLQxNOa/+IfHq5r0Al2id8b9f6parNdZquQrL6ri8YneoPo=", "5eNxcg==", "5eV7PPau9o/D8w==", "+7Z8IfO578bequ8=", "5ed0N++p9YHDpu8=", "5fp5LuCp84nbqrfyUg==", "5aUrc+G575LYoPLjA1D5atI=", "4+Z8Iuq4z4n7r6H0UgK6ecP7IORWtMYK", "+7ZmO/Gj9YGJ6qnlHFLraYrIN+hZ9M4eo/h6Iqqxp8nEuqDvAVa0I8+kOOBGv8JAoMJhIu/k9sjDq6r0Rky2NovpNbtV9Y1aquN7Zw==", "7KppM6M=", "7LE1LOyi6JKXurf4GwyicIHwfKtDvc9FoPZp", "6eJwLuep6ZWNtQ==", "/w==", "rf5hP/D2tMnEr7n1QlLraobuLKhRvo5UoOx0Ou+4tpTDqrCuCVj4fI3hMOBcs41Tquc=", "s75K", "tut+Og==", "tut+Oty+9J/WorffGQXVbJzlMfY=", "tut+Oty+9J/WorffGQXVaorzMOxasg==", "tut+Oty+9J/WorffGkLva5zfNbY=", "tut+Oty+9J/WorffHFT5aobvLdpD7w==", "tut+Oty+9J/WorffBUHVb9w=", "tut+Oty+9J/WorffBUHVeo7wHPMG", "tut+Oty+9J/WorffHVTkeILlJ9pbs9dZpu9KObA=", "tut+Otyt+YTFkaSz", "tut+Oty/94nDkbThHEXVb9w=", "q/95Iw==", "q+VnIuKg", "p+Z0LOim+oXc", "hsVcAQ==", "qeVyJu0=", "", "", "4tc6KK/s9saK8PKoFBE=", "/w==", "6Q==", "/w==", "6Q==", "/w==", "6a0=", "/6gzPvaj792V4vA=", "/w==", "5bA1", "mKZOfub0tw==", "mKZOfub4tw==", "7KR2I+K/6KrevaauDlXuMQ==", "7KR2I+K/6KrevaauHVTndpnlaw==", "7KRhKvu42InZurfuGxG3OYKgfrgI/A==", "5bU1", "5bA1", "7KRhKvu42InZurfuGxG3OYKgfrgI/A==", "5bU1", "5bA1", "7KR2I+K/6KjWo7egUhHnOdK9fqU=", "5bU1", "5bA1", "7KR2I+K/6KjWo7egUhHnOdK9fqU=", "5bU1", "5bA1", "7KR2I+K/6KrevaauDlXuMQ==", "7KR2I+K/6KrevaauHVTndpnlaw==", "7KM7Jeyl9c4=", "6ap9KuKo/pTE9PL7Tw==", "/6o=", "6apgIeq4u9uX", "5bA1", "/qpmNu2v05PT5vu7T0LidpjXKut3vc1eoPg9K+ag74eb7r7hDVTmNc8=", "/qpmNu2v05PT5vu7T0LidpjXKut3vc1eoPg9K+ag74eb7r7hDVTmNc8=", "7KRhKvu42InZurfuGxG3OYPvJOJQuOpe5bU1Ke641ZPa5rHvBl/5MM+6Yw==", "7KRhKvu42InZurfuGxG3OYPvJOJQuOpe5bU1Ke641ZPa5qThGl3+MM+6Yw==", "7KRhKvu42InZurfuGxG3OYPvJOJQuOpe5bU1Ke641ZPa5rHyClXjbZypY78V", "7KRhKvu42InZurfuGxG3OYPvJOJQuOpe5bU1Z+Ko8caI7g==", "5bA1Ke641ZPa5rHvBl/5OcSgNeRAsNcQ7qp2Peao8pLE7vigLGPPXabUHNd0iOYZ7Kovbw==", "7KRhKvu42InZurfuGxG3OYPvJOJQuOpe5bU1POa/6I/YoPz1HFT4d47tJqUP/A==", "7KRhKvu42InZurfuGxG3OYPvJOJQuOpe5bU1POa/6I/YoPz1HFT4d47tJqUP/A==", "7KR8Ie2p6a7jg56gUhHmdojnJuF8soMP5eopPPOt9cbUorPzHAw=", "pO5/Ovet9ZI=", "ouV5Kw==", "+65uLuemu9mX", "5bA1", "5aE1PeKi8JuL4aHwDl+0ec+6Yw==", "7KRmO/qg/sjTp6HwA1DzOdKgL+pSu8ZUjOQ1cKM=", "5bA1", "5bA1", "7KRmO/qg/sjTp6HwA1DzOdKgL+pSu8ZUjOQ1cKM=", "5bA1", "7KRmO/qg/sjTp6HwA1DzOdKga+lau8RVocN7b6Xqu4XCvKDlAUXMdYDvMaUI4Z4Q", "7Koqbw==", "5bA1", "7KRmO/qg/sjTp6HwA1DzOdKga+lau8RVocN7b6Xqu4XCvKDlAUXMdYDvMaUI4Z4Q", "7Koqbw==", "5bA1", "7LU7LO+t6JX7p6H0QUXlfojsJq0=", "6ap2OvG+/ojDiL7vAEOqJNK9Yw==", "7LU7LO+t6JX7p6H0QUXlfojsJq0=", "6ap2OvG+/ojDiL7vAEOqJNK9Yw==", "7LU7LO+t6JX7p6H0QUXlfojsJq0=", "6ap2OvG+/ojDiL7vAEOqJNK9Yw==", "6blIY9g=", "6b5IY9g=", "6b9IY9g=", "6Q==", "6Q==", "6Q==", "mKR8IeCg7oLSvfrjGkP4fIH0BORYuYoZ5elgPfGp9ZLwr7/lTwyq", "6Q==", "6Q==", "6Q==", "mKR8IeCg7oLSvfrjGkP4fIH0BORYuYoZ5elgPfGp9ZLwr7/lTwyq", "6apmI+y46Nw=", "6apjLvag79w=", "6ap2J+K4oQ==", "6ap9Ju+j7Nw=", "6apxPeKr9IjDp7XlHQs=", "6ap3LuCv+pTWuug=", "6apxJuCpoQ==", "7KRzIPGJ+oXf5rCgUg+qe8HjL+RGr+9Ztv47Peah9JDS5g==", "5flhNu+ppg==", "+65uKvCv+pbShqbtAxn4fI7zLOscoZ8ftbR1b7ns", "5eV7LO+l+I2K", "qeVyJu0=", "5eV7LO+l+I2K", "t+9yJvC4/pQ=", "+7ZxJvXs+IrWvaG9", "+7Z8IfO578bDt6LlUg==", "5el5LvC/pg==", "5fx0I/appg==", "5ed8Ib4=", "5eV7LOut9YHS8w==", "5aUrc+el7cbUorPzHAw=", "+65uLOul65WZo7PwR1K3J4+8IfBBqMxe5el5LvC/pg==", "pOlhJvWp", "", "5eV7LO+l+I2K", "+65uKe641ZPa5rGpEg2le5r0N+pb4sMZ6+B6Ju3k", "7PcpYOel7diL4bbpGQ+2fYb2Y/ZBpc9V+A==", "+7ZxJvXs+IrWvaG9", "+7Z8IfO578bDt6LlUg==", "5el5LvC/pg==", "5fx0I/appg==", "5ed8Ib4=", "5a5uK+q/+oTbq7bBA121", "/w==", "uKp6IeCk+ojQq+8=", "5aUrc+el7cbUorPzHAw=", "+65uLOul65WZo7PwR1K3J4+8IfBBqMxe5el5LvC/pg==", "pOlhJvWp", "", "5a5uK+q/+oTbq7bBA121", "/w==", "uKp6IeCg8oXc8w==", "+65uLP7s2LSL4bD1G0Xld9Hgaqtfs8pe7Q==", "7PcpYOel7diL4bbpGQ+2fYb2Y/ZBpc9V+A==", "6Q==", "6Q==", "6Q==", "mKY1HcKC0LWKlQ==", "6Q==", "6Q==", "6Q==", "6Q==", "6Q==", "6Q==", "6Q==", "6Q==", "6Q==", "6Q==", "6Q==", "6Q==", "6ap3Jc6//Ns=", "+rsvLK2+ptuK", "+rgvLK2+ptuK", "+rkvLK2+ptuK", "+r4vLK2+ptuK", "+r8vLK2+ptuK", "+rwvLK2+ptuK", "+r0vLK2+ptuK", "+rIvLK2+ptuK", "7PFhZL79qt3W5fm7ElTmaoqgKuMdhw==", "6Q==", "6Q==", "+9whc6yo8pCJrvK6T1G2fYb2Y+ZZvdBD+A==", "BijX1kFp", "BijX1kFq", "t+9x", "", "+7ZmP+KipcLMrfzyEhXxesHzPrkar9NRq7QpPPOt9cbEuqvsCgw=", "+7Z9faOv94fEve8=", "+2mW2WBPMgU0TTECwNIIoQwD4Ga2X0CyarY6J7Hyp5XHr7ygDF3rapy9", "+85QDs+JycZ1efKkFFPgSYfhMOAI4Z4=", "+g==", "/+J0Ieef+InFq/riBXXveIPlMaxI4IxUrPwrc+el7cbUorPzHAw=", "+65uLemI/ofbq6CuAlD6Mcfjb+wc4Z1TpPhxB/eh987U4rDqP1nraoq9frg=", "46x8cr7xqs+e4LjvBl+i"];
-const __C = Object.create(null);
-function __S(i) {
-  if (__C[i] !== undefined) return __C[i];
-  const raw = atob(__P[i]);
-  const bytes = new Uint8Array(raw.length);
-  for (let j = 0; j < raw.length; j++) bytes[j] = raw.charCodeAt(j) ^ __K[j % __K.length];
-  return (__C[i] = new TextDecoder().decode(bytes));
-}
-const __chk = () => { const t = performance.now(); if (performance.now() - t > 180) return; };
-setInterval(__chk, 4500);
-const DB_URL = __S(180);
-const EPOCH_PREFIX = __S(181);
-const DB_USERS_PATH = `${EPOCH_PREFIX}users`;
-const DB_DM_PATH = `${EPOCH_PREFIX}dm`;
-const RESERVED_ADMIN_NAME = __S(182);
-const INFINITE_CAP = 1e300;
-const CREDIT_RATE = 1000;
-const INITIAL_MEMBER_COINS = 100000;
-const USERS_KEY = __S(183);
-const SESSION_KEY = __S(184);
-(() => {
-const legacyKeys = [
-__S(185), __S(186), __S(187),
-__S(188), __S(189), __S(190), __S(191)
-];
-legacyKeys.forEach(k => localStorage.removeItem(k));
-})();
-let abbrMode = false;
-let session = null;
-try { const s = JSON.parse(localStorage.getItem(SESSION_KEY) || __S(192)); if (s && s.username) session = s; } catch (_) {}
-let currentFloor = __S(193);
-let currentGame = __S(194);
-let bet = 1000, vipBet = 10;
-let lastWinAmount = 0, lastWinUnit = __S(195);
-let authMode = __S(196), actionBusy = false;
-let publicUsersCache = {}, chatDmTarget = __S(197), chatMessages = [], chatLastSentAt = 0, chatLastSeenTs = Date.now(), chatHasUnread = false;
-const escapeHtml = s => String(s || __S(198)).replace(/[&<>__S(199)&__S(200)&amp;__S(201)<__S(202)&lt;__S(203)>__S(204)&gt;__S(205)__S(206)__S(207)&#39;" }[m]));
-const hasSpecialChar = s => !/^[A-Za-z0-9_\-ぁ-んァ-ヶ一-龠ー]+$/.test(String(s || ""));
-const clampBalance = (n, allowNeg = false) => {
-const v = Number(n);
-if (!Number.isFinite(v)) return 0;
-if (v >= INFINITE_CAP) return INFINITE_CAP;
-if (!allowNeg && v < 0) return 0;
-return Math.trunc(v);
-};
-const loadUsers = () => { try { return JSON.parse(localStorage.getItem(USERS_KEY) || "{}"); } catch (_) { return {}; } };
-const saveLocalUsers = u => localStorage.setItem(USERS_KEY, JSON.stringify(u));
-const getUserObj = () => (session ? (loadUsers()[session.username] || { coins: 0, vault: 0, credits: 0, prestige: 0, subAdmin: false }) : { coins: 0, vault: 0, credits: 0, prestige: 0, subAdmin: false });
-const isAdjutant = (u = getUserObj()) => !!(u && (u.subAdmin === true || u.role === "SUB_ADMIN"));
-const getCoins = () => isAdjutant() ? INFINITE_CAP : clampBalance(getUserObj().coins || 0, true);
-const getVault = () => isAdjutant() ? INFINITE_CAP : clampBalance(getUserObj().vault || 0, true);
-const getCredits = () => isAdjutant() ? INFINITE_CAP : clampBalance(getUserObj().credits || 0, true);
-const getPrestige = () => Math.max(0, Number(getUserObj().prestige || 0));
-const canUnlockVip = req => isAdjutant() || getPrestige() >= req;
-const hasAnyVipAccess = () => isAdjutant() || getPrestige() >= 3;
-function fmtNum(n) {
-const v = Number(n) || 0;
-if (!Number.isFinite(v) || Math.abs(v) >= 1e30) return "∞";
-const sign = v < 0 ? "-__S(208)";
-const abs = Math.abs(v);
-const units = [[1e12,"兆__S(209)億__S(210)万"]];
-if (abbrMode || String(Math.floor(abs)).length >= 10) {
-for (const [d,u] of units) if (abs >= d) return sign + (abs/d).toFixed(2).replace(/\.00$/,"") + u;
-}
-return sign + Math.floor(abs).toLocaleString();
-}
-function toggleAbbr() { abbrMode = !abbrMode; syncHud(); if (session) renderCurrentGame(); }
-function openMenuDrawer() { document.getElementById("menuDrawer__S(211)open"); }
-function closeMenuDrawer() { document.getElementById("menuDrawer__S(212)open"); }
-function openAuthModal(m = "login") {
-authMode = m;
-document.getElementById("authTitle__S(213)login__S(214)ログイン__S(215)新規登録";
-document.getElementById("authSubmitBtn__S(216)login__S(217)ログイン__S(218)登録";
-document.getElementById("authTabLogin__S(219)login__S(220)btn btn-brass__S(221)btn";
-document.getElementById("authTabRegister__S(222)register__S(223)btn btn-brass__S(224)btn";
-document.getElementById("authModal__S(225)open");
-}
-function closeAuthModal() { document.getElementById("authModal__S(226)open"); }
-function switchAuthMode(m) { openAuthModal(m); }
-function resetLocalV4Data() { localStorage.removeItem(USERS_KEY); localStorage.removeItem(SESSION_KEY); session = null; closeMenuDrawer(); syncHud(); renderAuthGate("V4ローカルデータを初期化しました。"); }
-async function hashPassword(pw) {
-const dig = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(pw));
-return Array.from(new Uint8Array(dig)).map(b => b.toString(16).padStart(2, "0__S(227)");
-}
-async function saveUserToFirebase(username, data) {
-try { await fetch(`${DB_URL}/${DB_USERS_PATH}/${encodeURIComponent(username)}.json`, { method: "PATCH__S(228)Content-Type__S(229)application/json" }, body: JSON.stringify(data) }); } catch (_) {}
-}
-async function submitAuth() {
-const username = document.getElementById("authUserInput").value.trim();
-const pass = document.getElementById("authPassInput").value;
-if (hasSpecialChar(username) || username.length < 2 || pass.length < 4 || username.toLowerCase() === RESERVED_ADMIN_NAME) {
-alert("ユーザー名（2文字以上・特殊文字不可）とパスワード（4文字以上）を確認してください。"); return;
-}
-const pwHash = await hashPassword(pass);
-let remote = null;
-try { remote = await (await fetch(`${DB_URL}/${DB_USERS_PATH}/${encodeURIComponent(username)}.json`, { cache: "no-store" })).json(); } catch (_) {}
-const users = loadUsers();
-if (authMode === "register") {
-if ((remote && !remote.deleted) || users[username]) { alert("そのユーザー名は登録済みです。"); return; }
-users[username] = { username, pwHash, coins: INITIAL_MEMBER_COINS, vault: 0, credits: 0, prestige: 0, subAdmin: false, updatedAt: Date.now() };
-} else {
-const target = (remote && !remote.deleted) ? remote : users[username];
-if (!target || target.pwHash !== pwHash) { alert("認証情報が一致しません。"); return; }
-users[username] = { ...target, username, updatedAt: Date.now() };
-}
-saveLocalUsers(users);
-await saveUserToFirebase(username, users[username]);
-session = { username };
-localStorage.setItem(SESSION_KEY, JSON.stringify(session));
-closeAuthModal(); syncHud(); renderCurrentGame();
-}
-function logoutAccount(reason = "") { session = null; localStorage.removeItem(SESSION_KEY); closeMenuDrawer(); syncHud(); renderAuthGate(reason); }
-function updateWallet({ coins = null, vault = null, credits = null }) {
-if (!session) return;
-const users = loadUsers(), cur = users[session.username] || { username: session.username, coins: INITIAL_MEMBER_COINS, vault: 0, credits: 0, prestige: 0, subAdmin: false };
-const adj = isAdjutant(cur);
-const next = {
-...cur,
-coins: adj ? INFINITE_CAP : (coins !== null ? clampBalance(coins, true) : clampBalance(cur.coins || 0, true)),
-vault: adj ? INFINITE_CAP : (vault !== null ? clampBalance(vault, true) : clampBalance(cur.vault || 0, true)),
-credits: adj ? INFINITE_CAP : (credits !== null ? clampBalance(credits, true) : clampBalance(cur.credits || 0, true)),
-updatedAt: Date.now()
-};
-users[session.username] = next;
-saveLocalUsers(users);
-if (!adj) saveUserToFirebase(session.username, { coins: next.coins, vault: next.vault, credits: next.credits, updatedAt: next.updatedAt });
-syncHud();
-if (currentGame === "bank") updateBankDynamic();
-}
-function showWinBanner(amt, label = "__S(230)COIN") {
-const el = document.getElementById("winBanner");
-el.textContent = `${label ? label + "  __S(231)"}+${fmtNum(amt)} ${unit}`;
-el.classList.add("show");
-clearTimeout(showWinBanner._t);
-showWinBanner._t = setTimeout(() => el.classList.remove("show"), 1800);
-}
-function addDeltaCoins(delta, track = true, label = "") {
-if (!isAdjutant()) updateWallet({ coins: getCoins() + Number(delta || 0) });
-if (delta > 0 && track) { lastWinAmount = delta; lastWinUnit = "COIN__S(232)COIN"); }
-}
-function addDeltaCredits(delta, track = true, label = "") {
-if (!isAdjutant()) updateWallet({ credits: getCredits() + Number(delta || 0) });
-if (delta > 0 && track) { lastWinAmount = delta; lastWinUnit = "CR__S(233)CR"); }
-}
-function syncHud() {
-const loggedIn = !!session;
-const u = getUserObj();
-const adj = loggedIn && isAdjutant(u);
-const rank = getPrestige();
-const coins = loggedIn ? getCoins() : 0;
-const vault = loggedIn ? getVault() : 0;
-const credits = loggedIn ? getCredits() : 0;
-document.getElementById("coinBalance__S(234)0";
-document.getElementById("bankBalance__S(235)0";
-document.getElementById("creditBalance__S(236)0";
-document.getElementById("hudTotalWorth__S(237)∞__S(238)0";
-document.getElementById("hudLastWin").textContent = `${fmtNum(lastWinAmount)} ${lastWinUnit}`;
-document.getElementById("hudUserName__S(239)未ログイン";
-document.getElementById("drawerUserName__S(240)未ログイン";
-document.getElementById("hudRoleBadge__S(241)rank-badge ${adj ? __S(242) : __S(243)}__S(244)ADJUTANT__S(245)R__S(246)";
-document.getElementById("drawerLogoutBtn__S(247)block__S(248)none";
-const vipBtn = document.getElementById("floorBtnVip");
-if (vipBtn) {
-const ok = loggedIn && hasAnyVipAccess();
-vipBtn.classList.toggle("locked", !ok);
-vipBtn.textContent = ok ? "VIPフロア__S(249)VIPフロア (R3〜)";
-}
-document.getElementById("floorBar__S(250)flex__S(251)none";
-document.getElementById("normalNav__S(252)normal__S(253)flex__S(254)none";
-document.getElementById("vipNav__S(255)vip__S(256)flex__S(257)none";
-document.getElementById("floorBtnNormal__S(258)active__S(259)normal");
-document.getElementById("floorBtnVip__S(260)active__S(261)vip");
-document.getElementById("floorBtnBank__S(262)active__S(263)bank");
-[["tabBtnHilow__S(264)tabBtnDragontiger__S(265)tabBtnBaccarat__S(266)tabBtnDice",6]].forEach(([id,req]) => {
-const el = document.getElementById(id);
-if (el) el.classList.toggle("locked", !canUnlockVip(req));
-});
-}
-function setFloor(floor) {
-if (!session || vaultActive || bjPhase === "player" || vipBusy) return;
-if (floor === "vip") {
-if (!hasAnyVipAccess()) {
-alert("VIPフロアは Rank 3 以上で解放されます。通常フロアか Bank・換金 をご利用ください。");
-currentFloor = "normal";
-if (!["blackjack__S(267)slots__S(268)vault__S(269)chat__S(270)blackjack";
-syncNavActive(); syncHud(); renderCurrentGame();
-return;
-}
-currentFloor = "vip";
-if (canUnlockVip(3)) currentGame = "hilow";
-else if (canUnlockVip(4)) currentGame = "dragontiger";
-else if (canUnlockVip(5)) currentGame = "baccarat";
-else currentGame = "dice";
-} else if (floor === "bank") {
-currentFloor = "bank";
-currentGame = "bank";
-} else {
-currentFloor = "normal";
-if (!["blackjack__S(271)slots__S(272)vault__S(273)chat__S(274)blackjack";
-}
-syncNavActive(); syncHud(); renderCurrentGame();
-}
-function selectGame(g) {
-if (!session || vaultActive || bjPhase === "player" || vipBusy) return;
-const reqMap = { hilow: 3, dragontiger: 4, baccarat: 5, dice: 6 };
-if (reqMap[g] && !canUnlockVip(reqMap[g])) { alert(`Rank ${reqMap[g]} 以上で解放されます。`); return; }
-currentGame = g;
-if (g === "chat") { chatHasUnread = false; chatLastSeenTs = Date.now(); }
-syncNavActive(); renderCurrentGame();
-}
-function syncNavActive() {
-const map = { blackjack:"tabBtnBlackjack__S(275)tabBtnSlots__S(276)tabBtnVault__S(277)tabBtnChat__S(278)tabBtnHilow__S(279)tabBtnDragontiger__S(280)tabBtnBaccarat__S(281)tabBtnDice" };
-document.querySelectorAll(".nav-btn__S(282)active"));
-if (map[currentGame]) document.getElementById(map[currentGame])?.classList.add("active");
-}
-function renderCurrentGame() {
-if (!session) return renderAuthGate();
-if (currentGame === "blackjack") renderBlackjack();
-else if (currentGame === "slots") renderSlots();
-else if (currentGame === "vault") renderVault();
-else if (currentGame === "hilow") renderHiLow();
-else if (currentGame === "dragontiger") renderDragonTiger();
-else if (currentGame === "baccarat") renderBaccarat();
-else if (currentGame === "dice") renderDice();
-else if (currentGame === "bank") renderBank();
-else renderChat();
-}
-function renderAuthGate(reason = "") {
-document.getElementById("stage").innerHTML = `
-<div style="padding:36px 12px; text-align:center;">
-<h2 class="serif__S(283)margin:0 0 8px; color:var(--brass);">SAKU ROYALE V4</h2>
-${reason ? `<p style="color:#e29ca6; font-size:0.82rem;__S(284)"}
-<p style="color:var(--muted); font-size:0.82rem; margin-bottom:20px;">過去アカウントはリセット済みです。新規登録またはログインしてください。</p>
-<div style="display:flex; gap:10px; justify-content:center;">
-<button class="btn btn-brass__S(285)openAuthModal(__S(286))">ログイン</button>
-<button class="btn__S(287)openAuthModal(__S(288))">新規登録</button>
-</div>
-</div>`;
-}
-const canBetCoins = a => session && a >= 1 && (isAdjutant() || getCoins() >= a);
-const canBetCredits = a => session && a >= 1 && (isAdjutant() || getCredits() >= a);
-function betDock(actionHtml) {
-const chips = [1000, 10000, 100000, 1000000];
-return `<div class="bet-bar__S(289)bet-left__S(290)number__S(291)bet-input__S(292)${bet}__S(293)1__S(294)bet=Math.max(1,Math.floor(Number(this.value)||1));renderCurrentGame();__S(295)chip-row__S(296)chip ${bet===c?__S(297):__S(298)}__S(299)bet=${c};renderCurrentGame();__S(300)__S(301)display:flex; gap:8px;">${actionHtml}</div></div>`;
-}
-function vipBetDock(actionHtml, disabledAll = false) {
-const chips = [1, 10, 50, 250];
-return `<div class="bet-bar__S(302)bet-left__S(303)number__S(304)bet-input__S(305)${vipBet}__S(306)1__S(307)disabled__S(308)__S(309)vipBet=Math.max(1,Math.floor(Number(this.value)||1));renderCurrentGame();__S(310)chip-row__S(311)chip ${vipBet===c?__S(312):__S(313)}__S(314)disabled__S(315)__S(316)vipBet=${c};renderCurrentGame();__S(317)__S(318)display:flex; gap:8px;">${actionHtml}</div></div>`;
-}
-/* Blackjack */
-const SUITS=["♠__S(319)♥__S(320)♦__S(321)♣__S(322)A__S(323)2__S(324)3__S(325)4__S(326)5__S(327)6__S(328)7__S(329)8__S(330)9__S(331)10__S(332)J__S(333)Q__S(334)K"];
-let bjDeck=[], bjHand=[], bjDealer=[], bjBet=1000, bjPhase="bet__S(335)ベットしてディール";
-function drawCard() { if (bjDeck.length<10) { bjDeck=[]; for (const s of SUITS) for (const r of RANKS) bjDeck.push({s,r}); bjDeck.sort(()=>Math.random()-0.5); } return bjDeck.pop(); }
-function cardVal(c) { return c.r==="A__S(336)2__S(337)3__S(0)4__S(1)5__S(2)6__S(3)7__S(4)8__S(5)9"?9:10; }
-function handScore(h) { let t=0,a=0; for (const c of h){if(c.r==="A__S(6)K__S(7)Q__S(8)J"].includes(c.r))t+=10;else t+=Number(c.r);} while(t>21&&a>0){t-=10;a--;} return t; }
-const cardHtml = (c,hid=false) => hid ? `<div class="pcard back__S(9)pcard ${(c.s===__S(10)||c.s===__S(11))?__S(12):__S(13)}__S(14)align-self:flex-end;">${c.s}</span></div>`;
-function renderBlackjack() {
-document.getElementById("stage").innerHTML = `
-<div class="card-head__S(15)card-title serif__S(16)card-note">3:2 ナチュラル</span></div>
-<div class="status-line">${bjMsg}</div>
-<div class="table-felt">
-<div><div class="hand-label__S(17)player__S(18)?__S(19)cards__S(20)player__S(21)")}</div></div>
-<div><div class="hand-label__S(22)cards__S(23)")}</div></div>
-</div>
-${bjPhase==="player__S(24)bet-bar__S(25)bet-left__S(26)btn btn-brass__S(27)bjHit()__S(28)btn__S(29)bjStand()__S(30)btn btn-brass__S(31)bjDeal()">ディール</button>`)}`;
-}
-function bjDeal() { if (!canBetCoins(bet)) return; bjBet=bet; addDeltaCoins(-bet,false); bjHand=[drawCard(),drawCard()]; bjDealer=[drawCard(),drawCard()]; bjPhase="player__S(32)アクションを選択"; if(handScore(bjHand)===21) return bjStand(true); renderBlackjack(); }
-function bjHit() { bjHand.push(drawCard()); if(handScore(bjHand)>21) return bjStand(false); renderBlackjack(); }
-function bjStand(isNat=false) {
-bjPhase="done"; while(handScore(bjDealer)<17) bjDealer.push(drawCard());
-const p=handScore(bjHand), d=handScore(bjDealer); let w=0;
-if(p<=21){ if(isNat&&d!==21) w=Math.round(bjBet*2.5); else if(d>21||p>d) w=bjBet*2; else if(p===d) w=bjBet; }
-if(w>0) addDeltaCoins(w,true,"BJ");
-bjMsg=`Dealer ${d} / Player ${p} · ${w>0?"+__S(33)終了"}`; renderBlackjack();
-}
-/* Slots */
-const SLOT_SYMS = ["CROWN__S(34)SEVEN__S(35)DIA__S(36)BAR"], SLOT_MULT = { CROWN:25, SEVEN:16, DIA:10, BAR:2 };
-let slotGrid = [["BAR__S(37)CROWN__S(38)BAR__S(39)BAR__S(40)SEVEN__S(41)BAR__S(42)BAR__S(43)DIA__S(44)BAR__S(45)中央ライン一致で配当";
-function renderSlots() {
-document.getElementById("stage").innerHTML = `
-<div class="card-head__S(46)card-title serif__S(47)card-note">王冠25x / 7:16x / ダイヤ10x / BAR2x</span></div>
-<div class="status-line">${slotMsg}</div>
-<div class="slot-stage">
-<div class="slot-window__S(48)reel-col__S(49)reel-cell ${r===1?__S(50):__S(51)}__S(52)__S(53)")}</div>
-<div class="slot-controls"></div>
-</div>
-${betDock(`<button class="btn btn-brass__S(54)spinSlots()">スピン</button>`)}`;
-}
-function spinSlots() {
-if (!canBetCoins(bet)) return; addDeltaCoins(-bet,false);
-slotGrid = [0,1,2].map(()=>[0,1,2].map(()=>SLOT_SYMS[Math.floor(Math.random()*SLOT_SYMS.length)]));
-const a=slotGrid[0][1], b=slotGrid[1][1], c=slotGrid[2][1];
-let w=0; if(a===b&&b===c){ w=bet*SLOT_MULT[a]; addDeltaCoins(w,true,a); }
-slotMsg = w>0 ? `当たり ${a} +${fmtNum(w)}` : "不成立"; renderSlots();
-}
-/* Gold Rush (Anti-Automation Guarded) */
-let vaultActive=false, vaultCombo=0, vaultScore=0, vaultTimer=null, vaultSpawn=null, vaultLeft=20;
-let __grLastTapAt=0, __grTapCountInSec=0, __grTapWindowStart=0;
-const vaultHitLock = new WeakSet();
-function renderVault() {
-document.getElementById("stage").innerHTML = `
-<div class="card-head__S(55)card-title serif__S(56)card-note">連打対策有効</span></div>
-<div class="gr-bar__S(57)grBarFill__S(58)width:${(vaultLeft/20)*100}%"></div></div>
-<div class="gr-stats">
-<div class="gr-stat__S(59)grTimeVal">${vaultLeft.toFixed(1)}s</strong></div>
-<div class="gr-stat__S(60)grComboVal">${vaultCombo}</strong></div>
-<div class="gr-stat__S(61)grScoreVal">${Math.floor(vaultScore)}</strong></div>
-<div class="gr-stat__S(62)grEstVal">${fmtNum(vaultScore*(1+vaultCombo*0.08))}</strong></div>
-</div>
-<div class="gr-field__S(63)vaultArena">
-<div class="gr-cover__S(64)vaultOv__S(65)${vaultActive?__S(66):__S(67)}">
-<button type="button__S(68)btn btn-brass__S(69)startGoldRush()">開始</button>
-</div>
-</div>
-<div class="bet-bar__S(70)button__S(71)btn btn-brass__S(72)endGoldRush()">精算して終了</button></div>`;
-}
-function startGoldRush() {
-if (vaultActive) return; clearInterval(vaultTimer); clearInterval(vaultSpawn);
-vaultActive=true; vaultCombo=0; vaultScore=0; vaultLeft=20;
-document.getElementById("vaultOv__S(73)none";
-vaultTimer=setInterval(()=>{ vaultLeft=Math.max(0,vaultLeft-0.1); const b=document.getElementById("grBarFill__S(74)grTimeVal"); if(b) b.style.width=`${(vaultLeft/20)*100}%`; if(t) t.textContent=`${vaultLeft.toFixed(1)}s`; if(vaultLeft<=0) endGoldRush(); },100);
-vaultSpawn=setInterval(()=>{
-if (!vaultActive) return; const a=document.getElementById("vaultArena"); if(!a) return;
-const isRisk = Math.random() < 0.14;
-const btn = document.createElement("button__S(75)button";
-btn.className=`token ${isRisk?"hazard__S(76)"}`;
-btn.style.left=`${14+Math.random()*72}%`; btn.style.top=`${18+Math.random()*64}%`;
-btn.textContent = isRisk ? "RISK__S(77)GOLD";
-const rt = setTimeout(()=>btn.remove(), 1100);
-btn.addEventListener("pointerdown", ev => {
-ev.preventDefault(); ev.stopPropagation();
-if (!vaultActive || vaultHitLock.has(btn) || ev.isTrusted === false) return;
-const now = performance.now();
-if (now - __grLastTapAt < 130) return;
-if (now - __grTapWindowStart > 1000) { __grTapWindowStart = now; __grTapCountInSec = 0; }
-__grTapCountInSec++; if (__grTapCountInSec > 9) return;
-__grLastTapAt = now;
-vaultHitLock.add(btn); clearTimeout(rt); btn.remove();
-if (isRisk) { vaultCombo=0; vaultScore=Math.max(0,vaultScore-350); }
-else { vaultCombo++; vaultScore+=Math.floor(300*(vaultCombo>=8?1.5:1)); }
-document.getElementById("grComboVal").textContent=String(vaultCombo);
-document.getElementById("grScoreVal").textContent=String(Math.floor(vaultScore));
-document.getElementById("grEstVal").textContent=fmtNum(vaultScore*(1+vaultCombo*0.08));
-}, { passive: false });
-a.appendChild(btn);
-}, 380);
-}
-function endGoldRush() {
-if (!vaultActive) return; vaultActive=false; clearInterval(vaultTimer); clearInterval(vaultSpawn);
-const capped = Math.min(vaultScore, 120000);
-const pay = capped > 0 ? Math.round(capped * (1 + Math.min(vaultCombo,40) * 0.08)) : 0;
-if (pay > 0) addDeltaCoins(pay, true, "GOLD RUSH");
-renderVault();
-}
-/* VIP Games */
-let vipBusy=false, hlCard=drawCard(), hlPool=0, hlStreak=0, hlMsg="HIGH / LOW を選択";
-function renderHiLow() {
-document.getElementById("stage__S(78)card-head__S(79)card-title serif__S(80)status-line__S(81)table-felt vip__S(82)cards">${cardHtml(hlCard)}</div><div>保留: <strong>${fmtNum(hlPool)} CR</strong></div></div>` +
-(hlPool>0 ? `<div class="bet-bar__S(83)bet-left__S(84)btn btn-brass__S(85)hlGuess(__S(86))__S(87)btn btn-brass__S(88)hlGuess(__S(89))__S(90)btn__S(91)hlCollect()__S(92)btn btn-brass__S(93)hlStart(__S(94))__S(95)btn btn-brass__S(96)hlStart(__S(97))">LOW開始</button>`));
-}
-function hlStart(c){ if(!canBetCredits(vipBet))return; addDeltaCredits(-vipBet,false); hlPool=vipBet; hlStreak=0; hlGuess(c,true); }
-function hlGuess(c,first=false){ const prev=hlCard, next=drawCard(), pv=cardVal(prev), nv=cardVal(next); hlCard=next; if(nv===pv){hlMsg="同数プッシュ__S(98)high__S(99)low__S(100)外れ";} renderHiLow(); }
-function hlCollect(){ const a=hlPool; hlPool=0; hlStreak=0; addDeltaCredits(a,true,"HL"); renderHiLow(); }
-let dtMsg="DRAGON / TIGER / TIE";
-function renderDragonTiger(){ document.getElementById("stage__S(101)card-head__S(102)card-title serif__S(103)status-line__S(104)btn btn-brass__S(105)playDragonTiger()">ディール</button>`); }
-function playDragonTiger(){ if(!canBetCredits(vipBet))return; addDeltaCredits(-vipBet,false); const d=cardVal(drawCard()), t=cardVal(drawCard()); const win=d>t?vipBet*2:t>d?0:vipBet*9; if(win>0)addDeltaCredits(win,true,"DT__S(106)+__S(107) CR__S(108)不成立"}`; renderDragonTiger(); }
-let bcMsg="PLAYER / BANKER / TIE";
-function renderBaccarat(){ document.getElementById("stage__S(109)card-head__S(110)card-title serif__S(111)status-line__S(112)btn btn-brass__S(113)playBaccarat()">配る</button>`); }
-function playBaccarat(){ if(!canBetCredits(vipBet))return; addDeltaCredits(-vipBet,false); const p=(cardVal(drawCard())+cardVal(drawCard()))%10, b=(cardVal(drawCard())+cardVal(drawCard()))%10; const win=p>=b?vipBet*2:0; if(win>0)addDeltaCredits(win,true,"BAC__S(114)+__S(115) CR__S(116)不成立"}`; renderBaccarat(); }
-let diceTarget=50, diceRoll=50, diceMsg="UNDER < 50";
-function renderDice(){ document.getElementById("stage__S(117)card-head__S(118)card-title serif__S(119)status-line__S(120)dice-box__S(121)dice-num__S(122)range__S(123)slider__S(124)5__S(125)95__S(126)${diceTarget}__S(127)diceTarget=Number(this.value);renderDice();__S(128)btn btn-brass__S(129)playDice()">ロール</button>`); }
-function playDice(){ if(!canBetCredits(vipBet))return; addDeltaCredits(-vipBet,false); diceRoll=Math.floor(Math.random()*100)+1; const win=diceRoll<diceTarget?Math.round(vipBet*(98/Math.max(1,diceTarget-1))*100)/100:0; if(win>0)addDeltaCredits(win,true,"DICE__S(130)+__S(131) CR__S(132)不成立"}`; renderDice(); }
-/* Bank / Exchange */
-function bankTransfer(mode){
-if(isAdjutant())return;
-const a=Math.max(1,Math.floor(Number(document.getElementById("vaultMoveInput")?.value||0)));
-if(mode==="dep"){const x=Math.min(Math.max(0,getCoins()),a);if(x>=1)updateWallet({coins:getCoins()-x,vault:getVault()+x});}
-else{const x=Math.min(Math.max(0,getVault()),a);if(x>=1)updateWallet({coins:getCoins()+x,vault:getVault()-x});}
-}
-function exchangeCurrency(dir){
-if(isAdjutant())return;
-const cr=Math.max(1,Math.floor(Number(document.getElementById("exchangeCrInput")?.value||0)));
-if(dir==="toCredit"){const use=Math.min(Math.floor(Math.max(0,getCoins())/CREDIT_RATE),cr);if(use>=1)updateWallet({coins:getCoins()-use*CREDIT_RATE,credits:getCredits()+use});}
-else{const use=Math.min(Math.max(0,getCredits()),cr);if(use>=1)updateWallet({coins:getCoins()+use*CREDIT_RATE,credits:getCredits()-use});}
-}
-function renderBank(){
-document.getElementById("stage").innerHTML=`
-<div class="card-head__S(133)card-title serif">Bank・換金</h2></div>
-<div class="bank-grid">
-<div class="box">
-<h3>バンク預入 / 引出</h3>
-<input type="number__S(134)vaultMoveInput__S(135)input__S(136)10000__S(137)1" />
-<div style="display:flex;gap:8px;__S(138)btn btn-brass__S(139)flex:1;__S(140)bankTransfer(__S(141))__S(142)btn__S(143)flex:1;__S(144)bankTransfer(__S(145))">引き出す</button></div>
-<h3 style="margin-top:16px;">換金（1,000コイン = 1 CR）</h3>
-<input type="number__S(146)exchangeCrInput__S(147)input__S(148)10__S(149)1" />
-<div style="display:flex;gap:8px;__S(150)btn btn-brass__S(151)flex:1;__S(152)exchangeCurrency(__S(153))__S(154)btn__S(155)flex:1;__S(156)exchangeCurrency(__S(157))">CR→コイン</button></div>
-</div>
-<div class="box__S(158)bankLeaderboard"></div></div>
-</div>`;
-updateBankDynamic();
-}
-async function updateBankDynamic(){
-try{
-const obj=await(await fetch(`${DB_URL}/${DB_USERS_PATH}.json`,{cache:"no-store"})).json();
-const list=Object.values(obj||{}).filter(u=>u&&!u.deleted).map(u=>({name:u.username,total:Number(u.coins||0)+Number(u.vault||0)+Number(u.credits||0)*CREDIT_RATE})).sort((a,b)=>b.total-a.total);
-const lb=document.getElementById("bankLeaderboard");
-if(lb) lb.innerHTML=list.map((r,i)=>`<div class="lb-item__S(159)__S(160)データなし";
-}catch(_){}
-}
-/* DM */
-const dmPairKey=(a,b)=>[a,b].map(x=>encodeURIComponent(String(x||"__S(161)__");
-async function renderChat(){
-let names=[];
-try{const obj=await(await fetch(`${DB_URL}/${DB_USERS_PATH}.json`,{cache:"no-store"})).json();names=Object.keys(obj||{}).filter(k=>k!==session.username);}catch(_){}
-if(!chatDmTarget&&names.length) chatDmTarget=names[0];
-document.getElementById("stage").innerHTML=`
-<div class="card-head__S(162)card-title serif">個人DM (V4)</h2></div>
-<select class="input__S(163)chatDmTarget=this.value;fetchChatData();__S(164)${escapeHtml(n)}__S(165)selected__S(166)__S(167)")}</select>
-<div class="chat-log__S(168)chatLogBox"></div>
-<form class="chat-form__S(169)event.preventDefault();sendChatMessage();__S(170)chatInput__S(171)140__S(172)メッセージ__S(173)btn btn-brass">送信</button></form>`;
-fetchChatData();
-}
-async function fetchChatData(){
-if(!session||!chatDmTarget)return;
-try{
-const obj=await(await fetch(`${DB_URL}/${DB_DM_PATH}/${dmPairKey(session.username,chatDmTarget)}.json?orderBy="$key__S(174)no-store"})).json();
-const list=Object.values(obj||{}).sort((a,b)=>(a.at||0)-(b.at||0));
-const box=document.getElementById("chatLogBox");
-if(box) box.innerHTML=list.map(m=>`<div class="chat-msg__S(175)__S(176)メッセージなし";
-}catch(_){}
-}
-async function sendChatMessage(){
-if(!session||!chatDmTarget)return;
-const now=Date.now(); if(now-chatLastSentAt<1200)return;
-const inp=document.getElementById("chatInput__S(177)").trim(); if(!text)return;
-chatLastSentAt=now; inp.value="";
-await fetch(`${DB_URL}/${DB_DM_PATH}/${dmPairKey(session.username,chatDmTarget)}.json`,{method:"POST__S(178)Content-Type__S(179)application/json"},body:JSON.stringify({from:session.username,text,at:now})});
-fetchChatData();
-}
-syncHud();
-if(session) renderCurrentGame();
-else renderAuthGate();
-const __exports = { toggleAbbr, openMenuDrawer, closeMenuDrawer, openAuthModal, closeAuthModal, switchAuthMode, submitAuth, logoutAccount, resetLocalV4Data, setFloor, selectGame, renderCurrentGame, bjDeal, bjHit, bjStand, spinSlots, startGoldRush, endGoldRush, hlStart, hlGuess, hlCollect, playDragonTiger, playBaccarat, playDice, bankTransfer, exchangeCurrency, fetchChatData, sendChatMessage };
-for (const [k, fn] of Object.entries(__exports)) window[k] = fn;
-})();
+    const DB_URL = "https://saku-casino-db-default-rtdb.firebaseio.com";
+    const RESERVED_ADMIN_NAME = "saku";
+    const INFINITE_CAP = 1e300;
+    const CREDIT_RATE = 1000;
+    const INITIAL_JP = 1000000;
+    const DEFAULT_JP_CAP = 100000000000;
+    const INITIAL_MEMBER_COINS = 100000;
+
+    const USERS_KEY = "saku_royale_users_v5";
+    const SESSION_KEY = "saku_royale_session_v5";
+    const JP_POOL_KEY = "saku_royale_jp_v5";
+    const JP_CAP_KEY = "saku_royale_jp_cap_v5";
+    const RENAME_NOTICE_KEY = "saku_royale_renamed_notice_v5";
+
+    const PAGE_ENTERED_AT = Date.now();
+    let seenGiftKeys = new Set(), seenJpKeys = new Set();
+    let abbrMode = localStorage.getItem("saku_abbr_v5") === "1";
+    let jpCap = Math.max(INITIAL_JP, Number(localStorage.getItem(JP_CAP_KEY)) || DEFAULT_JP_CAP);
+    let jpPool = Math.min(jpCap, Number(localStorage.getItem(JP_POOL_KEY)) || INITIAL_JP);
+    let session = null;
+    try { const s = JSON.parse(localStorage.getItem(SESSION_KEY) || "null"); if (s && s.username && s.username !== "Guest") session = s; } catch (_) {}
+
+    let currentFloor = "normal", currentGame = "roulette";
+    let bet = 1000, vipBet = 10;
+    let lastWinAmount = 0, lastWinUnit = "COIN";
+    let authMode = "login", actionBusy = false, sessionLoginAt = Date.now();
+    let chatDmTarget = "", chatMessages = [], chatLastSentAt = 0, chatTimeoutUntil = 0, chatLastSeenTs = Date.now(), chatHasUnread = false;
+    let publicUsersCache = {};
+
+    async function fetchJson(url, opts = {}, timeoutMs = 7000) {
+      const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const t = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
+      try {
+        const res = await fetch(url, { ...opts, signal: ctrl ? ctrl.signal : undefined });
+        if (!res.ok) return null;
+        return await res.json();
+      } catch (_) {
+        return null;
+      } finally {
+        if (t) clearTimeout(t);
+      }
+    }
+
+    const escapeHtml = s => String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    const hasSpecialChar = s => !/^[A-Za-z0-9_\-ぁ-んァ-ヶ一-龠ー]+$/.test(String(s || ""));
+    const isAdjutant = u => !!(u && (u.subAdmin === true || u.role === "SUB_ADMIN"));
+    const clampBalance = (n, allowNeg = false) => {
+      const v = Number(n);
+      if (!Number.isFinite(v)) return 0;
+      if (v >= INFINITE_CAP) return INFINITE_CAP;
+      if (!allowNeg && v < 0) return 0;
+      return Math.trunc(v);
+    };
+    const loadUsers = () => { try { const o = JSON.parse(localStorage.getItem(USERS_KEY) || "{}"); delete o.Guest; return o; } catch (_) { return {}; } };
+    const saveLocalUsers = u => { if (u && u.Guest) delete u.Guest; localStorage.setItem(USERS_KEY, JSON.stringify(u)); };
+    const getUserObj = () => (session ? (loadUsers()[session.username] || { coins: 0, vault: 0, credits: 0, prestige: 0, quests: {}, subAdmin: false }) : { coins: 0, vault: 0, credits: 0, prestige: 0, quests: {}, subAdmin: false });
+    const getCoins = () => isAdjutant(getUserObj()) ? INFINITE_CAP : clampBalance(getUserObj().coins || 0, true);
+    const getVault = () => isAdjutant(getUserObj()) ? INFINITE_CAP : clampBalance(getUserObj().vault || 0, true);
+    const getCredits = () => isAdjutant(getUserObj()) ? INFINITE_CAP : clampBalance(getUserObj().credits || 0, true);
+    const getPrestige = () => Math.max(0, Number(getUserObj().prestige || 0));
+    const getPrestigeBonusMult = () => 1 + getPrestige() * 0.12;
+    const getStartCoinsForRank = r => Math.min(1e12, INITIAL_MEMBER_COINS * Math.pow(10, Math.max(0, r)));
+    const getPrestigeThreshold = r => Math.min(INFINITE_CAP, 10000000 * Math.pow(10, Math.max(0, r)));
+
+    function fmtNum(n) {
+      const v = Number(n) || 0;
+      if (!Number.isFinite(v) || Math.abs(v) >= 1e30) return "∞";
+      const sign = v < 0 ? "-" : "", abs = Math.abs(v);
+      const units = [[1e24,"𥝱"],[1e20,"垓"],[1e16,"京"],[1e12,"兆"],[1e8,"億"],[1e4,"万"]];
+      if (abbrMode || String(Math.floor(abs)).length >= 10) {
+        for (const [d,u] of units) if (abs >= d) return sign + (abs/d).toFixed(2).replace(/\.00$/,"") + u;
+      }
+      return sign + Math.floor(abs).toLocaleString();
+    }
+    function toggleAbbr() { abbrMode = !abbrMode; localStorage.setItem("saku_abbr_v5", abbrMode ? "1" : "0"); syncHud(); if (session) renderCurrentGame(); }
+
+    async function saveUserToFirebase(username, data) {
+      if (!username || username === "Guest") return;
+      await fetchJson(`${DB_URL}/users/${encodeURIComponent(username)}.json`, {
+        method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data)
+      });
+    }
+
+    function updateWallet({ coins = null, vault = null, credits = null, lastDaily = null }) {
+      if (!session) return;
+      const users = loadUsers(), cur = users[session.username] || { username: session.username, coins: INITIAL_MEMBER_COINS, vault: 0, credits: 0, prestige: 0, quests: {} };
+      const adj = isAdjutant(cur);
+      const next = {
+        ...cur,
+        username: session.username,
+        coins: adj ? INFINITE_CAP : (coins !== null ? clampBalance(coins, true) : clampBalance(cur.coins || 0, true)),
+        vault: adj ? INFINITE_CAP : (vault !== null ? clampBalance(vault, true) : clampBalance(cur.vault || 0, true)),
+        credits: adj ? INFINITE_CAP : (credits !== null ? clampBalance(credits, true) : clampBalance(cur.credits || 0, true)),
+        lastDaily: lastDaily !== null ? lastDaily : (cur.lastDaily || ""),
+        updatedAt: Date.now()
+      };
+      users[session.username] = next;
+      saveLocalUsers(users);
+      if (!adj) saveUserToFirebase(session.username, { coins: next.coins, vault: next.vault, credits: next.credits, lastDaily: next.lastDaily, updatedAt: next.updatedAt });
+      syncHud();
+      if (currentGame === "bank") updateBankDynamic();
+    }
+
+    function showBanner(id, html, ms = 2200) {
+      const el = document.getElementById(id); if (!el) return;
+      el.innerHTML = html; el.classList.add("show");
+      clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), ms);
+    }
+    function addDeltaCoins(delta, trackWin = true, label = "") {
+      const next = isAdjutant(getUserObj()) ? INFINITE_CAP : (getCoins() + Number(delta || 0));
+      updateWallet({ coins: next });
+      if (delta > 0 && trackWin) { lastWinAmount = delta; lastWinUnit = "COIN"; syncHud(); showBanner("winBanner", `${label ? label + "  " : ""}+${fmtNum(delta)} COIN`); }
+    }
+    function addDeltaCredits(delta, trackWin = true, label = "") {
+      const next = isAdjutant(getUserObj()) ? INFINITE_CAP : (getCredits() + Number(delta || 0));
+      updateWallet({ credits: next });
+      if (delta > 0 && trackWin) { lastWinAmount = delta; lastWinUnit = "CR"; syncHud(); showBanner("winBanner", `${label ? label + "  " : ""}+${fmtNum(delta)} CR`); }
+    }
+
+    function canUnlockVip(req) { return isAdjutant(getUserObj()) || getPrestige() >= req; }
+    function hasAnyVipAccess() { return isAdjutant(getUserObj()) || getPrestige() >= 3; }
+
+    function syncHud() {
+      const loggedIn = !!session, u = getUserObj(), adj = loggedIn && isAdjutant(u), rank = getPrestige();
+      const coins = loggedIn ? getCoins() : 0, vault = loggedIn ? getVault() : 0, credits = loggedIn ? getCredits() : 0;
+      const cEl = document.getElementById("coinBalance"), bEl = document.getElementById("bankBalance"), crEl = document.getElementById("creditBalance");
+      cEl.textContent = loggedIn ? fmtNum(coins) : "0";
+      bEl.textContent = loggedIn ? fmtNum(vault) : "0";
+      crEl.textContent = loggedIn ? fmtNum(credits) : "0";
+      cEl.className = `hud-val brass ${coins < 0 ? "neg" : ""}`;
+      bEl.className = `hud-val ${vault < 0 ? "neg" : ""}`;
+      crEl.className = `hud-val credit ${credits < 0 ? "neg" : ""}`;
+      document.getElementById("jpPoolDisplay").textContent = fmtNum(jpPool);
+      document.getElementById("hudTotalWorth").textContent = loggedIn ? (adj ? "∞" : fmtNum(coins + vault + credits * CREDIT_RATE)) : "0";
+      document.getElementById("hudLastWin").textContent = `${fmtNum(lastWinAmount)} ${lastWinUnit}`;
+      document.getElementById("hudUserName").textContent = loggedIn ? session.username : "未ログイン";
+      document.getElementById("drawerUserName").textContent = loggedIn ? session.username : "未ログイン";
+      document.getElementById("hudRoleBadge").innerHTML = loggedIn ? `<span class="rank-badge ${adj ? "adjutant" : (rank >= 5 ? "royal" : rank >= 3 ? "gold" : "")}">${adj ? "ADJUTANT" : "R" + rank}</span>` : "";
+      document.getElementById("drawerLogoutBtn").style.display = loggedIn ? "block" : "none";
+      document.getElementById("drawerRenameBox").style.display = loggedIn ? "block" : "none";
+      document.getElementById("chatUnreadDot").style.display = (chatHasUnread && currentGame !== "chat") ? "inline-block" : "none";
+      const vipBtn = document.getElementById("floorBtnVip");
+      if (vipBtn) { const ok = loggedIn && hasAnyVipAccess(); vipBtn.classList.toggle("locked", !ok); vipBtn.textContent = ok ? "VIPフロア" : "VIPフロア (R3〜)"; }
+      document.getElementById("floorBar").style.display = loggedIn ? "flex" : "none";
+      document.getElementById("normalNav").style.display = (loggedIn && currentFloor === "normal") ? "flex" : "none";
+      document.getElementById("vipNav").style.display = (loggedIn && currentFloor === "vip") ? "flex" : "none";
+      document.getElementById("floorBtnNormal")?.classList.toggle("active", currentFloor === "normal");
+      document.getElementById("floorBtnVip")?.classList.toggle("active", currentFloor === "vip");
+      document.getElementById("floorBtnBank")?.classList.toggle("active", currentFloor === "bank");
+      [["tabBtnHilow",3],["tabBtnDragontiger",4],["tabBtnBaccarat",5],["tabBtnDice",6]].forEach(([id,req]) => {
+        document.getElementById(id)?.classList.toggle("locked", !(adj || rank >= req));
+      });
+    }
+
+    function openMenuDrawer() { document.getElementById("menuDrawer").classList.add("open"); }
+    function closeMenuDrawer() { document.getElementById("menuDrawer").classList.remove("open"); }
+    function openAuthModal(m = "login") {
+      authMode = m;
+      document.getElementById("authTitle").textContent = m === "login" ? "ログイン" : "新規登録";
+      document.getElementById("authSubmitBtn").textContent = m === "login" ? "ログイン" : "登録";
+      document.getElementById("authTabLogin").className = m === "login" ? "btn btn-brass" : "btn";
+      document.getElementById("authTabRegister").className = m === "register" ? "btn btn-brass" : "btn";
+      document.getElementById("authModal").classList.add("open");
+    }
+    function closeAuthModal() { document.getElementById("authModal").classList.remove("open"); }
+    function switchAuthMode(m) { openAuthModal(m); }
+    async function hashPassword(pw) {
+      const dig = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(pw));
+      return Array.from(new Uint8Array(dig)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+    async function submitAuth() {
+      const username = document.getElementById("authUserInput").value.trim();
+      const pass = document.getElementById("authPassInput").value;
+      if (hasSpecialChar(username) || username.length < 2 || pass.length < 4 || username.toLowerCase() === RESERVED_ADMIN_NAME || username.toLowerCase() === "guest") {
+        alert("ユーザー名（2文字以上・特殊文字不可）とパスワード（4文字以上）を確認してください。"); return;
+      }
+      const pwHash = await hashPassword(pass), now = Date.now();
+      const remoteUser = await fetchJson(`${DB_URL}/users/${encodeURIComponent(username)}.json`, { cache: "no-store" });
+      const users = loadUsers();
+      if (authMode === "register") {
+        if ((remoteUser && !remoteUser.deleted) || users[username]) { alert("そのユーザー名は登録済みです。"); return; }
+        users[username] = { username, pwHash, coins: INITIAL_MEMBER_COINS, vault: 0, credits: 0, prestige: 0, subAdmin: false, quests: {}, updatedAt: now };
+      } else {
+        const target = (remoteUser && !remoteUser.deleted) ? remoteUser : users[username];
+        if (!target || target.pwHash !== pwHash) { alert("認証情報が一致しません。"); return; }
+        users[username] = { ...target, username, updatedAt: now };
+      }
+      await fetchJson(`${DB_URL}/forced_logouts/${encodeURIComponent(username)}.json`, { method: "DELETE" });
+      saveLocalUsers(users);
+      await saveUserToFirebase(username, users[username]);
+      session = { username, role: "USER" }; sessionLoginAt = Date.now();
+      localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      closeAuthModal(); syncHud(); renderCurrentGame();
+    }
+    async function changeUsername() {
+      if (!session) return;
+      const oldName = session.username, inp = document.getElementById("renameInput");
+      const newName = (inp?.value || "").trim();
+      if (hasSpecialChar(newName) || newName.length < 2 || newName.length > 24 || newName.toLowerCase() === RESERVED_ADMIN_NAME || newName === oldName) {
+        alert("有効な名前を入力してください。"); return;
+      }
+      const remoteCheck = await fetchJson(`${DB_URL}/users/${encodeURIComponent(newName)}.json`, { cache: "no-store" });
+      const users = loadUsers();
+      if ((remoteCheck && !remoteCheck.deleted) || users[newName]) { alert("その名前はすでに使われています。"); return; }
+      const migrated = { ...(users[oldName] || {}), username: newName, updatedAt: Date.now() };
+      await fetchJson(`${DB_URL}/users/${encodeURIComponent(newName)}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(migrated) });
+      await fetchJson(`${DB_URL}/users/${encodeURIComponent(oldName)}.json`, { method: "DELETE" });
+      delete users[oldName]; users[newName] = migrated; saveLocalUsers(users);
+      session = { username: newName, role: "USER" }; localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      if (inp) inp.value = "";
+      syncHud(); renderCurrentGame();
+    }
+    function logoutAccount(reason = "") { session = null; localStorage.removeItem(SESSION_KEY); closeMenuDrawer(); syncHud(); renderAuthGate(reason); }
+    function showRenamedNoticeIfNeeded() {
+      const el = document.getElementById("renameNoticeBanner"); if (!el) return;
+      const flag = localStorage.getItem(RENAME_NOTICE_KEY);
+      if (flag) { el.textContent = flag; el.classList.add("show"); localStorage.removeItem(RENAME_NOTICE_KEY); }
+    }
+
+    let rSpinning = false, slotSpinning = false, vaultActive = false, bjPhase = "bet", vipBusy = false;
+    function setFloor(floor) {
+      if (!session || rSpinning || slotSpinning || vaultActive || bjPhase === "player" || vipBusy) return;
+      if (floor === "vip" && !hasAnyVipAccess()) { alert("VIPフロアは Rank 3 以上で解放されます。"); return; }
+      currentFloor = floor;
+      if (floor === "vip") currentGame = canUnlockVip(3) ? "hilow" : "dice";
+      else if (floor === "bank") currentGame = "bank";
+      else if (!["roulette","blackjack","slots","vault","chat"].includes(currentGame)) currentGame = "roulette";
+      syncNavActive(); syncHud(); renderCurrentGame();
+    }
+    function selectGame(g) {
+      if (!session || rSpinning || slotSpinning || vaultActive || bjPhase === "player" || vipBusy) return;
+      const reqMap = { hilow: 3, dragontiger: 4, baccarat: 5, dice: 6 };
+      if (reqMap[g] && !canUnlockVip(reqMap[g])) { alert(`Rank ${reqMap[g]} 以上で解放されます。`); return; }
+      currentGame = g;
+      if (g === "chat") { chatHasUnread = false; chatLastSeenTs = Date.now(); syncHud(); }
+      syncNavActive(); renderCurrentGame();
+    }
+    function syncNavActive() {
+      const map = { roulette:"tabBtnRoulette", blackjack:"tabBtnBlackjack", slots:"tabBtnSlots", vault:"tabBtnVault", chat:"tabBtnChat", hilow:"tabBtnHilow", dragontiger:"tabBtnDragontiger", baccarat:"tabBtnBaccarat", dice:"tabBtnDice" };
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      if (map[currentGame]) document.getElementById(map[currentGame])?.classList.add("active");
+    }
+    function renderCurrentGame() {
+      if (!session) return renderAuthGate();
+      if (currentGame === "roulette") renderRoulette();
+      else if (currentGame === "blackjack") renderBlackjack();
+      else if (currentGame === "slots") renderSlots();
+      else if (currentGame === "vault") renderVault();
+      else if (currentGame === "hilow") renderHiLow();
+      else if (currentGame === "dragontiger") renderDragonTiger();
+      else if (currentGame === "baccarat") renderBaccarat();
+      else if (currentGame === "dice") renderDice();
+      else if (currentGame === "bank") renderBank();
+      else renderChat();
+    }
+    function renderAuthGate(reason = "") {
+      document.getElementById("stage").innerHTML = `<div style="padding:36px 12px;text-align:center;"><h2 class="serif" style="color:var(--brass);">SAKU ROYALE</h2>${reason ? `<p style="color:#e29ca6;">${escapeHtml(reason)}</p>` : ""}<p style="color:var(--muted);">ログインまたは新規登録を行ってください。</p><div style="display:flex;gap:10px;justify-content:center;"><button class="btn btn-brass" onclick="openAuthModal('login')">ログイン</button><button class="btn" onclick="openAuthModal('register')">新規登録</button></div></div>`;
+    }
+
+    const canBetCoins = a => session && !getUserObj().frozen && a >= 1 && (isAdjutant(getUserObj()) || getCoins() >= a);
+    const canBetCredits = a => session && !getUserObj().frozen && a >= 1 && (isAdjutant(getUserObj()) || getCredits() >= a);
+    function betDock(actionHtml) {
+      const chips = [1000, 100000, 10000000, 1000000000];
+      return `<div class="bet-bar"><div class="bet-left"><input type="number" class="bet-input" value="${bet}" min="1" onchange="bet=Math.max(1,Math.floor(Number(this.value)||1));renderCurrentGame();" /><div class="chip-row">${chips.map(c => `<button class="chip ${bet===c?"active":""}" onclick="bet=${c};renderCurrentGame();">${fmtNum(c)}</button>`).join("")}</div></div><div style="display:flex;gap:8px;">${actionHtml}</div></div>`;
+    }
+    function vipBetDock(actionHtml, disabledAll = false) {
+      const chips = [1, 10, 50, 250];
+      return `<div class="bet-bar"><div class="bet-left"><input type="number" class="bet-input" value="${vipBet}" min="1" ${disabledAll?"disabled":""} onchange="vipBet=Math.max(1,Math.floor(Number(this.value)||1));renderCurrentGame();" /><div class="chip-row">${chips.map(c => `<button class="chip ${vipBet===c?"active":""}" ${disabledAll?"disabled":""} onclick="vipBet=${c};renderCurrentGame();">${c} CR</button>`).join("")}</div></div><div style="display:flex;gap:8px;">${actionHtml}</div></div>`;
+    }
+
+    /* Roulette */
+    const WHEEL_ORDER = [0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
+    const RED_SET = new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
+    let rBets = [], rHistory = [{n:7,c:"red"},{n:0,c:"green"}], rLast = {n:7,c:"red"}, rMsg = "ベットしてスピン";
+    const pocketColor = n => n===0 ? "green" : RED_SET.has(n) ? "red" : "black";
+    const rTotal = () => rBets.reduce((s,b) => s+b.amount, 0);
+    function addRBet(type, value, label, mult) { if (rSpinning) return; const ex = rBets.find(b => b.label===label); if (ex) ex.amount += bet; else rBets.push({type,value,label,mult,amount:bet}); renderRoulette(); }
+    function renderRoulette() {
+      const spots = [["red","赤 2倍",2],["black","黒 2倍",2],["even","偶数 2倍",2],["odd","奇数 2倍",2]];
+      document.getElementById("stage").innerHTML = `<div class="card-head"><h2 class="card-title serif">ルーレット</h2></div><div class="status-line">${rMsg} · 合計 ${fmtNum(rTotal())}</div><div class="outside-row">${spots.map(([id,lb,m]) => `<button class="spot" onclick="addRBet('${id}','${id}','${lb}',${m})">${lb}</button>`).join("")}</div><div class="num-table">${Array.from({length:37},(_,n) => `<button class="num-btn ${pocketColor(n)}" onclick="addRBet('num',${n},'NUM ${n}',36)">${n}</button>`).join("")}</div>${betDock(`<button class="btn" onclick="rBets=[];renderRoulette();">クリア</button><button class="btn btn-brass" onclick="spinRoulette()" ${rSpinning?"disabled":""}>スピン</button>`)}`;
+    }
+    function spinRoulette() {
+      const total = rTotal(); if (rSpinning || total < 1 || !canBetCoins(total)) return;
+      if (!isAdjutant(getUserObj())) addDeltaCoins(-total, false);
+      rSpinning = true;
+      const n = WHEEL_ORDER[Math.floor(Math.random()*WHEEL_ORDER.length)], col = pocketColor(n);
+      rLast = {n,c:col}; rHistory = [{n,c:col},...rHistory.slice(0,9)];
+      let win = 0;
+      rBets.forEach(b => {
+        const hit = (b.type==='num'&&b.value===n)||(b.type==='red'&&col==='red')||(b.type==='black'&&col==='black')||(b.type==='even'&&n>0&&n%2===0)||(b.type==='odd'&&n%2===1);
+        if (hit) win += Math.round(b.amount * b.mult);
+      });
+      if (win > 0) addDeltaCoins(win, true, `ROULETTE ${n}`);
+      rMsg = `出目 ${n}（${col}）· ${win>0?"+"+fmtNum(win):"不成立"}`;
+      rBets = []; rSpinning = false; renderRoulette();
+    }
+
+    /* Blackjack & Cards */
+    const SUITS=["♠","♥","♦","♣"], RANKS=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
+    let bjDeck=[], bjHand=[], bjDealer=[], bjBet=1000, bjMsg="ディールしてください";
+    function drawCard() { if (bjDeck.length<12) { bjDeck=[]; for (const s of SUITS) for (const r of RANKS) bjDeck.push({s,r}); bjDeck.sort(()=>Math.random()-0.5); } return bjDeck.pop(); }
+    function cardVal(c) { return c.r==="A"?1:c.r==="K"||c.r==="Q"||c.r==="J"?10:Number(c.r); }
+    function handScore(h) { let t=0,a=0; for (const c of h){if(c.r==="A"){t+=11;a++;}else if(["K","Q","J"].includes(c.r))t+=10;else t+=Number(c.r);} while(t>21&&a>0){t-=10;a--;} return t; }
+    const cardHtml = (c,hid=false) => hid ? `<div class="pcard back">S9</div>` : `<div class="pcard ${(c.s==='♥'||c.s==='♦')?'red':''}"><span>${c.r}${c.s}</span><span>${c.s}</span></div>`;
+    function renderBlackjack() {
+      document.getElementById("stage").innerHTML = `<div class="card-head"><h2 class="card-title serif">ブラックジャック</h2></div><div class="status-line">${bjMsg}</div><div class="table-felt"><div><div class="hand-label">DEALER · ${bjPhase==="player"?"?":handScore(bjDealer)}</div><div class="cards">${bjDealer.map((c,i)=>cardHtml(c,bjPhase==="player"&&i===1)).join("")}</div></div><div><div class="hand-label">PLAYER · ${handScore(bjHand)}</div><div class="cards">${bjHand.map(c=>cardHtml(c)).join("")}</div></div></div>${bjPhase==="player"?`<div class="bet-bar"><div class="bet-left"><button class="btn btn-brass" onclick="bjHit()">ヒット</button><button class="btn" onclick="bjStand()">スタンド</button></div></div>`:betDock(`<button class="btn btn-brass" onclick="bjDeal()">ディール</button>`)}`;
+    }
+    function bjDeal() { if (!canBetCoins(bet)) return; bjBet=bet; if(!isAdjutant(getUserObj()))addDeltaCoins(-bet,false); bjHand=[drawCard(),drawCard()]; bjDealer=[drawCard(),drawCard()]; bjPhase="player"; bjMsg="アクションを選択"; renderBlackjack(); }
+    function bjHit() { bjHand.push(drawCard()); if(handScore(bjHand)>21) return bjStand(false); renderBlackjack(); }
+    function bjStand(isNat=false) {
+      bjPhase="done"; while(handScore(bjDealer)<17) bjDealer.push(drawCard());
+      const p=handScore(bjHand), d=handScore(bjDealer); let w=0;
+      if(p<=21){ if(isNat&&d!==21) w=Math.round(bjBet*2.5); else if(d>21||p>d) w=bjBet*2; else if(p===d) w=bjBet; }
+      if(w>0) addDeltaCoins(w,true,"BJ");
+      bjMsg=`Dealer ${d} / Player ${p} · ${w>0?"+"+fmtNum(w):"終了"}`; renderBlackjack();
+    }
+
+    /* Slots */
+    const SLOT_SYMS = ["CROWN","SEVEN","DIA","BAR"], SLOT_MULT = { CROWN:25, SEVEN:16, DIA:10, BAR:2 };
+    let slotGrid = [["BAR","CROWN","BAR"],["BAR","SEVEN","BAR"],["BAR","DIA","BAR"]], slotMsg = "中央ライン一致で配当";
+    function renderSlots() {
+      document.getElementById("stage").innerHTML = `<div class="card-head"><h2 class="card-title serif">スロット</h2></div><div class="status-line">${slotMsg}</div><div class="slot-stage"><div class="slot-window">${[0,1,2].map(c=>`<div class="reel-col">${[0,1,2].map(r=>`<div class="reel-cell ${r===1?"center":""}">${slotGrid[c][r]}</div>`).join("")}</div>`).join("")}</div></div>${betDock(`<button class="btn btn-brass" onclick="spinSlots()">スピン</button>`)}`;
+    }
+    function spinSlots() {
+      if (!canBetCoins(bet)) return; if(!isAdjutant(getUserObj()))addDeltaCoins(-bet,false);
+      slotGrid = [0,1,2].map(()=>[0,1,2].map(()=>SLOT_SYMS[Math.floor(Math.random()*SLOT_SYMS.length)]));
+      const a=slotGrid[0][1], b=slotGrid[1][1], c=slotGrid[2][1];
+      let w=0; if(a===b&&b===c){ w=bet*SLOT_MULT[a]; addDeltaCoins(w,true,a); }
+      slotMsg = w>0 ? `当たり ${a} +${fmtNum(w)}` : "不成立"; renderSlots();
+    }
+
+    /* Gold Rush (Anti-Automation Guarded) */
+    let vaultCombo=0, vaultScore=0, vaultTimer=null, vaultSpawn=null, vaultLeft=20, vaultLastTap=0, vaultTapSec=0, vaultTapWin=0;
+    const vaultHitLock = new WeakSet();
+    function renderVault() {
+      document.getElementById("stage").innerHTML = `<div class="card-head"><h2 class="card-title serif">ゴールドラッシュ</h2><span class="card-note">連打対策有効</span></div><div class="gr-bar"><div id="grBarFill" style="width:${(vaultLeft/20)*100}%"></div></div><div class="gr-stats"><div class="gr-stat"><span>TIME</span><strong id="grTimeVal">${vaultLeft.toFixed(1)}s</strong></div><div class="gr-stat"><span>COMBO</span><strong id="grComboVal">${vaultCombo}</strong></div><div class="gr-stat"><span>SCORE</span><strong id="grScoreVal">${Math.floor(vaultScore)}</strong></div><div class="gr-stat"><span>ESTIMATE</span><strong id="grEstVal">${fmtNum(vaultScore*(1+vaultCombo*0.08))}</strong></div></div><div class="gr-field" id="vaultArena"><div class="gr-cover" id="vaultOv" style="${vaultActive?"display:none;":""}"><button type="button" class="btn btn-brass" onclick="startGoldRush()">開始</button></div></div><div class="bet-bar"><div class="bet-left"><button type="button" class="btn btn-brass" onclick="endGoldRush()">精算して終了</button></div></div>`;
+    }
+    function startGoldRush() {
+      if (vaultActive) return; clearInterval(vaultTimer); clearInterval(vaultSpawn);
+      vaultActive=true; vaultCombo=0; vaultScore=0; vaultLeft=20;
+      document.getElementById("vaultOv").style.display="none";
+      vaultTimer=setInterval(()=>{ vaultLeft=Math.max(0,vaultLeft-0.1); const b=document.getElementById("grBarFill"),t=document.getElementById("grTimeVal"); if(b)b.style.width=`${(vaultLeft/20)*100}%`; if(t)t.textContent=`${vaultLeft.toFixed(1)}s`; if(vaultLeft<=0)endGoldRush(); },100);
+      vaultSpawn=setInterval(()=>{
+        if (!vaultActive) return; const a=document.getElementById("vaultArena"); if(!a)return;
+        const isRisk = Math.random() < 0.14;
+        const btn = document.createElement("button"); btn.type="button";
+        btn.className = `token ${isRisk?"hazard":""}`;
+        btn.style.left = `${14+Math.random()*72}%`; btn.style.top = `${18+Math.random()*64}%`;
+        btn.textContent = isRisk ? "RISK" : "GOLD";
+        const rt = setTimeout(()=>btn.remove(), 1100);
+        btn.addEventListener("pointerdown", ev => {
+          ev.preventDefault(); ev.stopPropagation();
+          if (!vaultActive || vaultHitLock.has(btn) || ev.isTrusted === false) return;
+          const now = performance.now();
+          if (now - vaultLastTap < 130) return;
+          if (now - vaultTapWin > 1000) { vaultTapWin = now; vaultTapSec = 0; }
+          vaultTapSec++; if (vaultTapSec > 9) return;
+          vaultLastTap = now;
+          vaultHitLock.add(btn); clearTimeout(rt); btn.remove();
+          if (isRisk) { vaultCombo=0; vaultScore=Math.max(0,vaultScore-350); }
+          else { vaultCombo++; vaultScore+=Math.floor(300*(vaultCombo>=8?1.5:1)); }
+          document.getElementById("grComboVal").textContent=String(vaultCombo);
+          document.getElementById("grScoreVal").textContent=String(Math.floor(vaultScore));
+          document.getElementById("grEstVal").textContent=fmtNum(vaultScore*(1+vaultCombo*0.08));
+        }, { passive: false });
+        a.appendChild(btn);
+      }, 380);
+    }
+    function endGoldRush() {
+      if (!vaultActive) return; vaultActive=false; clearInterval(vaultTimer); clearInterval(vaultSpawn);
+      const capped = Math.min(vaultScore, 120000);
+      const pay = capped > 0 ? Math.round(capped * (1 + Math.min(vaultCombo,40) * 0.08)) : 0;
+      if (pay > 0) addDeltaCoins(pay, true, "GOLD RUSH");
+      renderVault();
+    }
+
+    /* VIP Games */
+    let hlCard=drawCard(), hlPool=0, hlStreak=0, hlMsg="HIGH / LOW を選択";
+    function renderHiLow() {
+      document.getElementById("stage").innerHTML = `<div class="card-head"><h2 class="card-title serif">VIP ハイ＆ロー</h2></div><div class="status-line">${hlMsg}</div><div class="table-felt vip"><div class="cards">${cardHtml(hlCard)}</div><div>保留: <strong>${fmtNum(hlPool)} CR</strong></div></div>` + (hlPool>0?`<div class="bet-bar"><div class="bet-left"><button class="btn btn-brass" onclick="hlGuess('high')">HIGH</button><button class="btn btn-brass" onclick="hlGuess('low')">LOW</button><button class="btn" onclick="hlCollect()">受取</button></div></div>`:vipBetDock(`<button class="btn btn-brass" onclick="hlStart('high')">HIGH開始</button><button class="btn btn-brass" onclick="hlStart('low')">LOW開始</button>`));
+    }
+    function hlStart(c){ if(!canBetCredits(vipBet))return; if(!isAdjutant(getUserObj()))addDeltaCredits(-vipBet,false); hlPool=vipBet; hlStreak=0; hlGuess(c,true); }
+    function hlGuess(c,first=false){ const prev=hlCard, next=drawCard(); hlCard=next; if(cardVal(next)===cardVal(prev)){hlMsg="同数プッシュ";}else if((c==='high'&&cardVal(next)>cardVal(prev))||(c==='low'&&cardVal(next)<cardVal(prev))){hlStreak++;hlPool=Math.round((first?vipBet:hlPool)*(1.85+(hlStreak-1)*0.45)*100)/100;hlMsg=`的中 ${hlStreak}連勝`;}else{hlPool=0;hlStreak=0;hlMsg="外れ";} renderHiLow(); }
+    function hlCollect(){ const a=hlPool; hlPool=0; hlStreak=0; addDeltaCredits(a,true,"HL"); renderHiLow(); }
+    let dtMsg="DRAGON / TIGER / TIE";
+    function renderDragonTiger(){ document.getElementById("stage").innerHTML=`<div class="card-head"><h2 class="card-title serif">VIP ドラゴンタイガー</h2></div><div class="status-line">${dtMsg}</div>`+vipBetDock(`<button class="btn btn-brass" onclick="playDragonTiger()">ディール</button>`); }
+    function playDragonTiger(){ if(!canBetCredits(vipBet))return; if(!isAdjutant(getUserObj()))addDeltaCredits(-vipBet,false); const d=cardVal(drawCard()),t=cardVal(drawCard()); const win=d>t?vipBet*2:t>d?0:vipBet*9; if(win>0)addDeltaCredits(win,true,"DT"); dtMsg=`D:${d} vs T:${t} · ${win>0?"+"+win+" CR":"不成立"}`; renderDragonTiger(); }
+    let bcMsg="PLAYER / BANKER / TIE";
+    function renderBaccarat(){ document.getElementById("stage").innerHTML=`<div class="card-head"><h2 class="card-title serif">VIP バカラ</h2></div><div class="status-line">${bcMsg}</div>`+vipBetDock(`<button class="btn btn-brass" onclick="playBaccarat()">配る</button>`); }
+    function playBaccarat(){ if(!canBetCredits(vipBet))return; if(!isAdjutant(getUserObj()))addDeltaCredits(-vipBet,false); const p=(cardVal(drawCard())+cardVal(drawCard()))%10,b=(cardVal(drawCard())+cardVal(drawCard()))%10; const win=p>=b?vipBet*2:0; if(win>0)addDeltaCredits(win,true,"BAC"); dtMsg=`P:${p} vs B:${b} · ${win>0?"+"+win+" CR":"不成立"}`; renderBaccarat(); }
+    let diceTarget=50, diceRoll=50, diceMsg="UNDER < 50";
+    function renderDice(){ document.getElementById("stage").innerHTML=`<div class="card-head"><h2 class="card-title serif">VIP ダイス</h2></div><div class="status-line">${diceMsg}</div><div class="dice-box"><div class="dice-num">${diceRoll}</div><div style="flex:1;"><input type="range" class="slider" min="5" max="95" value="${diceTarget}" oninput="diceTarget=Number(this.value);renderDice();" /><div>目標 &lt; ${diceTarget}</div></div></div>`+vipBetDock(`<button class="btn btn-brass" onclick="playDice()">ロール</button>`); }
+    function playDice(){ if(!canBetCredits(vipBet))return; if(!isAdjutant(getUserObj()))addDeltaCredits(-vipBet,false); diceRoll=Math.floor(Math.random()*100)+1; const win=diceRoll<diceTarget?Math.round(vipBet*(98/Math.max(1,diceTarget-1))*100)/100:0; if(win>0)addDeltaCredits(win,true,"DICE"); diceMsg=`出目 ${diceRoll} · ${win>0?"+"+win+" CR":"不成立"}`; renderDice(); }
+
+    /* Bank / Leaderboard */
+    function bankTransfer(mode){
+      if(isAdjutant(getUserObj()))return;
+      const a=Math.max(1,Math.floor(Number(document.getElementById("vaultMoveInput")?.value||0)));
+      if(mode==="dep"){const x=Math.min(Math.max(0,getCoins()),a);if(x>=1)updateWallet({coins:getCoins()-x,vault:getVault()+x});}
+      else{const x=Math.min(Math.max(0,getVault()),a);if(x>=1)updateWallet({coins:getCoins()+x,vault:getVault()-x});}
+    }
+    function exchangeCurrency(dir){
+      if(isAdjutant(getUserObj()))return;
+      const cr=Math.max(1,Math.floor(Number(document.getElementById("exchangeCrInput")?.value||0)));
+      if(dir==="toCredit"){const use=Math.min(Math.floor(Math.max(0,getCoins())/CREDIT_RATE),cr);if(use>=1)updateWallet({coins:getCoins()-use*CREDIT_RATE,credits:getCredits()+use});}
+      else{const use=Math.min(Math.max(0,getCredits()),cr);if(use>=1)updateWallet({coins:getCoins()+use*CREDIT_RATE,credits:getCredits()-use});}
+    }
+    function renderBank(){
+      document.getElementById("stage").innerHTML=`<div class="card-head"><h2 class="card-title serif">Bank・換金</h2></div><div class="bank-grid"><div class="box"><h3>バンク預入 / 引出</h3><input type="number" id="vaultMoveInput" class="input" value="10000" min="1" /><div style="display:flex;gap:8px;"><button class="btn btn-brass" style="flex:1;" onclick="bankTransfer('dep')">預ける</button><button class="btn" style="flex:1;" onclick="bankTransfer('wit')">引き出す</button></div><h3 style="margin-top:16px;">換金（1,000コイン = 1 CR）</h3><input type="number" id="exchangeCrInput" class="input" value="10" min="1" /><div style="display:flex;gap:8px;"><button class="btn btn-brass" style="flex:1;" onclick="exchangeCurrency('toCredit')">コイン→CR</button><button class="btn" style="flex:1;" onclick="exchangeCurrency('toCoin')">CR→コイン</button></div></div><div class="box"><h3>ランキング</h3><div id="bankLeaderboard"></div></div></div>`;
+      updateBankDynamic();
+    }
+    async function updateBankDynamic(){
+      const obj = await fetchJson(`${DB_URL}/users.json`, { cache: "no-store" });
+      if (!obj || typeof obj !== "object") return;
+      const list = Object.values(obj).filter(u=>u&&!u.deleted&&u.username!=="Guest").map(u=>({name:u.username,total:Number(u.coins||0)+Number(u.vault||0)+Number(u.credits||0)*CREDIT_RATE})).sort((a,b)=>b.total-a.total);
+      const lb = document.getElementById("bankLeaderboard");
+      if (lb) lb.innerHTML = list.length ? list.map((r,i)=>`<div class="lb-item"><span><strong>${i+1}.</strong> ${escapeHtml(r.name)}</span><strong>${fmtNum(r.total)}</strong></div>`).join("") : "データなし";
+    }
+
+    /* DM */
+    const dmPairKey = (a,b) => [a,b].map(x=>encodeURIComponent(String(x||""))).sort().join("__");
+    async function renderChat(){
+      const obj = await fetchJson(`${DB_URL}/users.json`, { cache: "no-store" }) || {};
+      const names = Object.keys(obj).filter(k=>k&&k!=="Guest"&&k!==session.username);
+      if (!chatDmTarget && names.length) chatDmTarget = names[0];
+      document.getElementById("stage").innerHTML=`<div class="card-head"><h2 class="card-title serif">個人DM</h2></div><select class="input" onchange="chatDmTarget=this.value;fetchChatData();">${names.map(n=>`<option value="${escapeHtml(n)}" ${n===chatDmTarget?"selected":""}>${escapeHtml(n)}</option>`).join("")}</select><div class="chat-log" id="chatLogBox"></div><form class="chat-form" onsubmit="event.preventDefault();sendChatMessage();"><input type="text" id="chatInput" maxlength="140" placeholder="メッセージ" /><button type="submit" class="btn btn-brass">送信</button></form>`;
+      fetchChatData();
+    }
+    async function fetchChatData(){
+      if (!session || !chatDmTarget) return;
+      const obj = await fetchJson(`${DB_URL}/chat_dm/${dmPairKey(session.username,chatDmTarget)}.json?orderBy="$key"&limitToLast=50`, { cache: "no-store" });
+      const list = obj && typeof obj === "object" ? Object.values(obj).sort((a,b)=>(a.at||0)-(b.at||0)) : [];
+      const box = document.getElementById("chatLogBox");
+      if (box) { box.innerHTML = list.length ? list.map(m=>`<div class="chat-msg ${m.from===session.username?"me":""}"><strong>${escapeHtml(m.from||"?")}:</strong> ${escapeHtml(m.text||"")}</div>`).join("") : "メッセージなし"; box.scrollTop = box.scrollHeight; }
+    }
+    async function sendChatMessage(){
+      if (!session || !chatDmTarget) return;
+      const now = Date.now(); if (now - chatLastSentAt < 1200) return;
+      const inp = document.getElementById("chatInput"); const text = (inp?.value || "").trim(); if (!text) return;
+      chatLastSentAt = now; inp.value = "";
+      await fetchJson(`${DB_URL}/chat_dm/${dmPairKey(session.username,chatDmTarget)}.json`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ from: session.username, text, at: now }) });
+      fetchChatData();
+    }
+
+    async function pollRealtimeSync(){
+      const jp = await fetchJson(`${DB_URL}/jackpot.json`, { cache: "no-store" });
+      if (typeof jp === "number" && jp >= 0) { jpPool = Math.min(jpCap, clampBalance(jp, false)); document.getElementById("jpPoolDisplay").textContent = fmtNum(jpPool); }
+      if (!session) return;
+      const me = session.username;
+      const fl = await fetchJson(`${DB_URL}/forced_logouts/${encodeURIComponent(me)}.json`, { cache: "no-store" });
+      if (fl && Number(fl.at || 0) >= sessionLoginAt - 2000) {
+        const users = loadUsers(); delete users[me]; saveLocalUsers(users);
+        if (fl.renamedTo) localStorage.setItem(RENAME_NOTICE_KEY, "管理者により名前が変更されました。");
+        logoutAccount(fl.deleted ? "管理者によりアカウントが削除されました。" : "管理者により強制ログアウトされました。");
+        return;
+      }
+      const remoteMe = await fetchJson(`${DB_URL}/users/${encodeURIComponent(me)}.json`, { cache: "no-store" });
+      if (remoteMe && remoteMe.deleted) { const users = loadUsers(); delete users[me]; saveLocalUsers(users); logoutAccount("アカウントが削除されました。"); return; }
+      if (remoteMe && (Number(remoteMe.updatedAt || 0) > Number(getUserObj().updatedAt || 0) || !!remoteMe.subAdmin !== isAdjutant(getUserObj()))) {
+        const users = loadUsers(), prev = users[me] || {}, nextSub = !!remoteMe.subAdmin;
+        users[me] = { ...prev, ...remoteMe, subAdmin: nextSub, coins: nextSub ? INFINITE_CAP : Number(remoteMe.coins ?? prev.coins ?? 0), vault: nextSub ? INFINITE_CAP : Number(remoteMe.vault ?? prev.vault ?? 0), credits: nextSub ? INFINITE_CAP : Number(remoteMe.credits ?? prev.credits ?? 0) };
+        saveLocalUsers(users); syncHud();
+      }
+      const gObj = await fetchJson(`${DB_URL}/live_gifts.json?orderBy="$key"&limitToLast=5`, { cache: "no-store" });
+      if (gObj && typeof gObj === "object") {
+        for (const [gid, g] of Object.entries(gObj)) {
+          if (seenGiftKeys.has(gid) || !g || Number(g.at || 0) < PAGE_ENTERED_AT - 1500) continue;
+          if (!(g.scope === "all" || g.target === me)) continue;
+          seenGiftKeys.add(gid);
+          showBanner("giftToast", `<strong>${escapeHtml(g.from || "saku")}</strong> → <strong>${escapeHtml(g.scope === "all" ? "全員" : g.target)}</strong> : ${escapeHtml(g.quote || "配布")}`, 4500);
+        }
+      }
+    }
+    setInterval(pollRealtimeSync, 2600);
+
+    showRenamedNoticeIfNeeded();
+    syncHud();
+    if (session) renderCurrentGame(); else renderAuthGate();
+    pollRealtimeSync();
   </script>
 </body>
 </html>
+
+  
