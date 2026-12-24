@@ -2,486 +2,6 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SAKU ROYALE — Admin Console</title>
-  <style>
-    :root {
-      --bg: #07090d;
-      --surface: #0e1218;
-      --ink: #eceae4;
-      --muted: #8b9099;
-      --brass: #d4b270;
-      --brass-bright: #f2dfb3;
-      --line: rgba(236, 234, 228, 0.12);
-      --crimson: #9f2a3c;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; padding: 20px; background: var(--bg); color: var(--ink);
-      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
-    }
-    .wrap { max-width: 900px; margin: 0 auto; }
-    .card {
-      background: var(--surface); border: 1px solid var(--line);
-      padding: 20px; margin-bottom: 16px; border-radius: 2px;
-    }
-    h1, h2, h3 { margin: 0 0 12px; color: var(--brass); font-weight: 500; }
-    .small { font-size: 0.78rem; color: var(--muted); }
-    .input, select {
-      width: 100%; padding: 9px 11px; margin: 6px 0 10px;
-      background: var(--bg); color: var(--ink);
-      border: 1px solid var(--line); border-radius: 2px; font-size: 0.86rem;
-    }
-    .btn {
-      padding: 8px 14px; background: transparent; color: var(--ink);
-      border: 1px solid var(--line); cursor: pointer; border-radius: 2px; font-size: 0.8rem;
-    }
-    .btn-brass { border-color: var(--brass); color: var(--brass-bright); background: rgba(212,178,112,0.12); }
-    .btn-danger { border-color: rgba(159,42,60,0.8); color: #e29ca6; }
-    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 8px; }
-    .preset { padding: 5px 10px; font-size: 0.72rem; background: var(--bg); color: var(--muted); border: 1px solid var(--line); cursor: pointer; }
-    .verif-card { padding: 10px; border: 1px solid var(--line); background: var(--bg); margin-bottom: 8px; font-size: 0.76rem; }
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <div class="card" id="loginCard">
-      <h1>SAKU ROYALE 管理者ログイン</h1>
-      <p class="small">パスワードはこのファイルに書かれていません。Vercel サーバー側（/api/admin）で照合されます。</p>
-      <input type="password" id="adminPassInput" class="input" placeholder="管理者パスワード（ADMIN_PASS）" />
-      <button class="btn btn-brass" style="width:100%;" onclick="adminLogin()">認証して開く</button>
-    </div>
-
-    <div id="panelArea" style="display:none;">
-      <div class="card">
-        <div class="row" style="justify-content:space-between;">
-          <h2 style="margin:0;">プレイヤー管理</h2>
-          <div class="row" style="margin:0;">
-            <button class="btn" id="abbrToggleBtn" onclick="toggleAbbr()">表記: 1K/M/B</button>
-            <button class="btn" onclick="loadAllData()">最新取得</button>
-            <button class="btn btn-danger" onclick="adminLogout()">ログアウト</button>
-          </div>
-        </div>
-        <div class="small" id="statusText" style="margin:8px 0;">待機中</div>
-        <input type="text" id="playerSearchInput" class="input" placeholder="プレイヤー名で検索..." oninput="renderPlayerSelect()" />
-        <select id="targetSelect"></select>
-
-        <h3>コイン操作（個人 / 全員 · マイナス残高可）</h3>
-        <div class="row">
-          <button class="preset" onclick="setAmt('amountInput', 1000)">1千</button>
-          <button class="preset" onclick="setAmt('amountInput', 10000)">1万</button>
-          <button class="preset" onclick="setAmt('amountInput', 100000)">10万</button>
-          <button class="preset" onclick="setAmt('amountInput', 1000000)">100万</button>
-          <button class="preset" onclick="setAmt('amountInput', 100000000)">1億</button>
-          <button class="preset" onclick="setAmt('amountInput', 1000000000000)">1兆</button>
-        </div>
-        <input type="number" id="amountInput" class="input" value="10000" step="any" />
-        <input type="text" id="quoteInput" class="input" placeholder="セリフ（空欄なら変更内容を自動通知）" maxlength="80" />
-        <div class="grid-3">
-          <button class="btn btn-brass" onclick="dispatchCurrency('coin','personal','add')">個人に加算</button>
-          <button class="btn btn-danger" onclick="dispatchCurrency('coin','personal','sub')">個人から減算</button>
-          <button class="btn" onclick="dispatchCurrency('coin','personal','set')">個人を指定</button>
-        </div>
-        <div class="grid-3">
-          <button class="btn btn-brass" onclick="dispatchCurrency('coin','all','add')">全員に加算</button>
-          <button class="btn btn-danger" onclick="dispatchCurrency('coin','all','sub')">全員から減算</button>
-          <button class="btn" onclick="dispatchCurrency('coin','all','set')">全員を指定</button>
-        </div>
-
-        <h3 style="margin-top:16px;">クレジット操作・配布（個人 / 全員 · マイナス残高可）</h3>
-        <div class="row">
-          <button class="preset" onclick="setAmt('creditAmountInput', 10)">10 CR</button>
-          <button class="preset" onclick="setAmt('creditAmountInput', 100)">100 CR</button>
-          <button class="preset" onclick="setAmt('creditAmountInput', 1000)">1,000 CR</button>
-          <button class="preset" onclick="setAmt('creditAmountInput', 10000)">10,000 CR</button>
-        </div>
-        <input type="number" id="creditAmountInput" class="input" value="100" step="any" />
-        <div class="grid-3">
-          <button class="btn btn-brass" onclick="dispatchCurrency('credit','personal','add')">個人にCR配布</button>
-          <button class="btn btn-danger" onclick="dispatchCurrency('credit','personal','sub')">個人からCR減算</button>
-          <button class="btn" onclick="dispatchCurrency('credit','personal','set')">個人CR指定</button>
-        </div>
-        <div class="grid-3">
-          <button class="btn btn-brass" onclick="dispatchCurrency('credit','all','add')">全員にCR配布</button>
-          <button class="btn btn-danger" onclick="dispatchCurrency('credit','all','sub')">全員からCR減算</button>
-          <button class="btn" onclick="dispatchCurrency('credit','all','set')">全員CR指定</button>
-        </div>
-
-        <h3 style="margin-top:16px;">コイン ⇔ クレジット変換（1,000コイン = 1 CR）</h3>
-        <div class="grid-3">
-          <input type="number" id="convertCrInput" class="input" value="10" min="1" placeholder="変換CR数" style="margin:0;" />
-          <button class="btn btn-brass" onclick="adminConvert('toCredit')">コイン → CR変換</button>
-          <button class="btn" onclick="adminConvert('toCoin')">CR → コイン変換</button>
-        </div>
-
-        <h3 style="margin-top:16px;">名前変更 / チャットタイムアウト</h3>
-        <div class="grid-2">
-          <input type="text" id="renameTargetInput" class="input" placeholder="新しいユーザー名" style="margin:0;" maxlength="24" />
-          <button class="btn btn-brass" onclick="renamePlayer()">名前変更（移行＋通知）</button>
-        </div>
-        <div class="grid-2" style="margin-top:8px;">
-          <input type="number" id="timeoutSecInput" class="input" value="60" min="5" placeholder="タイムアウト秒数" style="margin:0;" />
-          <button class="btn" onclick="timeoutPlayer()">チャットタイムアウト付与</button>
-        </div>
-
-        <h3 style="margin-top:16px;">バンク / 転生 / 副官権限 / 凍結 / 垢消し</h3>
-        <div class="grid-2">
-          <input type="number" id="vaultInput" class="input" placeholder="バンク残高（マイナス可）" style="margin:0;" />
-          <button class="btn btn-brass" onclick="setVault()">バンク反映</button>
-        </div>
-        <div class="grid-2">
-          <input type="number" id="rankInput" class="input" placeholder="転生 Rank (0〜999)" style="margin:0;" />
-          <button class="btn btn-brass" onclick="setRank()">Rank反映</button>
-        </div>
-        <div class="grid-2" style="margin-top:8px;">
-          <button class="btn btn-brass" onclick="toggleAdjutant()">副官権限 付与 / 解除（∞特典）</button>
-          <button class="btn" onclick="toggleFreeze()">凍結 / 解除</button>
-        </div>
-        <div class="grid-2" style="margin-top:6px;">
-          <button class="btn" onclick="forceLogout()">強制ログアウト</button>
-          <button class="btn btn-danger" onclick="deletePlayer()">アカウント完全削除</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>ジャックポット / 固定お知らせ</h2>
-        <div class="grid-2">
-          <input type="number" id="jpInput" class="input" placeholder="JPプール額" style="margin:0;" />
-          <input type="number" id="jpCapInput" class="input" placeholder="JP上限キャップ" style="margin:0;" />
-        </div>
-        <button class="btn btn-brass" style="width:100%; margin-bottom:14px;" onclick="updateJp()">JP・上限を反映</button>
-
-        <input type="text" id="pinInput" class="input" placeholder="固定メモ（管理側控え・最大100文字）" maxlength="100" />
-        <button class="btn btn-brass" style="width:100%;" onclick="updatePin()">固定メモを保存</button>
-      </div>
-
-      <div class="card">
-        <h2>事前認証（別垢申告）一覧</h2>
-        <div id="verifList" class="small">読み込み中...</div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const DB_URL = "https://saku-royale-v2-default-rtdb.firebaseio.com";
-    const CREDIT_RATE = 1000;
-    const INF_VAL = 1e300;
-    let allUsers = {};
-    let abbrMode = 0;
-
-    function toggleAbbr() {
-      abbrMode = (abbrMode + 1) % 3;
-      const labels = ["表記: 1K/M/B", "表記: 千/万/億", "表記: 全桁"];
-      const btn = document.getElementById("abbrToggleBtn");
-      if (btn) btn.textContent = labels[abbrMode];
-      renderPlayerSelect();
-    }
-
-    function fmtNum(n) {
-      const v = Number(n) || 0;
-      if (!Number.isFinite(v) || Math.abs(v) >= 1e30) return "∞";
-      const sign = v < 0 ? "-" : "";
-      const abs = Math.abs(v);
-      if (abbrMode === 0) {
-        const units = [[1e18,"E"],[1e15,"P"],[1e12,"T"],[1e9,"B"],[1e6,"M"],[1e3,"K"]];
-        for (const [d,u] of units) if (abs >= d) return sign + (abs/d).toFixed(2).replace(/\.?0+$/,"") + u;
-      } else if (abbrMode === 1) {
-        const units = [[1e24,"𥝱"],[1e20,"垓"],[1e16,"京"],[1e12,"兆"],[1e8,"億"],[1e4,"万"],[1e3,"千"]];
-        for (const [d,u] of units) if (abs >= d) return sign + (abs/d).toFixed(2).replace(/\.?0+$/,"") + u;
-      }
-      return sign + Math.trunc(abs).toLocaleString();
-    }
-
-    function escapeHtml(s) {
-      return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
-    }
-    function setAmt(id, v) { document.getElementById(id).value = v; }
-
-    async function adminLogin() {
-      const password = document.getElementById("adminPassInput").value;
-      if (!password) { alert("パスワードを入力してください。"); return; }
-      try {
-        const res = await fetch("/api/admin", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ password })
-        });
-        const data = await res.json();
-        if (!res.ok || !data.ok) { alert(data.error || "認証に失敗しました。"); return; }
-        sessionStorage.setItem("saku_admin_token", data.token || "1");
-        document.getElementById("loginCard").style.display = "none";
-        document.getElementById("panelArea").style.display = "block";
-        loadAllData();
-      } catch (err) {
-        alert("通信エラー: " + err.message);
-      }
-    }
-
-    function adminLogout() { sessionStorage.removeItem("saku_admin_token"); location.reload(); }
-
-    async function loadAllData() {
-      const st = document.getElementById("statusText");
-      st.textContent = "取得中...";
-      try {
-        const [uRes, jpRes, capRes, pinRes, vRes] = await Promise.all([
-          fetch(`${DB_URL}/users.json`, { cache: "no-store" }),
-          fetch(`${DB_URL}/jackpot.json`, { cache: "no-store" }),
-          fetch(`${DB_URL}/jackpot_cap.json`, { cache: "no-store" }),
-          fetch(`${DB_URL}/chat_pin.json`, { cache: "no-store" }),
-          fetch(`${DB_URL}/verifications.json`, { cache: "no-store" })
-        ]);
-        const users = (await uRes.json()) || {};
-        delete users.Guest;
-        Object.keys(users).forEach(k => { if (users[k]?.deleted) delete users[k]; });
-        allUsers = users;
-        renderPlayerSelect();
-
-        const jp = await jpRes.json();
-        const cap = await capRes.json();
-        const pin = await pinRes.json();
-        if (typeof jp === "number") document.getElementById("jpInput").value = jp;
-        if (typeof cap === "number") document.getElementById("jpCapInput").value = cap;
-        if (typeof pin === "string") document.getElementById("pinInput").value = pin;
-
-        const verifs = (await vRes.json()) || {};
-        const vList = Object.values(verifs).reverse();
-        document.getElementById("verifList").innerHTML = vList.length
-          ? vList.map((v, i) => `<div class="verif-card"><strong>#${i+1}</strong> 招待: <code>${escapeHtml(v.inviteCode || "")}</code> / 所持: ${Number(v.count || 0)}個 / 選択: ${escapeHtml((v.selectedAccounts || []).join(", ") || "なし")}</div>`).join("")
-          : "認証データはありません";
-
-        st.textContent = `${Object.keys(allUsers).length} 名取得済み`;
-      } catch (_) {
-        st.textContent = "取得失敗";
-      }
-    }
-
-    function renderPlayerSelect() {
-      const q = (document.getElementById("playerSearchInput").value || "").trim().toLowerCase();
-      const entries = Object.entries(allUsers)
-        .filter(([k]) => k && k !== "Guest" && (!q || k.toLowerCase().includes(q)))
-        .sort((a, b) => (b[1]?.lastLoginAt || 0) - (a[1]?.lastLoginAt || 0));
-      document.getElementById("targetSelect").innerHTML = entries.length
-        ? entries.map(([n, u]) => `<option value="${escapeHtml(n)}">${escapeHtml(n)} (R${Number(u?.prestige || 0)} / C:${fmtNum(u?.coins)} / CR:${fmtNum(u?.credits)} / B:${fmtNum(u?.vault)}${u?.subAdmin ? " / 副官∞" : ""}${u?.frozen ? " / 凍結" : ""})</option>`).join("")
-        : `<option value="">該当なし</option>`;
-    }
-
-    async function dispatchCurrency(currency, scope, mode) {
-      const inputId = currency === "credit" ? "creditAmountInput" : "amountInput";
-      const raw = Number(document.getElementById(inputId).value);
-      if (!Number.isFinite(raw)) return;
-      const v = Math.trunc(raw);
-      const quote = document.getElementById("quoteInput").value.trim();
-      const target = document.getElementById("targetSelect").value;
-      const targets = scope === "all" ? Object.keys(allUsers).filter(k => k && k !== "Guest") : (target ? [target] : []);
-      if (!targets.length) return;
-      const field = currency === "credit" ? "credits" : "coins";
-      const now = Date.now();
-      for (const name of targets) {
-        if (allUsers[name]?.subAdmin) continue;
-        const cur = Math.trunc(Number(allUsers[name]?.[field] || 0));
-        const next = mode === "add" ? cur + v : mode === "sub" ? cur - v : v;
-        allUsers[name][field] = next;
-        await fetch(`${DB_URL}/users/${encodeURIComponent(name)}.json`, {
-          method: "PATCH", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ [field]: next, updatedAt: now })
-        });
-      }
-      const unitLabel = currency === "credit" ? "CR" : "コイン";
-      const summary = mode === "set" ? `${unitLabel}を ${fmtNum(v)} に設定` : (mode === "sub" ? `${fmtNum(-v)} ${unitLabel}` : `${v >= 0 ? "+" : ""}${fmtNum(v)} ${unitLabel}`);
-      await fetch(`${DB_URL}/live_gifts.json`, {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          from: "saku", scope, target: scope === "all" ? "*" : targets[0],
-          mode, currency, amount: v, quote: quote || `【通知】${summary}`, at: now
-        })
-      });
-      renderPlayerSelect();
-      alert("反映しました！");
-    }
-
-    async function adminConvert(dir) {
-      const target = document.getElementById("targetSelect").value;
-      const cr = Math.max(1, Math.floor(Number(document.getElementById("convertCrInput").value || 0)));
-      if (!target || allUsers[target]?.subAdmin) { alert("対象を選択してください（副官は∞のため変換不要）。"); return; }
-      const curCoins = Math.trunc(Number(allUsers[target]?.coins || 0));
-      const curCr = Math.trunc(Number(allUsers[target]?.credits || 0));
-      let nextCoins = curCoins, nextCr = curCr;
-      if (dir === "toCredit") {
-        nextCoins = curCoins - cr * CREDIT_RATE;
-        nextCr = curCr + cr;
-      } else {
-        nextCr = curCr - cr;
-        nextCoins = curCoins + cr * CREDIT_RATE;
-      }
-      const now = Date.now();
-      allUsers[target].coins = nextCoins;
-      allUsers[target].credits = nextCr;
-      await fetch(`${DB_URL}/users/${encodeURIComponent(target)}.json`, {
-        method: "PATCH", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ coins: nextCoins, credits: nextCr, updatedAt: now })
-      });
-      renderPlayerSelect();
-      alert(`${target} の通貨を変換しました（C:${fmtNum(nextCoins)} / CR:${fmtNum(nextCr)}）`);
-    }
-
-    async function renamePlayer() {
-      const oldName = document.getElementById("targetSelect").value;
-      const newName = (document.getElementById("renameTargetInput").value || "").trim();
-      if (!oldName || !newName || oldName === newName || newName.toLowerCase() === "saku" || newName.toLowerCase() === "guest") {
-        alert("有効な新しい名前を入力してください。"); return;
-      }
-      if (allUsers[newName]) { alert("その名前はすでに使われています。"); return; }
-      const now = Date.now();
-      const migrated = { ...(allUsers[oldName] || {}), username: newName, updatedAt: now };
-      await fetch(`${DB_URL}/users/${encodeURIComponent(newName)}.json`, {
-        method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(migrated)
-      });
-      await fetch(`${DB_URL}/users/${encodeURIComponent(oldName)}.json`, { method: "DELETE" });
-      await fetch(`${DB_URL}/forced_logouts/${encodeURIComponent(oldName)}.json`, {
-        method: "PUT", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ at: now, deleted: false, renamedTo: newName })
-      });
-      delete allUsers[oldName]; allUsers[newName] = migrated;
-      document.getElementById("renameTargetInput").value = "";
-      renderPlayerSelect();
-      alert(`${oldName} → ${newName} に移行しました`);
-    }
-
-    async function timeoutPlayer() {
-      const t = document.getElementById("targetSelect").value;
-      const sec = Math.max(5, Math.floor(Number(document.getElementById("timeoutSecInput").value || 60)));
-      if (!t) return;
-      await fetch(`${DB_URL}/chat_timeouts/${encodeURIComponent(t)}.json`, {
-        method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Date.now() + sec * 1000)
-      });
-      alert(`${t} に ${sec}秒 のチャットタイムアウトを付与しました`);
-    }
-
-    async function setVault() {
-      const t = document.getElementById("targetSelect").value;
-      const val = Math.trunc(Number(document.getElementById("vaultInput").value || 0));
-      if (!t || !Number.isFinite(val)) return;
-      await fetch(`${DB_URL}/users/${encodeURIComponent(t)}.json`, {
-        method: "PATCH", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ vault: val, updatedAt: Date.now() })
-      });
-      allUsers[t].vault = val; renderPlayerSelect();
-      alert(`${t} のバンクを ${fmtNum(val)} に変更しました`);
-    }
-
-    async function setRank() {
-      const t = document.getElementById("targetSelect").value;
-      const val = Math.max(0, Math.min(999, Math.floor(Number(document.getElementById("rankInput").value || 0))));
-      if (!t) return;
-      await fetch(`${DB_URL}/users/${encodeURIComponent(t)}.json`, {
-        method: "PATCH", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ prestige: val, updatedAt: Date.now() })
-      });
-      allUsers[t].prestige = val; renderPlayerSelect();
-      alert(`${t} の Rank を ${val} に変更しました`);
-    }
-
-    async function toggleAdjutant() {
-      const t = document.getElementById("targetSelect").value;
-      if (!t) return;
-      const cur = allUsers[t] || {};
-      const nextSub = !cur.subAdmin;
-      const now = Date.now();
-      let payload;
-      if (nextSub) {
-        payload = {
-          subAdmin: true,
-          role: "SUB_ADMIN",
-          backupCoins: Number(cur.coins || 0),
-          backupVault: Number(cur.vault || 0),
-          backupCredits: Number(cur.credits || 0),
-          coins: INF_VAL,
-          vault: INF_VAL,
-          credits: INF_VAL,
-          updatedAt: now
-        };
-      } else {
-        payload = {
-          subAdmin: false,
-          role: "USER",
-          coins: Number(cur.backupCoins ?? 100000),
-          vault: Number(cur.backupVault ?? 0),
-          credits: Number(cur.backupCredits ?? 0),
-          updatedAt: now
-        };
-      }
-      await fetch(`${DB_URL}/users/${encodeURIComponent(t)}.json`, {
-        method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
-      });
-      allUsers[t] = { ...cur, ...payload };
-      renderPlayerSelect();
-      alert(`${t} の副官権限を ${nextSub ? "付与（∞使い放題）" : "解除（通常残高へ復帰）"} しました`);
-    }
-
-    async function toggleFreeze() {
-      const t = document.getElementById("targetSelect").value; if (!t) return;
-      const next = !allUsers[t]?.frozen;
-      await fetch(`${DB_URL}/users/${encodeURIComponent(t)}.json`, {
-        method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ frozen: next, updatedAt: Date.now() })
-      });
-      allUsers[t].frozen = next; renderPlayerSelect();
-      alert(`${t} を ${next ? "凍結" : "凍結解除"} しました`);
-    }
-
-    async function forceLogout() {
-      const t = document.getElementById("targetSelect").value; if (!t) return;
-      await fetch(`${DB_URL}/forced_logouts/${encodeURIComponent(t)}.json`, {
-        method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ at: Date.now(), deleted: false })
-      });
-      alert(`${t} に強制ログアウトを送信しました`);
-    }
-
-    async function deletePlayer() {
-      const t = document.getElementById("targetSelect").value;
-      if (!t || !confirm(`${t} を完全に削除しますか？`)) return;
-      await fetch(`${DB_URL}/forced_logouts/${encodeURIComponent(t)}.json`, {
-        method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ at: Date.now(), deleted: true })
-      });
-      await fetch(`${DB_URL}/users/${encodeURIComponent(t)}.json`, { method: "DELETE" });
-      delete allUsers[t]; renderPlayerSelect();
-      alert(`${t} を完全削除しました`);
-    }
-
-    async function updateJp() {
-      const jp = Math.max(0, Math.floor(Number(document.getElementById("jpInput").value || 0)));
-      const cap = Math.max(1000000, Math.floor(Number(document.getElementById("jpCapInput").value || 0)));
-      await Promise.all([
-        fetch(`${DB_URL}/jackpot.json`, { method: "PUT", body: String(jp) }),
-        fetch(`${DB_URL}/jackpot_cap.json`, { method: "PUT", body: String(cap) })
-      ]);
-      alert("JP・上限を更新しました");
-    }
-
-    async function updatePin() {
-      const txt = document.getElementById("pinInput").value.trim().slice(0, 100);
-      await fetch(`${DB_URL}/chat_pin.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(txt) });
-      alert("固定メモを保存しました");
-    }
-
-    if (sessionStorage.getItem("saku_admin_token")) {
-      document.getElementById("loginCard").style.display = "none";
-      document.getElementById("panelArea").style.display = "block";
-      loadAllData();
-    }
-  </script>
-</body>
-</html>
-```[cite: 1]
-
-### 2. プレイヤー
-
-```html
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>SAKU ROYALE — Private Salon</title>
   <style>
@@ -975,21 +495,21 @@
     const DEFAULT_JP_CAP = 100000000000;
     const INITIAL_MEMBER_COINS = 100000;
 
-    const USERS_KEY = "saku_royale_users_v3";
-    const SESSION_KEY = "saku_royale_session_v3";
-    const JP_POOL_KEY = "saku_royale_jp_v3";
-    const JP_CAP_KEY = "saku_royale_jp_cap_v3";
-    const RENAME_NOTICE_KEY = "saku_royale_renamed_notice_v3";
+    const USERS_KEY = "saku_royale_users_v4";
+    const SESSION_KEY = "saku_royale_session_v4";
+    const JP_POOL_KEY = "saku_royale_jp_v4";
+    const JP_CAP_KEY = "saku_royale_jp_cap_v4";
+    const RENAME_NOTICE_KEY = "saku_royale_renamed_notice_v4";
 
     const PAGE_ENTERED_AT = Date.now();
     let seenGiftKeys = new Set(), seenJpKeys = new Set();
-    let abbrMode = localStorage.getItem("saku_abbr_v3") === "1";
+    let abbrMode = localStorage.getItem("saku_abbr_v4") === "1";
     let jpCap = Math.max(INITIAL_JP, Number(localStorage.getItem(JP_CAP_KEY)) || DEFAULT_JP_CAP);
     let jpPool = Math.min(jpCap, Number(localStorage.getItem(JP_POOL_KEY)) || INITIAL_JP);
     let session = null;
     try { const s = JSON.parse(localStorage.getItem(SESSION_KEY) || "null"); if (s && s.username && s.username !== "Guest") session = s; } catch (_) {}
 
-    let currentFloor = "normal"; // normal | vip | bank
+    let currentFloor = "normal";
     let currentGame = "roulette";
     let bet = 1000, vipBet = 10;
     let lastWinAmount = 0, lastWinUnit = "COIN";
@@ -998,10 +518,9 @@
     let chatDmTarget = "", chatMessages = [];
     let chatLastSentAt = 0, chatTimeoutUntil = 0, chatLastSeenTs = Date.now(), chatHasUnread = false;
     let verifSelectedAccounts = [];
-    let slotFastSpin = localStorage.getItem("saku_slot_fast_v3") === "1";
+    let slotFastSpin = localStorage.getItem("saku_slot_fast_v4") === "1";
     let publicUsersCache = {};
 
-    /* FX */
     const fxCanvas = document.getElementById("fxCanvas"), fxCtx = fxCanvas.getContext("2d");
     let particles = [];
     function resizeFx() { fxCanvas.width = innerWidth; fxCanvas.height = innerHeight; }
@@ -1025,7 +544,6 @@
       if (particles.length) requestAnimationFrame(stepFx);
     }
 
-    /* Balance & Adjunct Helpers */
     function isAdjutant(u = getUserObj()) { return !!(u && (u.subAdmin === true || u.role === "SUB_ADMIN")); }
     function clampBalance(n, allowNeg = false) {
       const v = Number(n);
@@ -1081,7 +599,7 @@
       }
       return sign + Math.floor(abs).toLocaleString();
     }
-    function toggleAbbr() { abbrMode = !abbrMode; localStorage.setItem("saku_abbr_v3", abbrMode ? "1" : "0"); syncHud(); if (session) renderCurrentGame(); }
+    function toggleAbbr() { abbrMode = !abbrMode; localStorage.setItem("saku_abbr_v4", abbrMode ? "1" : "0"); syncHud(); if (session) renderCurrentGame(); }
 
     function addToJackpotPool(delta) {
       const next = jpPool + Math.max(0, Number(delta) || 0);
@@ -1233,7 +751,6 @@
       });
     }
 
-    /* Audio */
     const actx = typeof AudioContext !== "undefined" ? new AudioContext() : null;
     function tone(freq = 520, dur = 0.07, type = "sine", vol = 0.04) {
       if (!soundOn || !actx) return;
@@ -1248,7 +765,6 @@
     function closeMenuDrawer() { document.getElementById("menuDrawer").classList.remove("open"); }
     function hasSpecialChar(str) { return !/^[A-Za-z0-9_\-ぁ-んァ-ヶ一-龠ー]+$/.test(String(str || "")); }
 
-    /* Auth */
     function openAuthModal(m = "login") {
       authMode = m; const isLogin = m === "login";
       document.getElementById("authTitle").textContent = isLogin ? "ログイン" : "新規登録";
@@ -1345,7 +861,6 @@
       closePreAuthModal(); openAuthModal("register");
     }
 
-    /* Firebase Sync (DM Only) */
     async function fetchPublicUsers() {
       try {
         const res = await fetch(`${DB_URL}/users.json`, { cache: "no-store" });
@@ -1446,7 +961,6 @@
     }
     setInterval(pollRealtimeSync, 2400);
 
-    /* Navigation & Floor */
     function renderAuthGate(reason = "") {
       document.getElementById("stage").innerHTML = `
         <div style="padding:36px 12px; text-align:center;">
@@ -1642,7 +1156,7 @@
     let slotIdx=[0,1,2], slotSpinning=false, slotStopped=[true,true,true], slotTargets=[0,1,2], slotTimer=null;
     let slotMsg="中央ライン・斜め・上下の5ライン有効", slotReach=false, slotWinCells=[], slotBetSnap=1000, slotCrownStage=0, slotOverrideGrid=null;
     function getSlotGrid() { return slotOverrideGrid || slotIdx.map(pos => [SLOT_STRIP[(pos+SLOT_STRIP.length-1)%SLOT_STRIP.length], SLOT_STRIP[pos], SLOT_STRIP[(pos+1)%SLOT_STRIP.length]]); }
-    function toggleFastSpin() { if (getPrestige() < 1 && !isAdjutant()) return; slotFastSpin = !slotFastSpin; localStorage.setItem("saku_slot_fast_v3", slotFastSpin ? "1" : "0"); renderSlots(); }
+    function toggleFastSpin() { if (getPrestige() < 1 && !isAdjutant()) return; slotFastSpin = !slotFastSpin; localStorage.setItem("saku_slot_fast_v4", slotFastSpin ? "1" : "0"); renderSlots(); }
     function renderSlots() {
       const rank = getPrestige(), adj = isAdjutant();
       const grid = getSlotGrid(), isWin = (c,r) => slotWinCells.some(([wc,wr]) => wc===c && wr===r);
@@ -1766,7 +1280,6 @@
       renderVault();
     }
 
-    /* VIP STATE */
     let vipBusy = false;
 
     /* 5. VIP HIGH & LOW (Rank 3) */
@@ -2171,33 +1684,3 @@
   </script>
 </body>
 </html>
-```[cite: 3]
-
-### 3. API
-
-```javascript
-export default async function handler(req, res) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
-
-  if (req.method === "OPTIONS") {
-    return res.status(200).end();
-  }
-  if (req.method !== "POST") {
-    return res.status(405).json({ ok: false, error: "Method Not Allowed" });
-  }
-
-  const adminPass = process.env.ADMIN_PASS;
-  if (!adminPass) {
-    return res.status(500).json({ ok: false, error: "ADMIN_PASS が Vercel に設定されていません。" });
-  }
-
-  const { password } = req.body || {};
-  if (!password || password !== adminPass) {
-    return res.status(401).json({ ok: false, error: "パスワードが違います。" });
-  }
-
-  return res.status(200).json({ ok: true });
-}
-```[cite: 2]
