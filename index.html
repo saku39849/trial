@@ -33,10 +33,11 @@
     .brand { display: flex; align-items: baseline; gap: 8px; }
     .brand-title { font-size: 1rem; color: var(--brass); font-weight: 500; }
     .brand-tag { font-size: 0.64rem; color: var(--muted); letter-spacing: 0.14em; }
-    .hud { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .hud { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     .hud-item { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.15; }
     .hud-label { font-size: 0.56rem; color: var(--muted); }
     .hud-val { font-size: 0.84rem; font-weight: 600; color: var(--brass-bright); }
+    .hud-sub { font-size: 0.62rem; color: var(--muted); font-weight: 400; margin-left: 4px; }
     .shell { max-width: 1120px; margin: 0 auto; padding: 16px 16px 64px; }
     .nav { display: flex; border-bottom: 1px solid var(--line); margin-bottom: 16px; overflow-x: auto; }
     .nav-btn { background: transparent; border: none; border-bottom: 2px solid transparent; color: var(--muted); padding: 11px 14px; font-size: 0.8rem; cursor: pointer; white-space: nowrap; }
@@ -60,6 +61,9 @@
     .online-dot.on { background: #2ecc71; box-shadow: 0 0 8px rgba(46, 204, 113, 0.75); }
     .online-dot.off { background: #2b303a; }
     .badge { display: inline-block; padding: 1px 6px; font-size: 0.62rem; border: 1px solid var(--brass-soft); color: var(--brass-bright); margin-left: 6px; }
+    .badge.rename { border-color: #6ea8c9; color: #c7e4f4; }
+    .badge.gift { border-color: var(--brass); color: var(--brass-bright); }
+    .badge.jp { border-color: #d96b7c; color: #ffe0e5; background: rgba(159,42,60,0.22); }
     .chat-log { height: 320px; overflow-y: auto; padding: 12px; background: var(--surface-2); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
     .chat-msg { padding: 8px 10px; background: var(--bg); border: 1px solid var(--line); font-size: 0.8rem; }
     .chat-msg.me { border-color: var(--brass-soft); }
@@ -78,8 +82,14 @@
         <span class="brand-tag">Admin Console · S9</span>
       </div>
       <div class="hud">
-        <div class="hud-item"><span class="hud-label">JP POOL</span><span class="hud-val" id="hdrJpPool">1,000,000</span></div>
-        <div class="hud-item"><span class="hud-label">JP CAP</span><span class="hud-val" id="hdrJpCap">100,000,000,000</span></div>
+        <div class="hud-item">
+          <span class="hud-label">JP POOL</span>
+          <span class="hud-val" id="hdrJpPool">100万</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">JP CAP</span>
+          <span class="hud-val" id="hdrJpCap">1,000億</span>
+        </div>
         <button class="btn btn-xs" id="logoutBtn" style="display:none;" onclick="logoutAdmin()">ログアウト</button>
       </div>
     </div>
@@ -96,8 +106,11 @@
 
     let adminAuthed = sessionStorage.getItem("saku_admin_s9") === "1";
     let currentTab = "users";
+    let logFilter = "all";
     let usersMap = {};
     let renameLogs = [];
+    let giftLogs = [];
+    let jpLogs = [];
     let jpPool = INITIAL_JP;
     let jpCap = DEFAULT_JP_CAP;
     let dmTarget = "";
@@ -129,14 +142,34 @@
       if (!Number.isFinite(v) || Math.abs(v) >= 1e30) return "∞";
       return Math.trunc(v).toLocaleString();
     }
+    // 位（万・億・兆・京・垓・𥝱）表記
+    function fmtUnit(n) {
+      const v = Number(n) || 0;
+      if (!Number.isFinite(v) || Math.abs(v) >= 1e30) return "∞";
+      const sign = v < 0 ? "-" : "";
+      let abs = Math.floor(Math.abs(v));
+      if (abs < 10000) return sign + abs.toLocaleString();
+      const units = [[1e24, "𥝱"], [1e20, "垓"], [1e16, "京"], [1e12, "兆"], [1e8, "億"], [1e4, "万"]];
+      const parts = [];
+      for (const [div, u] of units) {
+        if (abs >= div) {
+          const q = Math.floor(abs / div);
+          parts.push(`${q.toLocaleString()}${u}`);
+          abs -= q * div;
+        }
+        if (parts.length >= 2) break;
+      }
+      return sign + parts.join("");
+    }
+
     async function sha256(pw) {
       const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(pw));
       return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
     }
 
     function syncHeader() {
-      document.getElementById("hdrJpPool").textContent = fmt(jpPool);
-      document.getElementById("hdrJpCap").textContent = fmt(jpCap);
+      document.getElementById("hdrJpPool").textContent = fmtUnit(jpPool);
+      document.getElementById("hdrJpCap").textContent = fmtUnit(jpCap);
       document.getElementById("logoutBtn").style.display = adminAuthed ? "inline-block" : "none";
     }
 
@@ -199,13 +232,23 @@
       renderShell();
     }
 
+    function setLogFilter(f) {
+      logFilter = f;
+      lastLogsSig = "";
+      renderLogsTab();
+    }
+
+    function getTotalLogCount() {
+      return renameLogs.length + giftLogs.length + jpLogs.length;
+    }
+
     function renderShell() {
       if (!adminAuthed) return renderLogin();
       document.getElementById("appShell").innerHTML = `
         <nav class="nav">
           <button class="nav-btn ${currentTab === "users" ? "active" : ""}" onclick="switchTab('users')">ユーザー管理・配布</button>
           <button class="nav-btn ${currentTab === "jp" ? "active" : ""}" onclick="switchTab('jp')">ジャックポット管理</button>
-          <button class="nav-btn ${currentTab === "logs" ? "active" : ""}" onclick="switchTab('logs')">改名ログ (${renameLogs.length})</button>
+          <button class="nav-btn ${currentTab === "logs" ? "active" : ""}" id="logsNavBtn" onclick="switchTab('logs')">ログ (${getTotalLogCount()})</button>
           <button class="nav-btn ${currentTab === "dm" ? "active" : ""}" onclick="switchTab('dm')">個人DM</button>
         </nav>
         <div class="card" id="adminStage"></div>`;
@@ -402,14 +445,18 @@
         <div class="grid-2">
           <div class="box">
             <h3>JPプール設定</h3>
-            <label style="font-size:0.74rem; color:var(--muted);">現在のプール値</label>
+            <div style="font-size:0.86rem; color:var(--brass-bright); margin-bottom:6px;">
+              現在: <strong>${fmtUnit(jpPool)}</strong> <span style="color:var(--muted); font-size:0.72rem;">(${fmt(jpPool)})</span>
+            </div>
             <input type="number" id="jpPoolInput" class="input" value="${Math.floor(jpPool)}" />
             <button class="btn btn-brass" onclick="saveJpPool()">プールを更新</button>
-            <button class="btn" style="margin-left:8px;" onclick="resetJpPool()">初期値 (1,000,000) に戻す</button>
+            <button class="btn" style="margin-left:8px;" onclick="resetJpPool()">初期値 (100万) に戻す</button>
           </div>
           <div class="box">
             <h3>JP上限設定</h3>
-            <label style="font-size:0.74rem; color:var(--muted);">上限キャップ</label>
+            <div style="font-size:0.86rem; color:var(--brass-bright); margin-bottom:6px;">
+              上限: <strong>${fmtUnit(jpCap)}</strong> <span style="color:var(--muted); font-size:0.72rem;">(${fmt(jpCap)})</span>
+            </div>
             <input type="number" id="jpCapInput" class="input" value="${Math.floor(jpCap)}" />
             <button class="btn btn-brass" onclick="saveJpCap()">上限を更新</button>
           </div>
@@ -421,6 +468,7 @@
       jpPool = v;
       await fetch(`${DB_URL}/jackpot.json`, { method: "PUT", body: String(v) });
       syncHeader();
+      renderJpTab();
       alert("JPプールを更新しました。");
     }
     async function resetJpPool() {
@@ -434,36 +482,74 @@
       jpCap = v;
       await fetch(`${DB_URL}/jackpot_cap.json`, { method: "PUT", body: String(v) });
       syncHeader();
+      renderJpTab();
       alert("JP上限を更新しました。");
     }
 
     function renderLogsTab() {
       const stage = document.getElementById("adminStage");
       if (!stage) return;
+
+      const combined = [];
+      if (logFilter === "all" || logFilter === "rename") {
+        renameLogs.forEach(l => combined.push({ kind: "rename", id: l.id, at: Number(l.at || 0), data: l }));
+      }
+      if (logFilter === "all" || logFilter === "gift") {
+        giftLogs.forEach(l => combined.push({ kind: "gift", id: l.id, at: Number(l.at || 0), data: l }));
+      }
+      if (logFilter === "all" || logFilter === "jp") {
+        jpLogs.forEach(l => combined.push({ kind: "jp", id: l.id, at: Number(l.at || 0), data: l }));
+      }
+      combined.sort((a, b) => b.at - a.at);
+
+      const unitLabel = c => c === "credit" ? "CR" : c === "bank" ? "BANK" : c === "rank" ? "RANK" : "COIN";
+      const modeLabel = m => m === "set" ? "設定" : m === "sub" ? "-" : "+";
+
       stage.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:8px; flex-wrap:wrap;">
-          <h3 style="margin:0; color:var(--brass);">改名ログ（${renameLogs.length}件）</h3>
-          <button class="btn btn-danger btn-xs" onclick="clearAllRenameLogs()" ${renameLogs.length ? "" : "disabled"}>すべて削除</button>
-        </div>
-        ${renameLogs.length ? renameLogs.map(l => `
-          <div class="row">
-            <div>
-              <strong>${esc(l.oldName || "?")}</strong> → <strong>${esc(l.newName || "?")}</strong>
-              <small style="color:var(--muted); margin-left:8px;">${l.at ? new Date(l.at).toLocaleString("ja-JP") : ""}</small>
-            </div>
-            <button class="btn btn-danger btn-xs" onclick="deleteRenameLog('${esc(l.id)}')">削除</button>
+          <div class="preset-row" style="margin:0;">
+            <button class="btn btn-xs ${logFilter==="all"?"btn-brass":""}" onclick="setLogFilter('all')">すべて (${getTotalLogCount()})</button>
+            <button class="btn btn-xs ${logFilter==="rename"?"btn-brass":""}" onclick="setLogFilter('rename')">改名 (${renameLogs.length})</button>
+            <button class="btn btn-xs ${logFilter==="gift"?"btn-brass":""}" onclick="setLogFilter('gift')">配布 (${giftLogs.length})</button>
+            <button class="btn btn-xs ${logFilter==="jp"?"btn-brass":""}" onclick="setLogFilter('jp')">JP獲得 (${jpLogs.length})</button>
           </div>
-        `).join("") : `<div style="color:var(--muted); font-size:0.82rem;">改名ログはありません</div>`}`;
+          <button class="btn btn-danger btn-xs" onclick="clearFilteredLogs()" ${combined.length ? "" : "disabled"}>表示中の種別を全削除</button>
+        </div>
+        ${combined.length ? combined.map(item => {
+          const dt = item.at ? new Date(item.at).toLocaleString("ja-JP") : "";
+          if (item.kind === "rename") {
+            return `<div class="row">
+              <div><span class="badge rename">改名</span> <strong>${esc(item.data.oldName || "?")}</strong> → <strong>${esc(item.data.newName || "?")}</strong> <small style="color:var(--muted); margin-left:6px;">${dt}</small></div>
+              <button class="btn btn-danger btn-xs" onclick="deleteLogItem('rename_logs','${esc(item.id)}')">削除</button>
+            </div>`;
+          }
+          if (item.kind === "gift") {
+            const g = item.data;
+            return `<div class="row">
+              <div><span class="badge gift">配布</span> <strong>${esc(g.from || "saku")}</strong> → <strong>${esc(g.target || "?")}</strong> : ${unitLabel(g.currency)} ${modeLabel(g.mode)} ${fmtUnit(g.amount)} ${g.quote ? `<small style="color:var(--muted);">「${esc(g.quote)}」</small>` : ""} <small style="color:var(--muted); margin-left:6px;">${dt}</small></div>
+              <button class="btn btn-danger btn-xs" onclick="deleteLogItem('live_gifts','${esc(item.id)}')">削除</button>
+            </div>`;
+          }
+          const j = item.data;
+          return `<div class="row">
+            <div><span class="badge jp">JP</span> <strong>${esc(j.winner || "?")}</strong> が <strong>+${fmtUnit(j.amount)}</strong> (${fmt(j.amount)}) を獲得 <small style="color:var(--muted); margin-left:6px;">${dt}</small></div>
+            <button class="btn btn-danger btn-xs" onclick="deleteLogItem('live_jackpots','${esc(item.id)}')">削除</button>
+          </div>`;
+        }).join("") : `<div style="color:var(--muted); font-size:0.82rem;">該当するログはありません</div>`}`;
     }
 
-    async function deleteRenameLog(id) {
+    async function deleteLogItem(path, id) {
       if (!id) return;
-      await fetch(`${DB_URL}/rename_logs/${encodeURIComponent(id)}.json`, { method: "DELETE" });
+      await fetch(`${DB_URL}/${path}/${encodeURIComponent(id)}.json`, { method: "DELETE" });
       await pollAdmin();
     }
-    async function clearAllRenameLogs() {
-      if (!confirm("改名ログをすべて削除しますか？")) return;
-      await fetch(`${DB_URL}/rename_logs.json`, { method: "DELETE" });
+    async function clearFilteredLogs() {
+      const label = logFilter === "all" ? "すべてのログ（改名・配布・JP）" : logFilter === "rename" ? "改名ログ" : logFilter === "gift" ? "配布ログ" : "JP獲得ログ";
+      if (!confirm(`${label}を削除しますか？`)) return;
+      const targets = logFilter === "all"
+        ? ["rename_logs", "live_gifts", "live_jackpots"]
+        : [logFilter === "rename" ? "rename_logs" : logFilter === "gift" ? "live_gifts" : "live_jackpots"];
+      await Promise.all(targets.map(p => fetch(`${DB_URL}/${p}.json`, { method: "DELETE" })));
       await pollAdmin();
     }
 
@@ -540,14 +626,18 @@
     async function pollAdmin() {
       if (!adminAuthed) return;
       try {
-        const [uRes, lRes, jpRes, capRes] = await Promise.all([
+        const [uRes, lRes, gRes, jRes, jpRes, capRes] = await Promise.all([
           fetch(`${DB_URL}/users.json`, { cache: "no-store" }),
           fetch(`${DB_URL}/rename_logs.json`, { cache: "no-store" }),
+          fetch(`${DB_URL}/live_gifts.json?orderBy="$key"&limitToLast=80`, { cache: "no-store" }),
+          fetch(`${DB_URL}/live_jackpots.json?orderBy="$key"&limitToLast=50`, { cache: "no-store" }),
           fetch(`${DB_URL}/jackpot.json`, { cache: "no-store" }),
           fetch(`${DB_URL}/jackpot_cap.json`, { cache: "no-store" })
         ]);
         const uObj = await uRes.json();
         const lObj = await lRes.json();
+        const gObj = await gRes.json();
+        const jObj = await jRes.json();
         const jpVal = await jpRes.json();
         const capVal = await capRes.json();
         if (typeof jpVal === "number" && jpVal >= 0) jpPool = jpVal;
@@ -575,13 +665,19 @@
           }
         }
 
-        const nextLogs = (lObj && typeof lObj === "object")
+        renameLogs = (lObj && typeof lObj === "object")
           ? Object.entries(lObj).map(([id, v]) => ({ id, ...v })).sort((a, b) => (b.at || 0) - (a.at || 0))
           : [];
-        const logsSig = JSON.stringify(nextLogs.map(l => [l.id, l.oldName, l.newName, l.at]));
-        renameLogs = nextLogs;
-        const logsTabBtn = document.querySelectorAll(".nav-btn")[2];
-        if (logsTabBtn) logsTabBtn.textContent = `改名ログ (${renameLogs.length})`;
+        giftLogs = (gObj && typeof gObj === "object")
+          ? Object.entries(gObj).map(([id, v]) => ({ id, ...v })).sort((a, b) => (b.at || 0) - (a.at || 0))
+          : [];
+        jpLogs = (jObj && typeof jObj === "object")
+          ? Object.entries(jObj).map(([id, v]) => ({ id, ...v })).sort((a, b) => (b.at || 0) - (a.at || 0))
+          : [];
+
+        const logsBtn = document.getElementById("logsNavBtn");
+        if (logsBtn) logsBtn.textContent = `ログ (${getTotalLogCount()})`;
+        const logsSig = `${logFilter}|${renameLogs.length}:${renameLogs[0]?.id || ""}|${giftLogs.length}:${giftLogs[0]?.id || ""}|${jpLogs.length}:${jpLogs[0]?.id || ""}`;
         if (currentTab === "logs" && logsSig !== lastLogsSig && !isUserTyping()) {
           lastLogsSig = logsSig;
           renderLogsTab();
